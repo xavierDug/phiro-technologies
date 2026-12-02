@@ -10,13 +10,27 @@ export const OFFER_ANCHORS: Record<Locale, { packages: string; book: string }> =
   fr: { packages: "forfaits", book: "reserver" },
 };
 
+/** In-page anchors of the OCH Planner partner page, per locale. */
+export const OCH_ANCHORS: Record<Locale, { demo: string; pricing: string; start: string }> = {
+  en: { demo: "demo", pricing: "pricing", start: "start" },
+  fr: { demo: "demo", pricing: "prix", start: "commencer" },
+};
+
+/** Locale-free path of the OCH Planner partner page (same in both languages). */
+export const OCH_PATH = "/och-planner";
+
 /**
  * The header's call to action. Everywhere it starts a project; on the
- * website-packages page it books the 15-minute call on that same page.
+ * website-packages page it books the 15-minute call on that same page, and on
+ * the OCH Planner partner page it jumps to that page's lead form.
  */
 export function headerCta(pathname: string, dict: Dictionary, locale: Locale): NavLink {
-  if (stripLocale(pathname) === TRANSLATED_PATHS["/websites"][locale]) {
+  const path = stripLocale(pathname);
+  if (path === TRANSLATED_PATHS["/websites"][locale]) {
     return { href: `#${OFFER_ANCHORS[locale].book}`, label: dict.common.bookCall };
+  }
+  if (path === OCH_PATH) {
+    return { href: `#${OCH_ANCHORS[locale].start}`, label: dict.common.startProject };
   }
   return { href: localePath("/contact", locale), label: dict.common.startProject };
 }

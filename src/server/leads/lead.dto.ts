@@ -8,7 +8,7 @@
  *
  * Note what is absent: the Custom tier. Custom requires human scoping by
  * definition, so it is structurally incapable of being submitted here. Its CTA
- * uses a separate contact path entirely (see `_content/offer.ts`).
+ * uses a separate contact path entirely (see `content/och-offer.ts`).
  */
 
 export const FIXED_TIER_IDS = ["essential", "complete"] as const;
@@ -17,6 +17,14 @@ export type FixedTierId = (typeof FIXED_TIER_IDS)[number];
 
 export function isFixedTierId(value: unknown): value is FixedTierId {
     return typeof value === "string" && (FIXED_TIER_IDS as readonly string[]).includes(value);
+}
+
+export const LEAD_LOCALES = ["en", "fr"] as const;
+
+export type LeadLocale = (typeof LEAD_LOCALES)[number];
+
+export function isLeadLocale(value: unknown): value is LeadLocale {
+    return typeof value === "string" && (LEAD_LOCALES as readonly string[]).includes(value);
 }
 
 /** Where the visitor came from, carried through from the cold-email link. */
@@ -35,4 +43,6 @@ export interface LeadRequestDto {
     tier: FixedTierId;
     note?: string;
     source?: LeadSourceDto;
+    /** Language the page was read in, so the reply can match it. */
+    locale: LeadLocale;
 }

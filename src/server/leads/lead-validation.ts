@@ -1,5 +1,6 @@
 import {
     isFixedTierId,
+    isLeadLocale,
     type FixedTierId,
     type LeadRequestDto,
     type LeadSourceDto,
@@ -114,6 +115,8 @@ export function parseLeadRequest(raw: unknown): LeadValidationResult {
             tier,
             note: note || undefined,
             source: parseSource(input),
+            // An unknown value is not worth losing the lead over: default to English.
+            locale: isLeadLocale(input.locale) ? input.locale : "en",
         },
     };
 }

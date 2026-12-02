@@ -2,7 +2,7 @@
  * Blog content model.
  *
  * Posts are typed modules rather than MDX, matching how `projects.ts` and
- * `och-planner/_content/offer.ts` already work: the body is structured data,
+ * `content/och-offer.ts` already work: the body is structured data,
  * the rendering is entirely ours. That buys three things a Markdown pipeline
  * does not — zero new dependencies, compile-time errors when a post is missing
  * a field, and a body shape we can walk to derive reading time, a table of

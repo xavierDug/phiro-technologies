@@ -4,7 +4,7 @@
  *
  * Kept as typed data rather than JSX so sections stay presentational and the
  * same content can feed more than one layout — the same pattern used by
- * `och-planner/_content/offer.ts`.
+ * `content/och-offer.ts`.
  */
 
 import { BUSINESS, type Locale } from "@/lib/seo";

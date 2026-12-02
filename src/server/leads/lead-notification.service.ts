@@ -49,6 +49,7 @@ function buildRows(dto: LeadRequestDto): Array<[string, string]> {
     ];
 
     if (dto.note) rows.push(["Note", dto.note]);
+    rows.push(["Language", dto.locale === "fr" ? "French" : "English"]);
     rows.push(["Came from", describeSource(dto)]);
 
     return rows;

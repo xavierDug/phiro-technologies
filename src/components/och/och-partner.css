@@ -1,0 +1,23 @@
+/*
+ * OCH Planner partner layer.
+ *
+ * The page is Phiro's (paper, ink, gold, the type scale); OCH Planner shows up
+ * as its own colours on the bands that open and close the page, so a garage
+ * recognises the brand it already trusts. Campaign tokens stay here, scoped to
+ * `.och-scope`, never in globals.css. Values are taken from ochplanner.com.
+ */
+.och-scope {
+  --och-blue: #0047b2;
+  --och-navy: #001638;
+  --och-wash: #eaf0f8;
+}
+
+/* The site's ink focus ring disappears on blue and navy. */
+.och-band :focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Sticky navbar is 4.5rem; keep jumped-to headings clear of it. */
+.och-scope [id] {
+  scroll-margin-top: 6rem;
+}
