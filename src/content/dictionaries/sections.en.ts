@@ -33,6 +33,19 @@ export const sectionsEn: SectionsDict = {
     eyebrow: "How we work",
     title: "Four steps, no",
     accent: "theatre",
+    description: "Each step ends with something you can hold us to.",
+    youGet: "You get",
+  },
+  mobile: {
+    eyebrow: "On the small screen",
+    title: "Designed on a phone",
+    accent: "first",
+    description: "Most of your visitors arrive on a phone. That is the version we design first, and the one we test hardest.",
+    link: "See the work",
+    screens: [
+      "A club-management website homepage, on a phone",
+      "The account menu of a club-management app, on a phone",
+    ],
   },
   stats: {
     ariaLabel: "Phiro in numbers",

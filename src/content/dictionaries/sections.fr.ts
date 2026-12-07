@@ -42,6 +42,19 @@ export const sectionsFr: SectionsDict = {
     eyebrow: "Notre façon de travailler",
     title: "Quatre étapes, sans",
     accent: "théâtre",
+    description: "Chaque étape se termine par un livrable concret.",
+    youGet: "Vous obtenez",
+  },
+  mobile: {
+    eyebrow: "Sur le petit écran",
+    title: "Conçu d’abord sur un",
+    accent: "téléphone",
+    description: "La plupart de vos visiteurs arrivent sur un téléphone. C’est la version que nous concevons en premier, et celle que nous testons le plus.",
+    link: "Voir nos projets",
+    screens: [
+      "La page d’accueil d’un site de gestion de clubs, sur un téléphone",
+      "Le menu de compte d’une application de gestion de clubs, sur un téléphone",
+    ],
   },
   stats: {
     ariaLabel: "Phiro en chiffres",

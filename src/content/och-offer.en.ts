@@ -12,7 +12,7 @@ export const ochOfferEn: OchOfferContent = {
     eyebrow: "OCH Planner partner offer · for garages",
     title: "A website that keeps your bays",
     accent: "full",
-    lead: "We build it for you. Send us your services, hours and a few photos; we draft the site, you review the real thing, it goes live. No meetings, nothing to learn.",
+    lead: "We build it for you. Live in about a week.",
     primary: "Get my website",
     secondary: "See a real garage site",
     factsLabel: "At a glance",
@@ -28,16 +28,16 @@ export const ochOfferEn: OchOfferContent = {
     browse: "Browse the full demo",
     alt: "Homepage of the Mécanique Dufresne demo site: dark hero, call button, opening hours and Google rating",
     notes: [
-      { title: "The phone number is the button", body: "One tap to call, top right and in the hero. That is the call you want." },
-      { title: "Open or closed, at a glance", body: "Hours sit up front, so nobody drives over to a locked door." },
-      { title: "Services in plain words", body: "Brakes, tires, towing, the makes you know. Written the way customers search." },
-      { title: "Set up to be found", body: "Address, map and Google profile wired in, so “garage near me” finds you." },
+      { title: "Customers call in one tap", body: "Your number is a button, everywhere." },
+      { title: "Open now? They see it first", body: "No wasted trip to a locked door." },
+      { title: "Your Google stars, up front", body: "Trust before they scroll." },
+      { title: "Shows up on Google Maps", body: "Services written the way people search." },
     ],
   },
   pricing: {
     eyebrow: "Pricing",
-    title: "Two prices. Both on the",
-    accent: "page",
+    title: "Two packages. One fixed",
+    accent: "price",
     description:
       "Fixed prices for OCH Planner garages, in CAD before taxes. You see the full cost before you fill anything in.",
     tiers: [
@@ -87,6 +87,17 @@ export const ochOfferEn: OchOfferContent = {
         body: "Hosting, SSL, domain, uptime monitoring and security updates. Cancel any time.",
       },
       { label: "Changes later", value: "{revision} a round", body: "Flat, quoted before we start. No hourly billing." },
+    ],
+  },
+  mobile: {
+    eyebrow: "Phone first",
+    title: "Built for the phone in their",
+    accent: "pocket",
+    lead: "Someone looking for a garage is usually standing next to the car. We design that screen first.",
+    screens: [
+      "Demo garage site on a phone: appointment request form",
+      "Demo garage site on a phone: call button and opening hours",
+      "Demo garage site on a phone: the team",
     ],
   },
   process: {

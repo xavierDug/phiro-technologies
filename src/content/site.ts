@@ -99,32 +99,34 @@ export interface ProcessStep {
   index: string;
   title: string;
   description: string;
+  /** What the client has in hand when the step ends. */
+  deliverable: string;
 }
 
 export const processSteps: ProcessStep[] = [
   {
     index: "01",
     title: "Clarity first",
-    description:
-      "Before a line of code, we find the one thing this site has to do well — and help you defer the rest.",
+    description: "We find the one job this site has to do. The rest waits.",
+    deliverable: "A one-page scope",
   },
   {
     index: "02",
     title: "Design and build together",
-    description:
-      "No handoff wall. The people designing it are the people building it, so what ships still looks like the design.",
+    description: "The people who design it build it. What ships matches the design.",
+    deliverable: "A working preview link",
   },
   {
     index: "03",
     title: "Built to last",
-    description:
-      "Clean code, real boundaries, measured performance. The second year costs less than the first.",
+    description: "Clean code, measured speed. Year two costs less than year one.",
+    deliverable: "A launched, tested site",
   },
   {
     index: "04",
     title: "Partner, not vendor",
-    description:
-      "Direct access to the people building your site, and we stay past launch.",
+    description: "You talk to the people building it. We stay after launch.",
+    deliverable: "A direct line, after launch",
   },
 ];
 

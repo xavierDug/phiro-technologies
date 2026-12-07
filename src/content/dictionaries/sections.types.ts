@@ -38,7 +38,9 @@ export interface SectionsDict {
   };
   services: HeadingCopy;
   work: HeadingCopy & { allProjects: string };
-  process: HeadingCopy;
+  process: HeadingCopy & { youGet: string };
+  /** Dark band of phone captures on the home page. */
+  mobile: HeadingCopy & { link: string; screens: string[] };
   stats: {
     ariaLabel: string;
   };
