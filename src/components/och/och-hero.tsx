@@ -28,7 +28,7 @@ export function OchHero({ locale }: { locale: Locale }) {
         <div
           aria-label={copy.lockupLabel}
           role="img"
-          className="fade-up flex items-center gap-4 border-b border-white/15 py-5 sm:gap-5"
+          className="fade-up flex items-center gap-4 border-b border-white/15 py-3.5 sm:gap-5 sm:py-5"
           style={{ "--delay": "0ms" } as React.CSSProperties}
         >
           <Image
@@ -37,7 +37,7 @@ export function OchHero({ locale }: { locale: Locale }) {
             width={340}
             height={189}
             priority
-            className="h-10 w-auto sm:h-12"
+            className="h-8 w-auto sm:h-12"
           />
           <span aria-hidden="true" className="h-7 w-px bg-white/30" />
           <span className="flex items-center gap-2">
@@ -46,10 +46,10 @@ export function OchHero({ locale }: { locale: Locale }) {
           </span>
         </div>
 
-        <div className="flex flex-wrap items-end justify-between gap-x-14 gap-y-12 pt-14 sm:pt-[clamp(4rem,7vw,5.5rem)]">
+        <div className="flex flex-wrap items-end justify-between gap-x-14 gap-y-7 pt-8 sm:gap-y-12 sm:pt-[clamp(4rem,7vw,5.5rem)]">
           <div className="min-w-0 flex-[999_1_38rem]">
             <p
-              className="fade-up mb-7 flex items-center gap-3 font-mono text-xs tracking-[0.14em] text-white/80 uppercase"
+              className="fade-up mb-5 flex items-center gap-3 font-mono text-xs tracking-[0.14em] text-white/80 uppercase"
               style={{ "--delay": "60ms" } as React.CSSProperties}
             >
               <span aria-hidden="true" className="size-2 bg-gold" />
@@ -77,14 +77,14 @@ export function OchHero({ locale }: { locale: Locale }) {
             </h1>
 
             <p
-              className="fade-up mt-8 max-w-[34rem] text-lg leading-relaxed text-white/85"
+              className="fade-up mt-5 max-w-[34rem] text-base leading-relaxed text-white/85 sm:mt-8 sm:text-lg"
               style={{ "--delay": "200ms" } as React.CSSProperties}
             >
               {hero.lead}
             </p>
 
             <div
-              className="fade-up mt-10 flex flex-col gap-3 sm:flex-row"
+              className="fade-up mt-7 flex flex-col gap-3 sm:mt-10 sm:flex-row"
               style={{ "--delay": "300ms" } as React.CSSProperties}
             >
               <Magnetic>
@@ -95,7 +95,7 @@ export function OchHero({ locale }: { locale: Locale }) {
               <ButtonLink
                 href={`#${anchors.demo}`}
                 variant="outline-on-ink"
-                className="border-white/40 text-white hover:border-white"
+                className="hidden border-white/40 text-white hover:border-white sm:inline-flex"
               >
                 {hero.secondary}
               </ButtonLink>
@@ -104,18 +104,18 @@ export function OchHero({ locale }: { locale: Locale }) {
 
           <dl
             aria-label={hero.factsLabel}
-            className="fade-up w-full max-w-xs flex-[1_1_16rem] border-t border-white/30"
+            className="fade-up grid w-full grid-cols-3 border-y border-white/25 sm:block sm:max-w-xs sm:flex-[1_1_16rem] sm:border-b-0 sm:border-t-white/30"
             style={{ "--delay": "400ms" } as React.CSSProperties}
           >
             {hero.facts.map((fact) => (
               <div
                 key={fact.label}
-                className="flex items-baseline justify-between gap-4 border-b border-white/15 py-4.5"
+                className="flex flex-col gap-1 border-l border-white/15 py-3 pl-3 first:border-l-0 first:pl-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 sm:border-b sm:border-l-0 sm:py-4.5 sm:pl-0"
               >
-                <dt className="font-mono text-[0.6875rem] tracking-[0.18em] text-white/75 uppercase">
+                <dt className="font-mono text-[0.625rem] tracking-[0.16em] text-white/75 uppercase sm:text-[0.6875rem] sm:tracking-[0.18em]">
                   {fact.label}
                 </dt>
-                <dd className="font-display text-[2rem] leading-none font-medium tracking-[-0.03em]">
+                <dd className="font-display text-xl leading-none font-medium tracking-[-0.03em] sm:text-[2rem]">
                   {fillOchPrices(fact.value, locale)}
                 </dd>
               </div>

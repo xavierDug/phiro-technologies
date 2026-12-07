@@ -3,6 +3,7 @@ import { Clients } from "@/components/home/clients";
 import { Intro } from "@/components/home/intro";
 import { FeaturedWork } from "@/components/home/featured-work";
 import { Services } from "@/components/home/services";
+import { MobileShowcase } from "@/components/home/mobile-showcase";
 import { Process } from "@/components/home/process";
 import { Stats } from "@/components/home/stats";
 import { Testimonial } from "@/components/home/testimonial";
@@ -23,6 +24,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       <Intro locale={locale} />
       <FeaturedWork locale={locale} />
       <Services locale={locale} />
+      <MobileShowcase locale={locale} />
       <Process locale={locale} />
       <Stats locale={locale} />
       <Testimonial locale={locale} />

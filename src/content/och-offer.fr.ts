@@ -12,7 +12,7 @@ export const ochOfferFr: OchOfferContent = {
     eyebrow: "Offre partenaire OCH Planner · pour les garages",
     title: "Un site web qui garde votre garage",
     accent: "occupé",
-    lead: "On le bâtit pour vous. Envoyez-nous vos services, vos heures et quelques photos; on prépare le site, vous révisez la vraie version, puis il est mis en ligne. Aucune réunion, rien à apprendre.",
+    lead: "On le bâtit pour vous. En ligne en environ une semaine.",
     primary: "Obtenir mon site",
     secondary: "Voir un vrai site de garage",
     factsLabel: "En bref",
@@ -28,16 +28,16 @@ export const ochOfferFr: OchOfferContent = {
     browse: "Parcourir la démo",
     alt: "Page d’accueil du site démo de Mécanique Dufresne : bandeau sombre, bouton d’appel, heures d’ouverture et note Google",
     notes: [
-      { title: "Le numéro de téléphone est le bouton", body: "Un seul geste pour appeler, en haut à droite et dans le bandeau. C’est l’appel que vous voulez." },
-      { title: "Ouvert ou fermé, d’un coup d’œil", body: "Les heures sont bien en vue : personne ne se présente devant une porte fermée." },
-      { title: "Des services en mots simples", body: "Freins, pneus, remorquage, les marques que vous connaissez. Écrits comme vos clients les cherchent." },
-      { title: "Prêt à être trouvé", body: "Adresse, carte et fiche Google reliées, pour que « garage près de moi » vous trouve." },
+      { title: "Vos clients appellent en un geste", body: "Votre numéro est un bouton, partout." },
+      { title: "Ouvert? Ils le voient en premier", body: "Personne ne se déplace pour une porte fermée." },
+      { title: "Vos étoiles Google, bien en vue", body: "La confiance avant même de défiler." },
+      { title: "Trouvé sur Google Maps", body: "Vos services écrits comme les gens les cherchent." },
     ],
   },
   pricing: {
     eyebrow: "Prix",
-    title: "Deux prix. Tous les deux sur la",
-    accent: "page",
+    title: "Deux forfaits. Un prix",
+    accent: "fixe",
     description:
       "Prix fixes pour les garages OCH Planner, en dollars canadiens avant taxes. Vous voyez le coût complet avant de remplir quoi que ce soit.",
     tiers: [
@@ -91,6 +91,17 @@ export const ochOfferFr: OchOfferContent = {
         value: "{revision} la ronde",
         body: "Prix fixe, confirmé avant de commencer. Aucune facturation à l’heure.",
       },
+    ],
+  },
+  mobile: {
+    eyebrow: "Mobile d’abord",
+    title: "Pensé pour le téléphone dans leur",
+    accent: "poche",
+    lead: "Quelqu’un qui cherche un garage est souvent à côté de son auto. On conçoit cet écran en premier.",
+    screens: [
+      "Site démo d’un garage sur téléphone : formulaire de demande de rendez-vous",
+      "Site démo d’un garage sur téléphone : bouton d’appel et heures d’ouverture",
+      "Site démo d’un garage sur téléphone : l’équipe",
     ],
   },
   process: {

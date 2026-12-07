@@ -4,6 +4,7 @@ import { OchClosing } from "@/components/och/och-closing";
 import { OchDemo } from "@/components/och/och-demo";
 import { OchFaq } from "@/components/och/och-faq";
 import { OchHero } from "@/components/och/och-hero";
+import { OchMobile } from "@/components/och/och-mobile";
 import { OchPricing } from "@/components/och/och-pricing";
 import { OchProcess } from "@/components/och/och-process";
 import { OchStart } from "@/components/och/och-start";
@@ -20,6 +21,7 @@ export function OchOfferView({ locale }: { locale: Locale }) {
     <div className="och-scope">
       <OchHero locale={locale} />
       <OchDemo locale={locale} />
+      <OchMobile locale={locale} />
       <OchPricing locale={locale} />
       <OchProcess locale={locale} />
       <OchStart locale={locale} />

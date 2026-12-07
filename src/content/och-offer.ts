@@ -39,7 +39,25 @@ export const OCH_DEMO = {
   image: "/och-demo-dufresne.webp",
   width: 2000,
   height: 1034,
+  /**
+   * Where each numbered note sits on the screenshot, in % of the image. Same
+   * order as `demo.notes`: call button, open status, Google rating, services.
+   * Move these if the screenshot changes.
+   */
+  pins: [
+    { x: 64.5, y: 0.4 },
+    { x: 21, y: 52.5 },
+    { x: 21, y: 68.5 },
+    { x: 21, y: 85 },
+  ],
 } as const;
+
+/** Phone captures of the demo, in the order the mobile section shows them. */
+export const OCH_MOBILE_SCREENS = [
+  { src: "/och-mobile-booking.png", width: 435, height: 953 },
+  { src: "/och-mobile-hero.png", width: 438, height: 955 },
+  { src: "/och-mobile-team.png", width: 442, height: 951 },
+] as const;
 
 interface Heading {
   eyebrow: string;
@@ -83,6 +101,11 @@ export interface OchOfferContent {
     tiers: OchTier[];
     custom: { title: string; body: string; cta: string };
     terms: { label: string; value: string; body: string }[];
+  };
+  mobile: Heading & {
+    lead: string;
+    /** Alt text per screen, same order as `OCH_MOBILE_SCREENS`. */
+    screens: string[];
   };
   process: Heading & { steps: { title: string; body: string }[] };
   start: Heading & {

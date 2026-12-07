@@ -57,26 +57,26 @@ export const processStepsFr: ProcessStep[] = [
   {
     index: "01",
     title: "La clarté d'abord",
-    description:
-      "Avant la première ligne de code, nous trouvons la seule chose que ce site doit réussir — et nous vous aidons à reporter le reste.",
+    description: "Nous trouvons la seule chose que ce site doit réussir. Le reste attend.",
+    deliverable: "Une portée d’une page",
   },
   {
     index: "02",
     title: "Concevoir et développer ensemble",
-    description:
-      "Aucun mur de transfert. Les personnes qui le conçoivent sont celles qui le développent : ce qui est livré ressemble encore au design.",
+    description: "Ceux qui le conçoivent le développent. Ce qui est livré ressemble au design.",
+    deliverable: "Un lien d’aperçu fonctionnel",
   },
   {
     index: "03",
     title: "Bâti pour durer",
-    description:
-      "Du code propre, de vraies frontières, une performance mesurée. La deuxième année coûte moins cher que la première.",
+    description: "Code propre, vitesse mesurée. La deuxième année coûte moins cher que la première.",
+    deliverable: "Un site lancé et testé",
   },
   {
     index: "04",
     title: "Partenaire, pas fournisseur",
-    description:
-      "Un accès direct aux personnes qui bâtissent votre site, et nous restons après le lancement.",
+    description: "Vous parlez à ceux qui le bâtissent. Nous restons après le lancement.",
+    deliverable: "Une ligne directe, après le lancement",
   },
 ];
 
