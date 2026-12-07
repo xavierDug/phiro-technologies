@@ -397,3 +397,16 @@ p { text-wrap: pretty; }
     animation: none !important;
   }
 }
+
+/* Home process steps: the active step's rail fills over the autoplay
+   interval; `animationend` advances to the next step. Only rendered when
+   autoplay is on (never under reduced motion), so it can't fast-cycle. */
+@keyframes step-fill {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+.step-fill {
+  transform-origin: top;
+  animation: step-fill var(--step-ms, 6000ms) linear both;
+}
+.step-fill[data-paused="true"] { animation-play-state: paused; }

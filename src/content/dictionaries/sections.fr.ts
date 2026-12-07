@@ -44,6 +44,12 @@ export const sectionsFr: SectionsDict = {
     accent: "théâtre",
     description: "Chaque étape se termine par un livrable concret.",
     youGet: "Vous obtenez",
+    images: [
+      "Deux personnes discutent d’un projet devant un portable",
+      "Aperçu d’un site de garage bâti par Phiro",
+      "Le tableau de bord Members sur portable, tablette et téléphone",
+      "Un portable sur un bureau au crépuscule, un projet encore ouvert",
+    ],
   },
   mobile: {
     eyebrow: "Sur le petit écran",

@@ -25,8 +25,9 @@ export function PhoneFrame({ src, alt, width, height, tone = "ink", sizes, class
       className={cn(
         "aspect-[9/19] rounded-[clamp(1.75rem,4vw,3rem)] p-[clamp(0.375rem,0.8vw,0.5625rem)]",
         tone === "ink"
-          ? "bg-ink shadow-[0_40px_70px_-30px_rgb(11_11_13/0.5)]"
-          : "bg-ink-soft shadow-[0_50px_90px_-30px_rgb(0_0_0/0.75)]",
+          ? "bg-ink shadow-[0_1px_2px_rgb(11_11_13/0.08),0_24px_48px_-24px_rgb(11_11_13/0.28)]"
+          : // On the dark band a shadow can't read; a hairline rim separates the frame instead.
+            "bg-ink-soft shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08),0_1px_2px_rgb(11_11_13/0.1),0_24px_48px_-24px_rgb(11_11_13/0.3)]",
         className
       )}
     >

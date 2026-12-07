@@ -35,6 +35,12 @@ export const sectionsEn: SectionsDict = {
     accent: "theatre",
     description: "Each step ends with something you can hold us to.",
     youGet: "You get",
+    images: [
+      "Two people talking through a project at a laptop",
+      "Preview of a garage website built by Phiro",
+      "The Members dashboard on a laptop, tablet and phone",
+      "A laptop on a desk at dusk, a project still open",
+    ],
   },
   mobile: {
     eyebrow: "On the small screen",

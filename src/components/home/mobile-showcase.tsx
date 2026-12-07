@@ -60,7 +60,9 @@ export function MobileShowcase({ locale }: { locale: Locale }) {
             <div
               key={screen.src}
               className={cn(
-                "flex justify-center border-r border-line-on-ink px-3 sm:px-5",
+                // items-start: without it the grid row stretches the phone and
+                // overrides its aspect ratio, so the two frames differ in height.
+                "flex items-start justify-center border-r border-line-on-ink px-3 sm:px-5",
                 i === 1 && "pt-[clamp(3rem,9vw,7.5rem)]"
               )}
             >
