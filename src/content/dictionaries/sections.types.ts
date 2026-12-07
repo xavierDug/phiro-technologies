@@ -38,7 +38,8 @@ export interface SectionsDict {
   };
   services: HeadingCopy;
   work: HeadingCopy & { allProjects: string };
-  process: HeadingCopy & { youGet: string };
+  /** `images`: alt text for the step visuals, in step order. */
+  process: HeadingCopy & { youGet: string; images: string[] };
   /** Dark band of phone captures on the home page. */
   mobile: HeadingCopy & { link: string; screens: string[] };
   stats: {
