@@ -36,10 +36,10 @@ export const sectionsEn: SectionsDict = {
     description: "Each step ends with something you can hold us to.",
     youGet: "You get",
     images: [
-      "Two people talking through a project at a laptop",
-      "Preview of a garage website built by Phiro",
-      "The Members dashboard on a laptop, tablet and phone",
-      "A laptop on a desk at dusk, a project still open",
+      "A one-page scope for Garage Dufresne: the site’s one job, three pages, a struck-out “not now” list, with a “Scope approved” card",
+      "The Members website in a browser and on a phone, with check-in and payment notifications",
+      "PageSpeed Insights for phirotechnologies.com on a laptop: 99 performance, 100 accessibility, 100 best practices, 100 SEO",
+      "A text thread on a phone: “Can we add holiday hours?” at 2:14 PM, answered “Done, it’s live.” at 2:21 PM",
     ],
   },
   mobile: {

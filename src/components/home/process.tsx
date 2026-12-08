@@ -1,24 +1,35 @@
-import { ProcessSteps, type ProcessStepItem } from "@/components/home/process-steps";
+import { ProcessSteps, type ProcessStepItem, type StepMedia } from "@/components/home/process-steps";
 import { SectionHeading } from "@/components/ui/headline";
 import { getDictionary } from "@/content/dictionaries";
 import { getSiteContent } from "@/content/site";
 import type { Locale } from "@/lib/seo";
 
-/**
- * One real image per step, in step order. Alt text comes from the dictionary;
- * `position` is the crop focus for the portrait panel.
- */
-const STEP_IMAGES = [
-  { src: "/AboutUs.jpg", width: 5472, height: 3648, position: "55% 50%" },
-  // Left edge, so the portrait crop keeps the site's headline whole.
-  { src: "/Demo.png", width: 2276, height: 1320, position: "0% 50%" },
-  { src: "/mutli-device-mock.png", width: 1264, height: 848, position: "40% 50%" },
-  { src: "/ourmissionbento2.jpg", width: 3024, height: 4032, position: "50% 60%" },
-] as const;
+/** StepMedia without `alt`, kept per variant (a plain Omit would collapse the union). */
+type MediaSpec = {
+  [K in StepMedia["kind"]]: Omit<Extract<StepMedia, { kind: K }>, "alt">;
+}[StepMedia["kind"]];
 
 /**
- * How we work: a vertical list of four steps beside an image panel. The
- * server resolves copy and images; `ProcessSteps` is the client island that
+ * What the panel shows for each step, in step order. Each one should be the
+ * step's deliverable itself. Alt text comes from the dictionary.
+ *
+ * Each is a composed 4:3 scene: the deliverable as real UI (a document, a
+ * browser, a phone) with a floating card, over a backdrop of chrome objects.
+ *
+ * For a looping clip use `{ kind: "video", webm, mp4, poster }`: muted,
+ * plays only while its step is open, poster-only under lite motion.
+ */
+const STEP_MEDIA: MediaSpec[] = [
+  { kind: "photo", src: "/step-scope.webp", width: 1920, height: 1440 },
+  { kind: "photo", src: "/step-design.webp", width: 1920, height: 1440 },
+  // PageSpeed Insights, desktop, phirotechnologies.com, Dec 8 2026.
+  { kind: "photo", src: "/step-launch.webp", width: 1920, height: 1440 },
+  { kind: "photo", src: "/step-partner.webp", width: 1920, height: 1440 },
+];
+
+/**
+ * How we work: a vertical list of four steps beside a media panel. The
+ * server resolves copy and media; `ProcessSteps` is the client island that
  * runs the autoplay.
  */
 export function Process({ locale }: { locale: Locale }) {
@@ -27,7 +38,7 @@ export function Process({ locale }: { locale: Locale }) {
 
   const steps: ProcessStepItem[] = processSteps.map((step, i) => ({
     ...step,
-    image: { ...STEP_IMAGES[i % STEP_IMAGES.length], alt: copy.images[i] ?? step.title },
+    media: { ...STEP_MEDIA[i % STEP_MEDIA.length], alt: copy.images[i] ?? step.title } as StepMedia,
   }));
 
   return (

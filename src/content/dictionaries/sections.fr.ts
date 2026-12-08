@@ -45,10 +45,10 @@ export const sectionsFr: SectionsDict = {
     description: "Chaque étape se termine par un livrable concret.",
     youGet: "Vous obtenez",
     images: [
-      "Deux personnes discutent d’un projet devant un portable",
-      "Aperçu d’un site de garage bâti par Phiro",
-      "Le tableau de bord Members sur portable, tablette et téléphone",
-      "Un portable sur un bureau au crépuscule, un projet encore ouvert",
+      "Une portée d’une page pour Garage Dufresne : la seule mission du site, trois pages, une liste « pas maintenant » barrée, avec une carte « Portée approuvée »",
+      "Le site de Members dans un navigateur et sur téléphone, avec des notifications de check-in et de paiement",
+      "PageSpeed Insights pour phirotechnologies.com sur un portable : 99 en performance, 100 en accessibilité, 100 en bonnes pratiques, 100 en SEO",
+      "Une conversation texto sur un téléphone : « Can we add holiday hours? » à 14 h 14, puis « Done, it’s live. » à 14 h 21",
     ],
   },
   mobile: {
