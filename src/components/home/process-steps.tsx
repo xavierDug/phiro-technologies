@@ -6,21 +6,40 @@ import { useEffect, useRef, useState } from "react";
 import { useLiteMotion } from "@/components/motion/motion-provider";
 import { cn } from "@/lib/utils";
 
+interface Picture {
+  src: string;
+  width: number;
+  height: number;
+}
+
+/**
+ * What the panel shows for a step:
+ * - `photo`: full-bleed, cropped around `position`.
+ * - `screen`: a capture inside a browser frame, `url` in its address bar.
+ * - `video`: a muted loop (WebM and/or MP4) with a poster. Lite motion gets
+ *   the poster only, and the video never downloads.
+ */
+export type StepMedia =
+  | ({ kind: "photo"; alt: string; position?: string } & Picture)
+  | ({ kind: "screen"; alt: string; url: string } & Picture)
+  | { kind: "video"; alt: string; webm?: string; mp4?: string; poster: Picture };
+
 export interface ProcessStepItem {
   index: string;
   title: string;
   description: string;
   deliverable: string;
-  image: { src: string; width: number; height: number; alt: string; position: string };
+  media: StepMedia;
 }
 
 /** How long each step stays open while autoplaying. */
 const STEP_MS = 6000;
+const SIZES = "(max-width: 1024px) 92vw, 640px";
 
 /**
- * Vertical step list beside one image panel, after the 21st.dev
+ * Vertical step list beside one media panel, after the 21st.dev
  * "Feature Section" by ayushmxxn: steps advance on their own, the open one
- * fills its rail as a timer, and the panel cross-fades to that step's image.
+ * fills its rail as a timer, and the panel cross-fades to that step's media.
  *
  * Adapted rather than pasted: CSS keyframe for the timer (no 100ms state
  * ticks), CSS opacity for the cross-fade (no motion bundle), clickable steps,
@@ -67,10 +86,7 @@ export function ProcessSteps({ steps, youGet }: { steps: ProcessStepItem[]; youG
                     data-paused={paused}
                     onAnimationEnd={next}
                     style={{ "--step-ms": `${STEP_MS}ms` } as React.CSSProperties}
-                    className={cn(
-                      "absolute inset-0 -left-px w-[3px] bg-gold",
-                      autoplay ? "step-fill" : ""
-                    )}
+                    className={cn("absolute inset-y-0 -left-px w-[3px] bg-gold", autoplay && "step-fill")}
                   />
                 )}
               </span>
@@ -114,22 +130,18 @@ export function ProcessSteps({ steps, youGet }: { steps: ProcessStepItem[]; youG
         })}
       </ol>
 
-      <div className="relative order-1 aspect-[4/3] overflow-hidden rounded-2xl bg-panel lg:order-2 lg:aspect-[4/5]">
+      <div className="relative order-1 aspect-[4/3] overflow-hidden rounded-2xl bg-panel lg:order-2">
         {steps.map((step, i) => (
-          <Image
-            key={step.image.src}
-            src={step.image.src}
-            alt={step.image.alt}
-            width={step.image.width}
-            height={step.image.height}
-            sizes="(max-width: 1024px) 92vw, 640px"
+          <div
+            key={step.index}
             aria-hidden={i !== active}
-            style={{ objectPosition: step.image.position }}
             className={cn(
-              "absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700 ease-out",
-              i === active ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"
+              "absolute inset-0 transition-[opacity,transform] duration-700 ease-out",
+              i === active ? "scale-100 opacity-100" : "pointer-events-none scale-[1.03] opacity-0"
             )}
-          />
+          >
+            <StepPanel media={step.media} playing={i === active && autoplay && inView} lite={lite} />
+          </div>
         ))}
         <span
           aria-hidden="true"
@@ -139,5 +151,102 @@ export function ProcessSteps({ steps, youGet }: { steps: ProcessStepItem[]; youG
         </span>
       </div>
     </div>
+  );
+}
+
+function StepPanel({ media, playing, lite }: { media: StepMedia; playing: boolean; lite: boolean }) {
+  if (media.kind === "photo") {
+    return (
+      <Image
+        src={media.src}
+        alt={media.alt}
+        width={media.width}
+        height={media.height}
+        sizes={SIZES}
+        style={{ objectPosition: media.position }}
+        className="h-full w-full object-cover"
+      />
+    );
+  }
+
+  if (media.kind === "screen") {
+    return (
+      <div className="flex h-full items-center justify-center p-[clamp(1.25rem,5%,2.5rem)] pb-[clamp(3.5rem,12%,4.5rem)]">
+        <figure className="browser-frame m-0 flex max-h-full w-full flex-col">
+          <div aria-hidden="true" className="flex h-8 shrink-0 items-center gap-1.5 border-b border-line bg-card px-3">
+            <span className="size-2 rounded-full bg-panel" />
+            <span className="size-2 rounded-full bg-panel" />
+            <span className="size-2 rounded-full bg-panel" />
+            <span className="mx-auto max-w-[70%] truncate rounded-full bg-paper px-3 py-0.5 font-mono text-[0.625rem] tracking-[0.04em] text-muted">
+              {media.url}
+            </span>
+          </div>
+          <Image
+            src={media.src}
+            alt={media.alt}
+            width={media.width}
+            height={media.height}
+            sizes={SIZES}
+            className="block min-h-0 w-full flex-1 object-cover object-top"
+          />
+        </figure>
+      </div>
+    );
+  }
+
+  return <StepVideo media={media} playing={playing} lite={lite} />;
+}
+
+function StepVideo({
+  media,
+  playing,
+  lite,
+}: {
+  media: Extract<StepMedia, { kind: "video" }>;
+  playing: boolean;
+  lite: boolean;
+}) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    if (playing) {
+      video.currentTime = 0;
+      // Autoplay can still be refused (e.g. power saving); the poster stays.
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [playing]);
+
+  const poster = (
+    <Image
+      src={media.poster.src}
+      alt={media.alt}
+      width={media.poster.width}
+      height={media.poster.height}
+      sizes={SIZES}
+      className="h-full w-full object-cover"
+    />
+  );
+
+  // Lite motion: a still is the whole experience, and the video never loads.
+  if (lite) return poster;
+
+  return (
+    <video
+      ref={ref}
+      aria-label={media.alt}
+      poster={media.poster.src}
+      muted
+      loop
+      playsInline
+      preload="none"
+      className="h-full w-full object-cover"
+    >
+      {media.webm && <source src={media.webm} type="video/webm" />}
+      {media.mp4 && <source src={media.mp4} type="video/mp4" />}
+    </video>
   );
 }
