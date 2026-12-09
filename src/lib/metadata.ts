@@ -57,7 +57,7 @@ interface BuildMetadataOptions {
  * A page with no image at all gets a bare text link on every social surface,
  * which reliably halves click-through.
  */
-const DEFAULT_OG_IMAGE = "/SeoThumbnail.png";
+const DEFAULT_OG_IMAGE = "/og-default.png";
 
 export function buildMetadata({
   title,

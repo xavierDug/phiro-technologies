@@ -179,11 +179,6 @@ export const projectsFr: Project[] = [
     },
     gallery: [
       { src: "/TeamOT13.png", alt: "Page d'atterrissage de Team OT13", frame: "safari" },
-      {
-        src: "/SeoThumbnail.png",
-        alt: "Croissance de la visibilité en recherche après le lancement",
-        frame: "none",
-      },
     ],
   },
   {

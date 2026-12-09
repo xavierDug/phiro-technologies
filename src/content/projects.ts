@@ -241,7 +241,6 @@ export const projects: Project[] = [
     },
     gallery: [
       { src: "/TeamOT13.png", alt: "Team OT13 landing page", frame: "safari" },
-      { src: "/SeoThumbnail.png", alt: "Search visibility growth after launch", frame: "none" },
     ],
   },
   {
