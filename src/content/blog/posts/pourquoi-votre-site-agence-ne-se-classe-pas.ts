@@ -26,8 +26,8 @@ export const post: Post = {
     role: "Fondateur, Phiro Technologies",
   },
   cover: {
-    src: "/SeoThumbnail.png",
-    alt: "Une page de résultats affichant un extrait généré automatiquement au lieu d'une métadescription rédigée",
+    src: "/og-default.png",
+    alt: "Phiro Technologies : des sites web qui rapportent.",
   },
   featured: true,
   body: [

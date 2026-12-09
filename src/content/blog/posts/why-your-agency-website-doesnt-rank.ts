@@ -21,8 +21,8 @@ export const post: Post = {
     role: "Founder, Phiro Technologies",
   },
   cover: {
-    src: "/SeoThumbnail.png",
-    alt: "A search results listing showing a synthesised snippet instead of a written meta description",
+    src: "/og-default.png",
+    alt: "Phiro Technologies: Websites that bring in business.",
   },
   featured: true,
   body: [

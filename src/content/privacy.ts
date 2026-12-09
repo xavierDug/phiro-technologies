@@ -65,7 +65,7 @@ const en: PrivacyContent = {
     {
       heading: "Cookies and tracking",
       body: [
-        "This site sets no advertising or tracking cookies. Your browser keeps two small session values: one so the opening animation plays only once per visit, and, if you arrived from a link in one of our emails, the reference code from that link, which is sent with your booking request so we know which conversation it continues. Both are cleared when you close the tab.",
+        "This site sets no advertising or tracking cookies. If you arrived from a link in one of our emails, your browser keeps the reference code from that link for the session. It is sent with your booking request so we know which conversation it continues, and it is cleared when you close the tab.",
       ],
     },
     {
@@ -128,7 +128,7 @@ const fr: PrivacyContent = {
     {
       heading: "Témoins et suivi",
       body: [
-        "Ce site n'utilise aucun témoin publicitaire ni de suivi. Votre navigateur conserve deux petites valeurs de session : l'une pour que l'animation d'ouverture ne joue qu'une fois par visite et, si vous arrivez par un lien dans l'un de nos courriels, le code de référence de ce lien, envoyé avec votre demande de rendez-vous pour que nous sachions à quel échange elle fait suite. Les deux s'effacent à la fermeture de l'onglet.",
+        "Ce site n'utilise aucun témoin publicitaire ni de suivi. Si vous arrivez par un lien dans l'un de nos courriels, votre navigateur conserve le code de référence de ce lien pour la session. Il est envoyé avec votre demande de rendez-vous pour que nous sachions à quel échange elle fait suite, et il s'efface à la fermeture de l'onglet.",
       ],
     },
     {

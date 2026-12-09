@@ -1,0 +1,150 @@
+/* =====================================================================================================
+   illustrations.css: token layer, primitives and keyframes for website illustrations.
+
+   1. Edit ONLY the MAP block to point at the host project's tokens (see references/tokens.md).
+   2. Never hard-code colours in components. Use var(--ill-*).
+   3. ONE animation class per element. Compose by nesting:  .ill-pos > .ill-in > .ill-float
+      (two classes that both set `animation` override each other).
+   ===================================================================================================== */
+
+/* ---- MAP: Phiro tokens (globals.css). The site is light-only (colorScheme: light), so there is no dark block. */
+[data-illustration] {
+  --ill-page: var(--card);
+  --ill-surface: var(--card);
+  --ill-surface-2: var(--paper);
+  --ill-fg: var(--ink);
+  --ill-accent: var(--gold);   /* fill only: gold text on light grounds fails contrast */
+  --ill-font: var(--font-sans);
+}
+/* ---- END MAP --------------------------------------------------------------------------------------- */
+
+/* Theme constants (not host tokens): shadow colour, highlight alpha, chip tint lightness/chroma. */
+[data-illustration] {
+  --ill-shadow-c: oklch(0.2 0.02 260);
+  --ill-hl-a: 0.7;
+  --ill-sh: 1;
+  --ill-cb-l: 0.965; --ill-cb-c: 0.03;   /* chip background */
+  --ill-cd-l: 0.90;  --ill-cd-c: 0.06;   /* chip border */
+  --ill-cf-l: 0.42;  --ill-cf-c: 0.11;   /* chip text */
+}
+:is(.dark, [data-theme="dark"]) [data-illustration],
+[data-illustration][data-theme="dark"] {
+  --ill-shadow-c: oklch(0 0 0);
+  --ill-hl-a: 0.06;
+  --ill-sh: 2;
+  --ill-cb-l: 0.29; --ill-cb-c: 0.05;
+  --ill-cd-l: 0.38; --ill-cd-c: 0.07;
+  --ill-cf-l: 0.86; --ill-cf-c: 0.10;
+}
+
+/* Derived tokens */
+[data-illustration] {
+  --ill-muted: color-mix(in oklab, var(--ill-fg) 58%, var(--ill-surface));
+  --ill-hairline: color-mix(in oklab, var(--ill-fg) 9%, transparent);
+  --ill-hairline-strong: color-mix(in oklab, var(--ill-fg) 16%, transparent);
+  --ill-accent-soft: color-mix(in oklab, var(--ill-accent) 12%, transparent);
+  --ill-hl: inset 0 1px 0 oklch(1 0 0 / var(--ill-hl-a));
+  --ill-edge: 0 0 0 1px var(--ill-hairline);
+  --ill-shadow-sm: 0 1px 2px color-mix(in oklab, var(--ill-shadow-c) calc(6% * var(--ill-sh)), transparent);
+  --ill-shadow-md: 0 1px 2px color-mix(in oklab, var(--ill-shadow-c) calc(5% * var(--ill-sh)), transparent),
+                   0 8px 24px -10px color-mix(in oklab, var(--ill-shadow-c) calc(16% * var(--ill-sh)), transparent);
+  --ill-shadow-hub: 0 0 0 8px color-mix(in oklab, var(--ill-fg) 3%, transparent),
+                    0 1px 2px color-mix(in oklab, var(--ill-shadow-c) calc(6% * var(--ill-sh)), transparent),
+                    0 14px 32px -14px color-mix(in oklab, var(--ill-shadow-c) calc(22% * var(--ill-sh)), transparent);
+  --ill-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ill-ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ---- Stage ------------------------------------------------------------------------------------------ */
+[data-illustration] {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  contain: layout paint;
+  color: var(--ill-fg);
+  font-family: var(--ill-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+[data-illustration] .ill-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+[data-illustration]:not([data-ready]) .ill-stage { visibility: hidden; }
+[data-illustration] .ill-fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+[data-illustration] .ill-pos { position: absolute; transform: translate(-50%, -50%); }
+[data-compact="true"] [data-optional] { display: none; }
+
+/* ---- Primitives ------------------------------------------------------------------------------------- */
+.ill-ring { fill: none; stroke: var(--ill-hairline); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.ill-line { fill: none; stroke: var(--ill-hairline-strong); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.ill-trace { fill: none; stroke: var(--ill-accent); stroke-opacity: 0.55; stroke-width: 1.25; stroke-linecap: round; stroke-dasharray: 7 93; }
+
+.ill-hub {
+  width: 104px; height: 104px; border-radius: 999px; display: grid; place-items: center;
+  background: var(--ill-surface); color: var(--ill-fg);
+  box-shadow: var(--ill-edge), var(--ill-shadow-hub), var(--ill-hl);
+}
+.ill-chip {
+  display: inline-flex; align-items: center; height: 30px; padding: 0 13px; border-radius: 999px;
+  font-family: var(--ill-font); font-size: 13px; font-weight: 500; line-height: 1; letter-spacing: -0.005em; white-space: nowrap; font-variant-numeric: tabular-nums;
+  background: oklch(var(--ill-cb-l) var(--ill-cb-c) var(--h, 255));
+  border: 1px solid oklch(var(--ill-cd-l) var(--ill-cd-c) var(--h, 255));
+  color: oklch(var(--ill-cf-l) var(--ill-cf-c) var(--h, 255));
+  box-shadow: var(--ill-shadow-sm);
+}
+.ill-card { background: var(--ill-surface); border-radius: 16px; box-shadow: var(--ill-edge), var(--ill-shadow-md), var(--ill-hl); }
+.ill-tile { width: 64px; height: 64px; border-radius: 22%; display: grid; place-items: center; background: var(--ill-surface); box-shadow: var(--ill-edge), var(--ill-shadow-sm), var(--ill-hl); }
+.ill-skel { height: 8px; border-radius: 4px; background: color-mix(in oklab, var(--ill-fg) 8%, transparent); }
+.ill-label { font-family: var(--ill-font); font-size: 11px; font-weight: 500; line-height: 14px; color: var(--ill-muted); }
+.ill-metric { font-family: var(--ill-font); font-size: 28px; font-weight: 600; line-height: 32px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+
+/* ---- Keyframes (compositor-friendly properties only) ------------------------------------------------- */
+@keyframes ill-rise { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+@keyframes ill-pop { from { opacity: 0; scale: 0.92; } to { opacity: 1; scale: 1; } }
+@keyframes ill-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ill-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ill-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(var(--float, 4px) * -1)); } }
+@keyframes ill-trace { to { stroke-dashoffset: -100; } }
+@keyframes ill-orbit { to { rotate: 360deg; } }
+@keyframes ill-orbit-rev { to { rotate: -360deg; } }
+@keyframes ill-marquee { to { transform: translateX(-50%); } }
+@keyframes ill-ripple { from { opacity: 0.25; scale: 1; } to { opacity: 0; scale: 1.7; } }
+
+/* ---- Entrances: run once, when the Artboard first sees the illustration (data-seen="true") ---------------- */
+[data-illustration]:not([data-seen="true"]) :is(.ill-in, .ill-pop, .ill-fade) { opacity: 0; }
+[data-illustration] .ill-draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+[data-illustration][data-seen="true"] :is(.ill-in, .ill-pop, .ill-fade, .ill-draw) {
+  animation-duration: var(--dur, 700ms);
+  animation-timing-function: var(--ill-ease);
+  animation-fill-mode: both;
+  animation-delay: calc(var(--i, 0) * var(--stagger, 90ms) + var(--d, 0ms));
+}
+[data-illustration][data-seen="true"] .ill-in { animation-name: ill-rise; }
+[data-illustration][data-seen="true"] .ill-pop { animation-name: ill-pop; }
+[data-illustration][data-seen="true"] .ill-fade { animation-name: ill-fade; }
+[data-illustration][data-seen="true"] .ill-draw { animation-name: ill-draw; }
+.ill-ripple { animation: ill-ripple 1600ms var(--ill-ease) both; animation-delay: var(--d, 200ms); }
+
+/* ---- Loops: pause when offscreen (data-inview is live) ---------------------------------------------------- */
+.ill-float { animation: ill-float var(--float-dur, 7s) var(--ill-ease-io) infinite; animation-delay: var(--float-delay, 0s); }
+.ill-trace { animation: ill-trace var(--trace-dur, 16s) linear infinite; }
+.ill-orbit { animation: ill-orbit var(--orbit-dur, 48s) linear infinite; }
+.ill-orbit-rev { animation: ill-orbit-rev var(--orbit-dur, 48s) linear infinite; }
+.ill-marquee { display: flex; width: max-content; animation: ill-marquee var(--dur, 48s) linear infinite; }
+.ill-marquee[data-reverse] { animation-direction: reverse; }
+[data-illustration]:not([data-inview="true"]) :is(.ill-float, .ill-trace, .ill-orbit, .ill-orbit-rev, .ill-marquee, .ill-loop) { animation-play-state: paused; }
+
+/* ---- Count-up (final value lives in --to; works without JS) -------------------------------------------- */
+@property --n { syntax: "<integer>"; initial-value: 0; inherits: false; }
+@keyframes ill-count { from { --n: 0; } to { --n: var(--to, 0); } }
+.ill-count { counter-reset: n var(--n); animation: ill-count 1200ms var(--ill-ease) both; animation-delay: var(--d, 300ms); }
+.ill-count::after { content: counter(n); }
+[data-illustration]:not([data-seen="true"]) .ill-count { --n: 0; animation: none; }
+
+/* ---- Reduced motion: no animation anywhere, always the finished composition --------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-illustration] *, [data-illustration] *::before, [data-illustration] *::after { animation: none !important; transition: none !important; }
+  [data-illustration] :is(.ill-in, .ill-pop, .ill-fade) { opacity: 1 !important; translate: none !important; scale: none !important; }
+  [data-illustration] .ill-draw { stroke-dashoffset: 0 !important; }
+  [data-illustration] .ill-count { counter-reset: n var(--to, 0) !important; }
+  [data-illustration] .ill-marquee { transform: none !important; }
+  [data-illustration] :is(.ill-ripple, .ill-trace) { display: none; }  /* travelling accents would freeze as stray fragments */
+}

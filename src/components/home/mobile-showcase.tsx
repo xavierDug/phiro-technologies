@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 /** Real captures of shipped work. Alt text comes from the dictionary, same order. */
 const SCREENS = [
-  { src: "/members-mobile-site.png", width: 439, height: 955 },
+  { src: "/members-mobile-site.png", width: 440, height: 980 },
   { src: "/members-mobile-app.png", width: 438, height: 954 },
 ] as const;
 
