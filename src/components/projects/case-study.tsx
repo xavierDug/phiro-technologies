@@ -51,7 +51,10 @@ function GalleryShot({ item, url }: { item: GalleryItem; url: string }) {
         width={1400}
         height={1000}
         sizes="(max-width: 1024px) 90vw, 1100px"
-        className={cn("h-auto", item.frame === "iphone" ? "w-[260px]" : "w-full rounded-xl")}
+        className={cn(
+          "h-auto",
+          item.frame === "iphone" ? "w-[260px] rounded-[28px] shadow-[0_24px_48px_-24px_rgb(0_0_0/0.35)] ring-1 ring-line" : "w-full rounded-xl"
+        )}
       />
     </div>
   );
@@ -68,6 +71,7 @@ export function CaseStudy({ project, next, locale }: { project: Project; next: P
   const meta = [
     { label: labels.client, value: project.client },
     { label: labels.year, value: project.year },
+    { label: labels.status, value: labels.statusValues[project.status], wide: true },
     { label: labels.role, value: project.role, wide: true },
     { label: labels.stack, value: project.stack.join(" · "), wide: true },
   ];
@@ -98,7 +102,7 @@ export function CaseStudy({ project, next, locale }: { project: Project; next: P
         >
           <div>
             <p className="max-w-[42rem] text-xl leading-relaxed text-muted">{project.intro}</p>
-            {project.liveUrl && (
+            {project.status === "live" && project.liveUrl && (
               <ButtonLink href={project.liveUrl} variant="outline" icon="up-right" className="mt-8">
                 {labels.visitSite}
               </ButtonLink>
@@ -139,6 +143,9 @@ export function CaseStudy({ project, next, locale }: { project: Project; next: P
             </BrowserFrame>
           )}
         </div>
+        {project.coverCaption && (
+          <p className="mt-4 text-[0.9375rem] text-muted">{project.coverCaption}</p>
+        )}
       </div>
 
       <div className="mx-auto max-w-7xl space-y-16 px-5 pb-28 sm:px-10 sm:pb-32">

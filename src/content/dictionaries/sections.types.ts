@@ -89,5 +89,7 @@ export interface SectionsDict {
     screens: string;
     next: string;
     visitSite: string;
+    status: string;
+    statusValues: { live: string; redesigned: string; beta: string };
   };
 }

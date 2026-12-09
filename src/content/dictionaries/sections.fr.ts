@@ -170,5 +170,11 @@ export const sectionsFr: SectionsDict = {
     screens: "Écrans",
     next: "Étude de cas suivante",
     visitSite: "Voir le site en ligne",
+    status: "Statut",
+    statusValues: {
+      live: "En ligne",
+      redesigned: "Refait depuis par une autre équipe. Présenté tel que livré",
+      beta: "Bêta fermée avec des clubs partenaires",
+    },
   },
 };
