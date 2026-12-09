@@ -168,6 +168,7 @@ export function CaseStudy({ project, next, locale }: { project: Project; next: P
                 {paragraph}
               </p>
             ))}
+            {project.metrics && project.metrics.length > 0 && (
             <dl className="mt-16 grid gap-8 border-t border-line-strong pt-10 sm:grid-cols-3">
               {project.metrics.map((metric) => (
                 <div key={metric.label} className="flex flex-col-reverse justify-end">
@@ -180,6 +181,7 @@ export function CaseStudy({ project, next, locale }: { project: Project; next: P
                 </div>
               ))}
             </dl>
+            )}
           </div>
         </Reveal>
       </section>

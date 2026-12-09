@@ -60,6 +60,7 @@ export const fr: Dictionary = {
     studio: "Studio",
     services: "Services",
     contact: "Contact",
+    privacy: "Confidentialité",
   },
   common: {
     startProject: "Démarrer un projet",

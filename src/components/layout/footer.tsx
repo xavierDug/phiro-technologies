@@ -5,7 +5,7 @@ import { LocaleSwitcher } from "@/components/layout/locale-switcher";
 import { buildNavLinks } from "@/content/navigation";
 import { contactDetails, getSiteContent } from "@/content/site";
 import { getDictionary } from "@/content/dictionaries";
-import { localePath, SOCIAL_PROFILES, type Locale } from "@/lib/seo";
+import { localePath, SOCIAL_PROFILES, TRANSLATED_PATHS, type Locale } from "@/lib/seo";
 
 const COLUMN_LABEL = "mb-2 font-mono text-xs uppercase tracking-[0.14em] text-on-ink-faint";
 const LINK = "transition-colors duration-300 hover:text-gold";
@@ -77,6 +77,9 @@ export function Footer({ locale }: { locale: Locale }) {
           © {year} Phiro Technologies. {dict.common.allRightsReserved}
         </p>
         <p>{dict.common.tagline}.</p>
+        <Link href={localePath(TRANSLATED_PATHS["/privacy"][locale], locale)} className={LINK}>
+          {dict.footer.privacy}
+        </Link>
         <LocaleSwitcher className="text-on-ink-faint hover:text-on-ink" />
       </div>
 

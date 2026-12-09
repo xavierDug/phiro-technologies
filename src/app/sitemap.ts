@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
 
 import { allPosts, translationPaths } from "@/content/blog";
+import { PRIVACY_LAST_UPDATED } from "@/content/privacy";
 import { projects } from "@/content/projects";
 import {
   LOCALES,
   SITE_URL,
+  TRANSLATED_PATHS,
   absoluteUrl,
   languageAlternates,
   languageAlternatesFor,
@@ -63,7 +65,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
   );
 
-  return [...localised, ...postRoutes];
+  // Pages whose URL is translated: each locale gets its own path, and the
+  // alternates pair the two rather than prefixing one path.
+  const privacy = TRANSLATED_PATHS["/privacy"];
+  const translatedRoutes: MetadataRoute.Sitemap = LOCALES.map((locale) => ({
+    url: absoluteUrl(privacy[locale], locale),
+    lastModified: new Date(PRIVACY_LAST_UPDATED),
+    changeFrequency: "yearly" as const,
+    priority: 0.2,
+    alternates: { languages: languageAlternatesFor(privacy) },
+  }));
+
+  return [...localised, ...translatedRoutes, ...postRoutes];
 }
 
 export const baseUrl = SITE_URL;

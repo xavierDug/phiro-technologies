@@ -159,49 +159,11 @@ export interface Testimonial {
 }
 
 /**
- * TODO(content): these are placeholders written to demonstrate layout and
- * length. Replace every one with a real, attributable quote before launch —
- * fabricated testimonials are both a legal and a credibility problem.
+ * Empty on purpose: only quotes the client approved go here, collected about
+ * a month after delivery. The home Testimonial section renders nothing until
+ * one is marked "featured", so adding the first real quote is the only step.
  */
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      "They asked better questions than our last three agencies combined. The build was almost the easy part.",
-    author: "Operations lead",
-    role: "Fitness group",
-  },
-  {
-    quote:
-      "The phone barely rings for appointments now. That alone gave me back half my morning.",
-    author: "Shop owner",
-    role: "Optimum Car Health",
-    featured: true,
-  },
-  {
-    quote:
-      "We shipped in nine weeks what our internal team had been scoping for eight months.",
-    author: "Founder",
-    role: "SaaS startup",
-  },
-  {
-    quote:
-      "First agency that pushed back on our spec instead of just billing for it. Saved us a quarter of work.",
-    author: "Product manager",
-    role: "Logistics",
-  },
-  {
-    quote:
-      "Two years on, the codebase is still easy to hire into. That was not our experience before.",
-    author: "CTO",
-    role: "B2B platform",
-  },
-  {
-    quote:
-      "Our volunteers update the whole season now without calling anyone. That was the entire goal.",
-    author: "Club administrator",
-    role: "Club de Natation Mustang",
-  },
-];
+export const testimonials: Testimonial[] = [];
 
 export interface Stat {
   label: string;
@@ -212,11 +174,14 @@ export interface Stat {
   literal?: boolean;
 }
 
-/** TODO(content): verify these against your real numbers before launch. */
+/**
+ * Verifiable facts only: a count you can list, a commitment you keep, a date.
+ * No averages or percentages that would need data to back them.
+ */
 export const stats: Stat[] = [
-  { label: "Products shipped", value: 24, suffix: "+" },
-  { label: "Average Lighthouse score", value: 96 },
-  { label: "Client retention", value: 100, suffix: "%" },
+  { label: "Client projects delivered", value: 5 },
+  { label: "Working languages, French and English", value: 2 },
+  { label: "Business day to get a reply", value: 1 },
   { label: "Building in Montréal since", value: Number(BUSINESS.foundingYear), literal: true },
 ];
 

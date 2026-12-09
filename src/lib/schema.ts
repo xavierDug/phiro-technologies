@@ -42,7 +42,7 @@ export function organizationSchema(): JsonLd {
     },
     image: `${SITE_URL}/PhiroTechnoLogo.png`,
     description:
-      "Software studio in Montréal, Québec building custom SaaS platforms, web applications and marketing sites with clean architecture and long-term maintainability.",
+      "Web studio in Montréal, Québec building fast, clear websites for small businesses in French and English, and the web applications behind them.",
     foundingDate: BUSINESS.foundingYear,
     email: BUSINESS.email,
     telephone: BUSINESS.telephoneE164,

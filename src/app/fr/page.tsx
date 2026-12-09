@@ -4,9 +4,9 @@ import { HomeView } from "@/components/pages/home-view";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Développement web et logiciel sur mesure à Montréal",
+  title: "Création de sites web à Montréal",
   description:
-    "Studio logiciel montréalais : plateformes SaaS, applications web et sites vitrines. Architecture propre, performance mesurable, accompagnement après le lancement.",
+    "Studio web montréalais : des sites rapides et clairs pour les PME, en français et en anglais, et les applications web derrière quand un site ne suffit pas.",
   path: "/",
   locale: "fr",
 });

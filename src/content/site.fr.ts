@@ -81,54 +81,17 @@ export const processStepsFr: ProcessStep[] = [
 ];
 
 /**
- * TODO(content): comme la version anglaise, ces témoignages sont des exemples
- * destinés à démontrer la mise en page. À remplacer par de vraies citations
- * attribuables avant la mise en ligne.
+ * Vides volontairement : seules des citations approuvées par le client vont ici,
+ * recueillies environ un mois après la livraison. La section Témoignage ne
+ * s'affiche pas tant qu'aucune citation n'est marquée « featured ».
  */
-export const testimonialsFr: Testimonial[] = [
-  {
-    quote:
-      "Ils ont posé de meilleures questions que nos trois dernières agences réunies. Le développement a presque été la partie facile.",
-    author: "Responsable des opérations",
-    role: "Groupe de conditionnement physique",
-  },
-  {
-    quote:
-      "Le téléphone ne sonne pratiquement plus pour les rendez-vous. Ça seul m'a redonné la moitié de mes matinées.",
-    author: "Propriétaire",
-    role: "Optimum Car Health",
-    featured: true,
-  },
-  {
-    quote:
-      "Nous avons livré en neuf semaines ce que notre équipe interne cadrait depuis huit mois.",
-    author: "Fondateur",
-    role: "Jeune pousse SaaS",
-  },
-  {
-    quote:
-      "La première agence à remettre notre devis en question au lieu de simplement le facturer. Ça nous a épargné un trimestre de travail.",
-    author: "Gestionnaire de produit",
-    role: "Logistique",
-  },
-  {
-    quote:
-      "Deux ans plus tard, la base de code reste facile à intégrer pour un nouvel employé. Ce n'était pas notre expérience avant.",
-    author: "Directeur technique",
-    role: "Plateforme B2B",
-  },
-  {
-    quote:
-      "Nos bénévoles mettent la saison entière à jour sans appeler personne. C'était tout l'objectif.",
-    author: "Administratrice de club",
-    role: "Club de Natation Mustang",
-  },
-];
+export const testimonialsFr: Testimonial[] = [];
 
+/** Des faits vérifiables seulement. Voir la règle dans site.ts. */
 export const statsFr: Stat[] = [
-  { label: "Produits livrés", value: 24, suffix: "+" },
-  { label: "Score Lighthouse moyen", value: 96 },
-  { label: "Rétention des clients", value: 100, suffix: "%" },
+  { label: "Projets clients livrés", value: 5 },
+  { label: "Langues de travail, français et anglais", value: 2 },
+  { label: "Jour ouvrable pour une réponse", value: 1 },
   { label: "À Montréal depuis", value: 2023, literal: true },
 ];
 

@@ -76,6 +76,7 @@ export interface FooterDict {
   studio: string;
   services: string;
   contact: string;
+  privacy: string;
 }
 
 import type { SectionsDict } from "@/content/dictionaries/sections.types";
