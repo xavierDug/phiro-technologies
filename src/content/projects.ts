@@ -66,6 +66,15 @@ export interface Project {
   gallery: GalleryItem[];
   /** A quote the client approved, collected after delivery. */
   testimonial?: { quote: string; author: string; role: string };
+  /**
+   * `live`: still ours and online, so it gets a "Visit" link.
+   * `redesigned`: someone else rebuilt it, so we show launch-era captures and
+   * never link to the current site. `beta`: our own product, not public yet.
+   */
+  status: "live" | "redesigned" | "beta";
+  /** Shown under the cover. Required in practice for `redesigned` projects. */
+  coverCaption?: string;
+  /** Only rendered when `status` is `live`. */
   liveUrl?: string;
   featured?: boolean;
 }
@@ -73,17 +82,17 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "members",
-    title: "Members — Gym Management SaaS",
+    title: "Members — Club Management SaaS",
     name: "Members",
     client: "Phiro Technologies",
     year: "2025",
     category: "SaaS",
-    role: "Product design, full-stack engineering, infrastructure",
+    role: "Product design, full-stack engineering, infrastructure. Built in-house with one outside engineer",
     summary:
-      "A multi-tenant SaaS that runs the whole business side of a gym — memberships, payments, attendance and reporting.",
+      "Phiro's own SaaS for martial arts and sports clubs: members, payments, schedule, check-ins and a front-desk shop in one system.",
     intro:
-      "Independent gyms run on a patchwork of spreadsheets, card readers and paper sign-in sheets. Members replaces all of it with one system: memberships, Stripe subscriptions, door check-ins, and an owner's dashboard that finally answers whether the business is actually growing.",
-    cover: "/saas-gym.png",
+      "Combat and sports clubs run on a patchwork of spreadsheets, card terminals and paper sign-in sheets. Members puts the whole business side in one place: memberships, Stripe payments, the class schedule, check-ins and the gear sold at the counter. The first version is complete and running in a closed beta with partner clubs.",
+    cover: "/work/members-hero.webp",
     stack: [
       "Next.js",
       "TypeScript",
@@ -97,69 +106,111 @@ export const projects: Project[] = [
     challenge: {
       heading: "The challenge",
       body: [
-        "Every gym we spoke to was running three or four disconnected tools. Membership status lived in one place, payment status in another, and attendance in a binder at the front desk. Reconciling them was a manual job someone did on a Sunday.",
-        "The harder constraint was multi-tenancy. One deployment had to serve many gyms with strict data isolation, per-tenant billing and per-tenant branding — without the per-customer maintenance burden that quietly kills small SaaS products.",
+        "The clubs we worked with were running three or four disconnected tools. Membership status lived in one place, payment status in another, and attendance in a binder at the front desk. Reconciling them was a manual job someone did on a Sunday.",
+        "The harder constraint was multi-tenancy. One deployment has to serve many clubs with strict data isolation, per-club billing and per-club branding, without the per-customer maintenance that quietly kills small SaaS products.",
       ],
     },
     approach: {
       heading: "What we built",
       body: [
-        "A clean-architecture .NET API with a repository layer over Dapper — deliberately no ORM, so every query against the tenant-scoped schema stays explicit and reviewable. Tenant resolution happens once, at the edge of the request, and every downstream query inherits it.",
-        "Stripe handles subscriptions, with webhooks driving membership state so payment status and access rights can never disagree. The Next.js front end is built around the owner's daily loop: who is here now, who lapsed, what came in this month.",
+        "A clean-architecture .NET API with a repository layer over Dapper. There is deliberately no ORM, so every query against the tenant-scoped schema stays explicit and reviewable. The tenant is resolved once, at the edge of the request, and every downstream query inherits it.",
+        "Stripe handles subscriptions, with webhooks driving membership state so payment status and access can never disagree. Failed payments retry automatically and the member gets a reminder. Around that sit the schedule with instructors and rooms, belts and grades, a point-of-sale with GST and QST, QR and barcode check-in, and a member portal, in French and English.",
+      ],
+    },
+    outcome: {
+      heading: "Where it stands",
+      body: [
+        "The MVP is complete and in a closed beta with the owners of partner clubs. Check-in is a scan instead of a binder, and the owner's dashboard shows the month's revenue and today's classes on one screen.",
+      ],
+    },
+    gallery: [
+      { src: "/work/members-hero.webp", alt: "Members owner dashboard", frame: "safari" },
+      { src: "/work/members-fiche.webp", alt: "Members member profile with attendance and subscription", frame: "safari" },
+      { src: "/work/members-portal-checkin.webp", alt: "Members portal showing a member's check-in card", frame: "iphone" },
+      { src: "/work/members-paiements.webp", alt: "Members payment methods and history", frame: "safari" },
+    ],
+    status: "beta",
+    featured: true,
+  },
+  {
+    slug: "garageops",
+    title: "GarageOps — Garage Management SaaS",
+    name: "GarageOps",
+    client: "G-Solpro",
+    year: "2025",
+    category: "SaaS",
+    role: "Full-stack engineering, web app and mobile app",
+    summary:
+      "A complete platform for auto repair shops: digital inspections, appointments, vehicle files and a mobile app for technicians.",
+    intro:
+      "GarageOps runs the service side of an auto repair shop. Technicians inspect vehicles, tires included, from a phone, the customer receives the report by text, and the shop keeps every vehicle's history, maintenance plan and appointments in one system. It is built for G-Solpro, the company behind OCH Planner.",
+    cover: "/work/garageops-dashboard.webp",
+    stack: ["Next.js", ".NET", "Flutter", "Azure"],
+    challenge: {
+      heading: "The challenge",
+      body: [
+        "A shop sells work by explaining it. When the customer can't see the worn brake pad or the cracked tire, the recommendation sounds like an upsell and gets declined.",
+        "The people using the system are technicians in the bay and advisors at the counter, often at the same time, so the shop floor and the office have to see the same vehicle in real time.",
+      ],
+    },
+    approach: {
+      heading: "What we built",
+      body: [
+        "A web app for the office: a live dashboard, complete vehicle files, customizable inspection forms in French and English, maintenance plans by make and model, appointment requests and staff roles.",
+        "A mobile app for technicians to run inspections and punch their time, and a customer app with phone-number sign-in. Reports go out by text or email and open on a public page the customer can read without an account.",
       ],
     },
     outcome: {
       heading: "The outcome",
       body: [
-        "Front-desk check-in went from a paper binder to a two-second scan. Owners get a live revenue picture instead of a month-end reconciliation, and failed payments surface the day they happen rather than the month after.",
+        "Shops run their inspections, appointments and customer follow-up from one platform, on the desk and in the bay.",
       ],
     },
     gallery: [
-      { src: "/saas-gym.png", alt: "Members owner dashboard", frame: "safari" },
-      { src: "/Demo.png", alt: "Members membership management view", frame: "safari" },
-      { src: "/IphoneMockup.png", alt: "Members mobile check-in", frame: "none" },
+      { src: "/work/garageops-report.webp", alt: "GarageOps inspection report with health score", frame: "safari" },
+      { src: "/work/garageops-visit.webp", alt: "GarageOps visit page with inspection and maintenance plan", frame: "safari" },
+      { src: "/work/garageops-mobile.webp", alt: "GarageOps technician app scanning a VIN label", frame: "iphone" },
     ],
+    status: "live",
     featured: true,
   },
   {
     slug: "och-planner",
-    title: "OCH Planner — Automotive Workshop Scheduling",
+    title: "OCH Planner — Online Store for Garage Label Printers",
     name: "OCH Planner",
-    client: "Optimum Car Health",
+    client: "G Solpro",
     year: "2024",
-    category: "Web App",
-    role: "Product design, full-stack engineering",
+    category: "E-commerce",
+    role: "Design, WordPress and WooCommerce build",
     summary:
-      "Online booking and shop-floor scheduling for an automotive workshop, replacing a phone-and-notebook workflow.",
+      "The online store where garages order OCH Planner's maintenance-reminder label printers, labels and software.",
     intro:
-      "A busy garage loses money two ways: empty bays, and a service advisor who spends half the day on the phone. OCH Planner gives customers self-serve online booking, and gives the shop a single schedule view of every bay, every day.",
-    cover: "/OCHProject.png",
-    coverStyle: "mark",
-    stack: ["Next.js", "React", "TypeScript", "Firebase", "Tailwind CSS"],
+      "OCH Planner sells the windshield reminder stickers mechanics leave after an oil change, along with the thermal printers and software that print them. We built the store garages order from: printers, label refills, ink and software licences, in French and English.",
+    cover: "/work/och-planner-store.webp",
+    stack: ["WordPress", "WooCommerce", "PHP"],
     challenge: {
       heading: "The challenge",
       body: [
-        "Appointments arrived by phone, walk-in and text, and lived in a paper day-book. Double-bookings were routine, and nobody could see tomorrow's capacity without physically reading the book.",
-        "Any replacement had to be usable by technicians with oily hands on a wall-mounted tablet — which ruled out dense, desktop-style interfaces.",
+        "The catalogue looks simple but isn't. A garage has to pick between a stand-alone printer, a networked multi-user system or the software alone with its own printer, and each choice changes what labels and support it needs.",
+        "The team selling it also wanted to run the store themselves: add products, change prices and publish posts without calling a developer.",
       ],
     },
     approach: {
       heading: "What we built",
       body: [
-        "A public booking flow that only ever offers slots the shop can actually service, driven by real bay capacity and service-duration rules rather than a generic calendar widget.",
-        "Behind it, a shop-floor schedule built for glanceability: large touch targets, colour-coded service types, drag-to-reschedule. Firebase keeps the front desk and the floor tablet in sync in real time.",
+        "A WooCommerce store organised around those three setups, with product pages that state plainly what is included, which printers the software supports, and what support costs after the first year.",
+        "Everything sits in standard WordPress, so the client owns the content.",
       ],
     },
     outcome: {
       heading: "The outcome",
       body: [
-        "Customers book themselves into slots the shop can actually service, and the paper day-book is gone. The front desk and the floor work from the same live schedule, so a double-booking has nowhere to come from.",
+        "The store is live and the client has kept extending it on their own since launch, which is exactly what building it on WooCommerce was for.",
       ],
     },
-    gallery: [
-      { src: "/OCHProject.png", alt: "OCH Planner booking interface", frame: "safari" },
-      { src: "/PhiroGarageMock.png", alt: "OCH Planner shop-floor schedule", frame: "none" },
-    ],
+    gallery: [],
+    status: "live",
+    liveUrl: "https://ochplanner.com/",
     featured: true,
   },
   {
@@ -174,35 +225,33 @@ export const projects: Project[] = [
       "A manufacturer's site where products are explored as interactive 3D models instead of flat photographs.",
     intro:
       "Industrial fabrication is a tactile business sold through flat catalogue photos. We rebuilt Soudure FLF's site around interactive Three.js models, so a prospect can turn a part over and understand it before ever picking up the phone.",
-    cover: "/SoudureFLF.png",
+    cover: "/work/soudure-launch.webp",
+    coverCaption: "As launched. Wayback Machine capture, November 2024.",
     stack: ["WordPress", "Three.js", "JavaScript", "PHP", "SCSS"],
     challenge: {
       heading: "The challenge",
       body: [
         "Photographs flatten welded assemblies into something unreadable. The sales team was fielding the same geometry questions on every call.",
-        "The site also had to stay editable by a non-technical team and load acceptably on rural connections — two goals that pull directly against shipping 3D assets.",
+        "The site also had to stay editable by a non-technical team and load acceptably on slow connections, two goals that pull directly against shipping 3D assets.",
       ],
     },
     approach: {
       heading: "What we built",
       body: [
-        "Compressed, Draco-encoded models that stream in progressively behind a static poster image, so the page is readable immediately and becomes interactive a moment later. On slow connections or reduced-motion settings, the poster simply stays.",
-        "Everything around the viewer stayed in WordPress, so the team edits copy and products exactly as they did before.",
+        "Compressed, Draco-encoded models that stream in behind a static poster image, so the page is readable immediately and becomes interactive a moment later. On slow connections or reduced-motion settings, the poster simply stays.",
+        "Everything around the viewer stayed in WordPress, so the team edited copy and products exactly as they did before.",
       ],
     },
     outcome: {
       heading: "The outcome",
       body: [
-        "Prospects can turn a part over and read its geometry before they call, instead of asking the sales team to describe it. The team still edits every page in the WordPress they already knew.",
+        "Prospects could turn a part over and read its geometry before they called, instead of asking the sales team to describe it. The company has since moved to a new site built by another team.",
       ],
     },
     gallery: [
-      {
-        src: "/SoudureFLF.png",
-        alt: "Soudure FLF product page with 3D viewer",
-        frame: "safari",
-      },
+      { src: "/work/soudure-launch-mobile.webp", alt: "Soudure FLF home page on a phone, as launched", frame: "iphone" },
     ],
+    status: "redesigned",
     featured: true,
   },
   {
@@ -216,8 +265,8 @@ export const projects: Project[] = [
     summary:
       "A conversion-focused site for a personal trainer, built around one goal: booked consultations.",
     intro:
-      "A personal trainer's site has exactly one job. We stripped everything that was not moving a visitor toward booking a consultation, then made the remaining path fast and obvious on a phone.",
-    cover: "/TeamOT13.png",
+      "A personal trainer's site has one job. We cut everything that wasn't moving a visitor toward booking a consultation, then made the remaining path fast and obvious on a phone.",
+    cover: "/work/ot13-site.webp",
     stack: ["WordPress", "PHP", "Tailwind CSS", "Google Analytics"],
     challenge: {
       heading: "The challenge",
@@ -229,19 +278,21 @@ export const projects: Project[] = [
     approach: {
       heading: "What we built",
       body: [
-        "A single-narrative page — proof, method, pricing, book — with the booking CTA persistently reachable rather than buried at the bottom.",
+        "A short site, from services and plans to the coach's story, where every page ends on the same action and the booking button stays within reach instead of buried at the bottom.",
         "Local SEO groundwork: structured data, location pages, compressed imagery, and a build that scores well on mobile without a caching plugin propping it up.",
       ],
     },
     outcome: {
       heading: "The outcome",
       body: [
-        "Every section now leads to one action, booking a consultation, and that action stays within reach on a phone from the first screen to the last.",
+        "Every page leads to one action, booking a consultation, and that action stays within reach on a phone from the first screen to the last.",
       ],
     },
     gallery: [
-      { src: "/TeamOT13.png", alt: "Team OT13 landing page", frame: "safari" },
+      { src: "/work/ot13-mobile.webp", alt: "Team OT13 home page on a phone", frame: "iphone" },
     ],
+    status: "live",
+    liveUrl: "https://teamot13.com/",
   },
   {
     slug: "cn-mustang",
@@ -252,10 +303,11 @@ export const projects: Project[] = [
     category: "Website",
     role: "Lead developer, ongoing maintenance",
     summary:
-      "A swim club's public site and member information hub, maintained season over season.",
+      "A swim club's public site and information hub, maintained season over season.",
     intro:
-      "A competitive swim club publishes constantly — schedules, meet results, registration windows — to parents who need the answer in ten seconds on a phone at the pool deck. We rebuilt the site around that reality.",
+      "A competitive swim club publishes constantly, from schedules and meet results to registration windows, for parents who need the answer in ten seconds on a phone at the pool deck. We rebuilt the site around that.",
     cover: "/CNMustang.png",
+    coverCaption: "As launched. The club has since moved to a new site built by another team.",
     stack: ["WordPress", "PHP", "JavaScript", "SCSS"],
     challenge: {
       heading: "The challenge",
@@ -267,19 +319,18 @@ export const projects: Project[] = [
     approach: {
       heading: "What we built",
       body: [
-        "A structured content model for schedules, groups and results, so updating the season means filling in fields rather than editing layout.",
-        "A mobile-first information architecture built around the questions actually being asked, plus ongoing technical maintenance so the club never has to think about updates or security.",
+        "A structured content model for groups, competitions, events, results, stats and news, so updating the season means filling in fields rather than editing layout.",
+        "A mobile-first structure built around the questions parents actually ask, plus ongoing technical maintenance so the club never had to think about updates or security.",
       ],
     },
     outcome: {
       heading: "The outcome",
       body: [
-        "Parents find schedules and registration dates in one place, and the volunteers update each season by filling in fields rather than editing layouts.",
+        "Parents found schedules, results and registration dates in one place, and volunteers updated each season by filling in fields rather than editing layouts.",
       ],
     },
-    gallery: [
-      { src: "/CNMustang.png", alt: "Club de Natation Mustang home page", frame: "safari" },
-    ],
+    gallery: [],
+    status: "redesigned",
     featured: true,
   },
 ];

@@ -40,7 +40,8 @@ export const contactDetails = {
  * client here with their agreement to be named.
  */
 export const clients: string[] = [
-  "Optimum Car Health",
+  "OCH Planner",
+  "GarageOps",
   "Soudure FLF",
   "Club de Natation Mustang",
   "Team OT13",

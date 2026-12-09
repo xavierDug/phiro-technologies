@@ -161,5 +161,11 @@ export const sectionsEn: SectionsDict = {
     screens: "Screens",
     next: "Next case study",
     visitSite: "Visit the live site",
+    status: "Status",
+    statusValues: {
+      live: "Live",
+      redesigned: "Since redesigned by another team. Shown as launched",
+      beta: "Closed beta with partner clubs",
+    },
   },
 };

@@ -11,17 +11,17 @@ import type { Project } from "@/content/projects";
 export const projectsFr: Project[] = [
   {
     slug: "members",
-    title: "Members — SaaS de gestion de gym",
+    title: "Members — SaaS de gestion de club",
     name: "Members",
     client: "Phiro Technologies",
     year: "2025",
     category: "SaaS",
-    role: "Design produit, ingénierie full-stack, infrastructure",
+    role: "Design produit, ingénierie full-stack, infrastructure. Conçu à l'interne avec un ingénieur externe",
     summary:
-      "Un SaaS multilocataire qui gère tout le volet administratif d'un gym : abonnements, paiements, présences et rapports.",
+      "Le SaaS de Phiro pour les clubs d'arts martiaux et de sport : membres, paiements, horaire, présences et boutique au comptoir, dans un seul système.",
     intro:
-      "Les gyms indépendants fonctionnent avec un assemblage de chiffriers, de lecteurs de cartes et de feuilles de présence papier. Members remplace le tout par un seul système : abonnements, abonnements Stripe, entrées à la porte, et un tableau de bord qui répond enfin à la question de savoir si l'entreprise croît vraiment.",
-    cover: "/saas-gym.png",
+      "Les clubs de combat et de sport fonctionnent avec un assemblage de tableurs, de terminaux de paiement et de feuilles de présence. Members réunit tout le volet administratif : abonnements, paiements Stripe, horaire des cours, présences et l'équipement vendu au comptoir. La première version est terminée et roule en bêta fermée avec des clubs partenaires.",
+    cover: "/work/members-hero.webp",
     stack: [
       "Next.js",
       "TypeScript",
@@ -35,69 +35,111 @@ export const projectsFr: Project[] = [
     challenge: {
       heading: "Le défi",
       body: [
-        "Chaque gym que nous avons rencontré utilisait trois ou quatre outils déconnectés. Le statut d'abonnement vivait à un endroit, le statut de paiement à un autre, et les présences dans un cartable à l'accueil. Les réconcilier était une tâche manuelle que quelqu'un faisait le dimanche.",
-        "La contrainte la plus difficile restait la multilocation. Un seul déploiement devait servir plusieurs gyms avec une isolation stricte des données, une facturation par client et une image de marque par client — sans le fardeau de maintenance par client qui tue discrètement les petits produits SaaS.",
+        "Les clubs avec qui on a travaillé utilisaient trois ou quatre outils qui ne se parlaient pas. Le statut des abonnements était à un endroit, les paiements à un autre, et les présences dans un cartable à l'accueil. Quelqu'un réconciliait le tout à la main le dimanche.",
+        "La contrainte la plus difficile était le multi-locataire. Un seul déploiement doit servir plusieurs clubs avec une isolation stricte des données, une facturation et une image propres à chaque club, sans l'entretien client par client qui tue tranquillement les petits SaaS.",
       ],
     },
     approach: {
-      heading: "Ce que nous avons bâti",
+      heading: "Ce qu'on a construit",
       body: [
-        "Une API .NET en architecture propre avec une couche de dépôt au-dessus de Dapper — délibérément sans ORM, pour que chaque requête sur le schéma cloisonné par locataire reste explicite et vérifiable. La résolution du locataire se fait une seule fois, à l'entrée de la requête, et toutes les requêtes en aval en héritent.",
-        "Stripe gère les abonnements, avec des webhooks qui pilotent l'état des adhésions : le statut de paiement et les droits d'accès ne peuvent jamais se contredire. L'interface Next.js est construite autour du quotidien du propriétaire : qui est ici maintenant, qui a cessé de payer, ce qui est entré ce mois-ci.",
+        "Une API .NET en architecture propre, avec une couche de dépôts sur Dapper. Aucun ORM, volontairement : chaque requête sur le schéma par locataire reste explicite et facile à relire. Le locataire est résolu une seule fois, à l'entrée de la requête, et toutes les requêtes en aval en héritent.",
+        "Stripe gère les abonnements, et les webhooks pilotent le statut du membre pour que le paiement et l'accès ne puissent jamais se contredire. Un paiement échoué est relancé automatiquement et le membre reçoit un rappel. Autour de ça : l'horaire avec instructeurs et salles, les ceintures et grades, un point de vente avec TPS et TVQ, les présences par code QR ou code-barres et un portail membre, en français et en anglais.",
+      ],
+    },
+    outcome: {
+      heading: "Où en est le projet",
+      body: [
+        "Le MVP est terminé et en bêta fermée avec les propriétaires de clubs partenaires. La présence se prend d'un scan plutôt que dans un cartable, et le tableau de bord montre les revenus du mois et les cours du jour sur un seul écran.",
+      ],
+    },
+    gallery: [
+      { src: "/work/members-hero.webp", alt: "Tableau de bord du propriétaire dans Members", frame: "safari" },
+      { src: "/work/members-fiche.webp", alt: "Fiche d'un membre avec assiduité et abonnement", frame: "safari" },
+      { src: "/work/members-portal-checkin.webp", alt: "Carte de membre dans le portail Members", frame: "iphone" },
+      { src: "/work/members-paiements.webp", alt: "Modes de paiement et historique d'un membre", frame: "safari" },
+    ],
+    status: "beta",
+    featured: true,
+  },
+  {
+    slug: "garageops",
+    title: "GarageOps — SaaS de gestion de garage",
+    name: "GarageOps",
+    client: "G-Solpro",
+    year: "2025",
+    category: "SaaS",
+    role: "Ingénierie full-stack, application web et mobile",
+    summary:
+      "Une plateforme complète pour les ateliers mécaniques : inspections numériques, rendez-vous, fiches véhicule et application mobile pour les techniciens.",
+    intro:
+      "GarageOps gère tout le volet service d'un atelier mécanique. Le technicien inspecte le véhicule, pneus compris, depuis son téléphone, le client reçoit le rapport par texto, et l'atelier garde l'historique, le plan d'entretien et les rendez-vous de chaque véhicule dans un seul système. Conçu pour G-Solpro, l'entreprise derrière OCH Planner.",
+    cover: "/work/garageops-dashboard.webp",
+    stack: ["Next.js", ".NET", "Flutter", "Azure"],
+    challenge: {
+      heading: "Le défi",
+      body: [
+        "Un atelier vend du travail en l'expliquant. Quand le client ne voit pas la plaquette usée ou le pneu fissuré, la recommandation ressemble à de la vente forcée et elle est refusée.",
+        "Le système est utilisé par les techniciens dans la baie et les conseillers au comptoir, souvent en même temps. L'atelier et le bureau doivent donc voir le même véhicule en temps réel.",
+      ],
+    },
+    approach: {
+      heading: "Ce qu'on a construit",
+      body: [
+        "Une application web pour le bureau : tableau de bord en temps réel, fiches véhicule complètes, formulaires d'inspection personnalisables en français et en anglais, plans d'entretien par marque et modèle, demandes de rendez-vous et rôles d'usagers.",
+        "Une application mobile pour que les techniciens fassent leurs inspections et leur punch, et une application client avec connexion par numéro de téléphone. Les rapports partent par texto ou courriel et s'ouvrent sur une page publique, sans compte.",
       ],
     },
     outcome: {
       heading: "Le résultat",
       body: [
-        "L'accueil est passé d'un cartable papier à un balayage de deux secondes. Les propriétaires ont un portrait des revenus en direct plutôt qu'une réconciliation de fin de mois, et les paiements refusés remontent le jour même plutôt que le mois suivant.",
+        "Les ateliers gèrent leurs inspections, leurs rendez-vous et le suivi client dans une seule plateforme, au bureau comme dans la baie.",
       ],
     },
     gallery: [
-      { src: "/saas-gym.png", alt: "Tableau de bord propriétaire de Members", frame: "safari" },
-      { src: "/Demo.png", alt: "Vue de gestion des abonnements de Members", frame: "safari" },
-      { src: "/IphoneMockup.png", alt: "Accueil mobile de Members", frame: "none" },
+      { src: "/work/garageops-report.webp", alt: "Rapport d'inspection GarageOps avec score santé", frame: "safari" },
+      { src: "/work/garageops-visit.webp", alt: "Page de visite GarageOps avec inspection et plan d'entretien", frame: "safari" },
+      { src: "/work/garageops-mobile.webp", alt: "Application technicien GarageOps qui lit une étiquette VIN", frame: "iphone" },
     ],
+    status: "live",
     featured: true,
   },
   {
     slug: "och-planner",
-    title: "OCH Planner — Planification d'atelier automobile",
+    title: "OCH Planner — Boutique en ligne d'imprimantes d'étiquettes pour garages",
     name: "OCH Planner",
-    client: "Optimum Car Health",
+    client: "G Solpro",
     year: "2024",
-    category: "Web App",
-    role: "Design produit, ingénierie full-stack",
+    category: "E-commerce",
+    role: "Design, développement WordPress et WooCommerce",
     summary:
-      "Réservation en ligne et planification d'atelier pour un garage automobile, en remplacement d'un fonctionnement au téléphone et au carnet.",
+      "La boutique en ligne où les garages commandent les imprimantes d'étiquettes de rappel d'entretien OCH Planner, les étiquettes et le logiciel.",
     intro:
-      "Un garage occupé perd de l'argent de deux façons : des baies vides, et un conseiller au service qui passe la moitié de sa journée au téléphone. OCH Planner offre aux clients une réservation en ligne autonome, et donne à l'atelier une vue unique de l'horaire de chaque baie, chaque jour.",
-    cover: "/OCHProject.png",
-    coverStyle: "mark",
-    stack: ["Next.js", "React", "TypeScript", "Firebase", "Tailwind CSS"],
+      "OCH Planner vend les étiquettes de rappel que les mécaniciens collent dans le pare-brise après un changement d'huile, avec les imprimantes thermiques et le logiciel qui les impriment. On a construit la boutique où les garages commandent : imprimantes, étiquettes, encre et licences, en français et en anglais.",
+    cover: "/work/och-planner-store.webp",
+    stack: ["WordPress", "WooCommerce", "PHP"],
     challenge: {
       heading: "Le défi",
       body: [
-        "Les rendez-vous arrivaient par téléphone, sans rendez-vous et par texto, et vivaient dans un carnet papier. Les doubles réservations étaient courantes, et personne ne pouvait voir la capacité du lendemain sans lire physiquement le carnet.",
-        "Tout remplacement devait être utilisable par des techniciens aux mains huileuses sur une tablette murale — ce qui excluait les interfaces denses de type bureau.",
+        "Le catalogue a l'air simple, mais il ne l'est pas. Un garage doit choisir entre une imprimante autonome, un système multi-usagers en réseau ou le logiciel seul avec sa propre imprimante, et chaque choix change les étiquettes et le soutien dont il a besoin.",
+        "L'équipe voulait aussi gérer la boutique elle-même : ajouter des produits, changer les prix et publier des articles sans appeler un développeur.",
       ],
     },
     approach: {
-      heading: "Ce que nous avons bâti",
+      heading: "Ce qu'on a construit",
       body: [
-        "Un parcours de réservation public qui n'offre que des plages que l'atelier peut réellement servir, piloté par la capacité réelle des baies et les durées de service plutôt que par un widget de calendrier générique.",
-        "Derrière, un horaire d'atelier conçu pour être lu d'un coup d'œil : grandes cibles tactiles, types de service en couleurs, glisser-déposer pour replanifier. Firebase garde l'accueil et la tablette de l'atelier synchronisés en temps réel.",
+        "Une boutique WooCommerce organisée autour de ces trois configurations, avec des fiches produit qui disent clairement ce qui est inclus, quelles imprimantes le logiciel supporte et ce que coûte le soutien après la première année.",
+        "Tout est dans un WordPress standard, donc le contenu appartient au client.",
       ],
     },
     outcome: {
       heading: "Le résultat",
       body: [
-        "Les clients réservent eux-mêmes des plages que l'atelier peut réellement servir, et le carnet papier a disparu. Le comptoir et l'atelier travaillent sur le même horaire en direct : une double réservation n'a plus d'où venir.",
+        "La boutique est en ligne et le client continue de l'enrichir lui-même depuis le lancement, ce qui était justement le but de la bâtir sur WooCommerce.",
       ],
     },
-    gallery: [
-      { src: "/OCHProject.png", alt: "Interface de réservation OCH Planner", frame: "safari" },
-      { src: "/PhiroGarageMock.png", alt: "Horaire d'atelier OCH Planner", frame: "none" },
-    ],
+    gallery: [],
+    status: "live",
+    liveUrl: "https://ochplanner.com/",
     featured: true,
   },
   {
@@ -109,77 +151,77 @@ export const projectsFr: Project[] = [
     category: "Website",
     role: "Design, développement WebGL, intégration WordPress",
     summary:
-      "Le site d'un fabricant où les produits s'explorent en modèles 3D interactifs plutôt qu'en photographies plates.",
+      "Le site d'un fabricant où les produits s'explorent en modèles 3D interactifs plutôt qu'en photos.",
     intro:
-      "La fabrication industrielle est un métier tactile vendu à travers des photos de catalogue plates. Nous avons refait le site de Soudure FLF autour de modèles Three.js interactifs, pour qu'un client potentiel puisse retourner une pièce et la comprendre avant même de décrocher le téléphone.",
-    cover: "/SoudureFLF.png",
+      "La fabrication industrielle est un métier concret qu'on vendait avec des photos de catalogue. On a refait le site de Soudure FLF autour de modèles Three.js interactifs, pour qu'un client potentiel puisse faire tourner une pièce et la comprendre avant même d'appeler.",
+    cover: "/work/soudure-launch.webp",
+    coverCaption: "Tel que livré. Capture de la Wayback Machine, novembre 2024.",
     stack: ["WordPress", "Three.js", "JavaScript", "PHP", "SCSS"],
     challenge: {
       heading: "Le défi",
       body: [
-        "Les photographies aplatissent les assemblages soudés en quelque chose d'illisible. L'équipe des ventes recevait les mêmes questions de géométrie à chaque appel.",
-        "Le site devait aussi rester modifiable par une équipe non technique et se charger convenablement sur des connexions rurales — deux objectifs qui tirent directement contre la livraison d'actifs 3D.",
+        "Une photo aplatit un assemblage soudé au point de le rendre illisible. L'équipe de vente répondait aux mêmes questions de géométrie à chaque appel.",
+        "Le site devait aussi rester modifiable par une équipe non technique et se charger correctement sur des connexions lentes, deux objectifs qui vont directement à l'encontre de la 3D.",
       ],
     },
     approach: {
-      heading: "Ce que nous avons bâti",
+      heading: "Ce qu'on a construit",
       body: [
-        "Des modèles compressés, encodés en Draco, qui se chargent progressivement derrière une image fixe : la page est lisible immédiatement et devient interactive un instant plus tard. Sur les connexions lentes ou en mode mouvement réduit, l'image fixe reste, tout simplement.",
-        "Tout ce qui entoure la visionneuse est resté dans WordPress, pour que l'équipe modifie les textes et les produits exactement comme avant.",
+        "Des modèles compressés en Draco qui se chargent derrière une image fixe : la page est lisible tout de suite et devient interactive un instant plus tard. Sur une connexion lente ou avec les animations réduites, l'image fixe reste simplement en place.",
+        "Tout le reste est resté dans WordPress, donc l'équipe modifiait les textes et les produits comme avant.",
       ],
     },
     outcome: {
       heading: "Le résultat",
       body: [
-        "Les clients potentiels peuvent retourner une pièce et en comprendre la géométrie avant d'appeler, au lieu de demander à l'équipe de vente de la décrire. L'équipe modifie toujours chaque page dans le WordPress qu'elle connaissait déjà.",
+        "Les clients potentiels pouvaient faire tourner une pièce et en lire la géométrie avant d'appeler, au lieu de demander à l'équipe de vente de la décrire. L'entreprise a depuis un nouveau site, fait par une autre équipe.",
       ],
     },
     gallery: [
-      {
-        src: "/SoudureFLF.png",
-        alt: "Page produit Soudure FLF avec visionneuse 3D",
-        frame: "safari",
-      },
+      { src: "/work/soudure-launch-mobile.webp", alt: "Accueil de Soudure FLF sur téléphone, tel que livré", frame: "iphone" },
     ],
+    status: "redesigned",
     featured: true,
   },
   {
     slug: "coach-fitness",
-    title: "Team OT13 — Entraînement personnel",
+    title: "Team OT13 — Entraînement privé",
     name: "Team OT13",
     client: "Team OT13",
     year: "2023",
     category: "Website",
-    role: "Design, intégration WordPress, référencement",
+    role: "Design, intégration WordPress, SEO",
     summary:
-      "Un site axé sur la conversion pour un entraîneur personnel, construit autour d'un seul objectif : des consultations réservées.",
+      "Un site pensé pour la conversion, pour un entraîneur privé, avec un seul objectif : des consultations réservées.",
     intro:
-      "Le site d'un entraîneur personnel a exactement une tâche. Nous avons retiré tout ce qui ne rapprochait pas un visiteur d'une consultation, puis rendu le chemin restant rapide et évident sur un téléphone.",
-    cover: "/TeamOT13.png",
+      "Le site d'un entraîneur privé a une seule job. On a retiré tout ce qui n'amenait pas le visiteur vers une consultation, puis on a rendu ce chemin rapide et évident sur téléphone.",
+    cover: "/work/ot13-site.webp",
     stack: ["WordPress", "PHP", "Tailwind CSS", "Google Analytics"],
     challenge: {
       heading: "Le défi",
       body: [
-        "Le site précédent était une brochure : beaucoup de pages, aucun chemin. Les visiteurs arrivaient, lisaient, et repartaient sans prochaine étape.",
-        "La quasi-totalité du trafic était mobile et local : la performance mobile et la visibilité en recherche locale comptaient bien plus que le fini sur ordinateur.",
+        "L'ancien site était une brochure : beaucoup de pages, aucun chemin. Les visiteurs arrivaient, lisaient et repartaient sans prochaine étape.",
+        "Presque tout le trafic était mobile et local, donc la performance mobile et la visibilité en recherche locale comptaient bien plus que le fini sur ordinateur.",
       ],
     },
     approach: {
-      heading: "Ce que nous avons bâti",
+      heading: "Ce qu'on a construit",
       body: [
-        "Une page à récit unique — preuve, méthode, tarifs, réservation — avec l'appel à l'action de réservation constamment accessible plutôt qu'enterré au bas de la page.",
-        "Les fondations du référencement local : données structurées, pages de localisation, images compressées, et une intégration qui obtient de bons scores sur mobile sans qu'une extension de mise en cache la soutienne.",
+        "Un site court, des services et forfaits à l'histoire du coach, où chaque page se termine sur la même action et où le bouton de réservation reste à portée de main au lieu d'être enfoui en bas.",
+        "Les bases du SEO local : données structurées, pages par emplacement, images compressées, et un site qui performe sur mobile sans plugin de cache pour le soutenir.",
       ],
     },
     outcome: {
       heading: "Le résultat",
       body: [
-        "Chaque section mène à une seule action, réserver une consultation, et cette action reste à portée de pouce sur mobile, du premier écran au dernier.",
+        "Chaque page mène à une seule action, réserver une consultation, et cette action reste à portée de pouce du premier écran au dernier.",
       ],
     },
     gallery: [
-      { src: "/TeamOT13.png", alt: "Page d'atterrissage de Team OT13", frame: "safari" },
+      { src: "/work/ot13-mobile.webp", alt: "Accueil de Team OT13 sur téléphone", frame: "iphone" },
     ],
+    status: "live",
+    liveUrl: "https://teamot13.com/",
   },
   {
     slug: "cn-mustang",
@@ -190,38 +232,34 @@ export const projectsFr: Project[] = [
     category: "Website",
     role: "Développeur principal, maintenance continue",
     summary:
-      "Le site public et le centre d'information des membres d'un club de natation, maintenu saison après saison.",
+      "Le site public et le centre d'information d'un club de natation, entretenu saison après saison.",
     intro:
-      "Un club de natation compétitive publie constamment — horaires, résultats de compétitions, périodes d'inscription — à des parents qui ont besoin de la réponse en dix secondes, sur un téléphone, au bord de la piscine. Nous avons refait le site autour de cette réalité.",
+      "Un club de natation compétitif publie sans arrêt, des horaires et résultats aux périodes d'inscription, pour des parents qui veulent la réponse en dix secondes sur leur téléphone au bord de la piscine. On a refait le site en fonction de ça.",
     cover: "/CNMustang.png",
+    coverCaption: "Tel que livré. Le club a depuis un nouveau site, fait par une autre équipe.",
     stack: ["WordPress", "PHP", "JavaScript", "SCSS"],
     challenge: {
       heading: "Le défi",
       body: [
-        "L'information de la saison était éparpillée entre des PDF, des publications Facebook et des courriels. Les parents posaient les mêmes questions aux bénévoles chaque semaine, faute d'un seul endroit fiable où regarder.",
-        "Les personnes qui maintiennent le site sont des bénévoles, pas des éditeurs web : tout ce qui aurait exigé une aisance technique se serait dégradé en une saison.",
+        "L'information de la saison était éparpillée entre des PDF, des publications Facebook et des courriels. Les parents posaient les mêmes questions aux bénévoles chaque semaine parce qu'il n'y avait aucun endroit fiable où regarder.",
+        "Le site est entretenu par des bénévoles, pas des éditeurs web, donc tout ce qui demandait de l'aisance technique allait se dégrader en une saison.",
       ],
     },
     approach: {
-      heading: "Ce que nous avons bâti",
+      heading: "Ce qu'on a construit",
       body: [
-        "Un modèle de contenu structuré pour les horaires, les groupes et les résultats : mettre la saison à jour consiste à remplir des champs plutôt qu'à modifier une mise en page.",
-        "Une architecture d'information pensée d'abord pour le mobile et bâtie autour des questions réellement posées, plus une maintenance technique continue pour que le club n'ait jamais à penser aux mises à jour ni à la sécurité.",
+        "Un modèle de contenu structuré pour les groupes, compétitions, événements, résultats, statistiques et nouvelles, pour que mettre la saison à jour veuille dire remplir des champs plutôt que modifier la mise en page.",
+        "Une structure pensée mobile d'abord autour des questions que les parents posent vraiment, et une maintenance technique continue pour que le club n'ait jamais à penser aux mises à jour ou à la sécurité.",
       ],
     },
     outcome: {
       heading: "Le résultat",
       body: [
-        "Les parents trouvent horaires et dates d'inscription au même endroit, et les bénévoles mettent chaque saison à jour en remplissant des champs plutôt qu'en modifiant la mise en page.",
+        "Les parents trouvaient les horaires, les résultats et les dates d'inscription au même endroit, et les bénévoles mettaient la saison à jour en remplissant des champs plutôt qu'en modifiant des mises en page.",
       ],
     },
-    gallery: [
-      {
-        src: "/CNMustang.png",
-        alt: "Page d'accueil du Club de Natation Mustang",
-        frame: "safari",
-      },
-    ],
+    gallery: [],
+    status: "redesigned",
     featured: true,
   },
 ];
