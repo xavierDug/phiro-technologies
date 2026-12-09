@@ -155,7 +155,7 @@ export const projectsFr: Project[] = [
     intro:
       "La fabrication industrielle est un métier concret qu'on vendait avec des photos de catalogue. On a refait le site de Soudure FLF autour de modèles Three.js interactifs, pour qu'un client potentiel puisse faire tourner une pièce et la comprendre avant même d'appeler.",
     cover: "/work/soudure-launch.webp",
-    coverCaption: "Tel que livré. Capture de la Wayback Machine, novembre 2024.",
+    coverCaption: "Tel que livré. L'entreprise a depuis un nouveau site, fait par une autre équipe.",
     stack: ["WordPress", "Three.js", "JavaScript", "PHP", "SCSS"],
     challenge: {
       heading: "Le défi",
@@ -177,9 +177,7 @@ export const projectsFr: Project[] = [
         "Les clients potentiels pouvaient faire tourner une pièce et en lire la géométrie avant d'appeler, au lieu de demander à l'équipe de vente de la décrire. L'entreprise a depuis un nouveau site, fait par une autre équipe.",
       ],
     },
-    gallery: [
-      { src: "/work/soudure-launch-mobile.webp", alt: "Accueil de Soudure FLF sur téléphone, tel que livré", frame: "iphone" },
-    ],
+    gallery: [],
     status: "redesigned",
     featured: true,
   },

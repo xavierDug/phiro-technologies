@@ -226,7 +226,7 @@ export const projects: Project[] = [
     intro:
       "Industrial fabrication is a tactile business sold through flat catalogue photos. We rebuilt Soudure FLF's site around interactive Three.js models, so a prospect can turn a part over and understand it before ever picking up the phone.",
     cover: "/work/soudure-launch.webp",
-    coverCaption: "As launched. Wayback Machine capture, November 2024.",
+    coverCaption: "As launched. The company has since moved to a new site built by another team.",
     stack: ["WordPress", "Three.js", "JavaScript", "PHP", "SCSS"],
     challenge: {
       heading: "The challenge",
@@ -248,9 +248,7 @@ export const projects: Project[] = [
         "Prospects could turn a part over and read its geometry before they called, instead of asking the sales team to describe it. The company has since moved to a new site built by another team.",
       ],
     },
-    gallery: [
-      { src: "/work/soudure-launch-mobile.webp", alt: "Soudure FLF home page on a phone, as launched", frame: "iphone" },
-    ],
+    gallery: [],
     status: "redesigned",
     featured: true,
   },
