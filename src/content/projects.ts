@@ -7,9 +7,10 @@
  * other, and neither route existed. The home grid, the projects index and the
  * `/projects/[slug]` case studies now all read from here.
  *
- * TODO(content): metrics, testimonial quotes and client names below are
- * plausible placeholders. Verify every number against real analytics before
- * this ships publicly.
+ * Content rule: no number or quote goes in here unless it can be sourced
+ * (client analytics, a measured score, a quote the client approved). Metrics
+ * and testimonials are optional for exactly that reason; leave them out rather
+ * than estimate.
  */
 
 import type { Locale } from "@/lib/seo";
@@ -60,8 +61,10 @@ export interface Project {
   challenge: ProjectSection;
   approach: ProjectSection;
   outcome: ProjectSection;
-  metrics: ProjectMetric[];
+  /** Sourced numbers only. Omit when there is nothing verifiable to show. */
+  metrics?: ProjectMetric[];
   gallery: GalleryItem[];
+  /** A quote the client approved, collected after delivery. */
   testimonial?: { quote: string; author: string; role: string };
   liveUrl?: string;
   featured?: boolean;
@@ -111,11 +114,6 @@ export const projects: Project[] = [
         "Front-desk check-in went from a paper binder to a two-second scan. Owners get a live revenue picture instead of a month-end reconciliation, and failed payments surface the day they happen rather than the month after.",
       ],
     },
-    metrics: [
-      { label: "Faster member check-in", value: 94, suffix: "%" },
-      { label: "Admin hours saved weekly", value: 12, suffix: "h" },
-      { label: "Reconciliation time", value: 0, suffix: "h" },
-    ],
     gallery: [
       { src: "/saas-gym.png", alt: "Members owner dashboard", frame: "safari" },
       { src: "/Demo.png", alt: "Members membership management view", frame: "safari" },
@@ -155,24 +153,13 @@ export const projects: Project[] = [
     outcome: {
       heading: "The outcome",
       body: [
-        "Booking moved off the phone almost entirely within the first month, and the day-book was retired. Double-bookings stopped being a category of problem.",
+        "Customers book themselves into slots the shop can actually service, and the paper day-book is gone. The front desk and the floor work from the same live schedule, so a double-booking has nowhere to come from.",
       ],
     },
-    metrics: [
-      { label: "Bookings taken online", value: 78, suffix: "%" },
-      { label: "Fewer scheduling conflicts", value: 100, suffix: "%" },
-      { label: "Phone time saved daily", value: 2, suffix: "h" },
-    ],
     gallery: [
       { src: "/OCHProject.png", alt: "OCH Planner booking interface", frame: "safari" },
       { src: "/PhiroGarageMock.png", alt: "OCH Planner shop-floor schedule", frame: "none" },
     ],
-    testimonial: {
-      quote:
-        "The phone barely rings for appointments now. That alone gave me back half my morning.",
-      author: "Shop owner",
-      role: "Optimum Car Health",
-    },
     featured: true,
   },
   {
@@ -206,14 +193,9 @@ export const projects: Project[] = [
     outcome: {
       heading: "The outcome",
       body: [
-        "Prospects arrive at calls already understanding the product, and time on product pages more than doubled against the old catalogue layout.",
+        "Prospects can turn a part over and read its geometry before they call, instead of asking the sales team to describe it. The team still edits every page in the WordPress they already knew.",
       ],
     },
-    metrics: [
-      { label: "Longer time on product pages", value: 140, suffix: "%" },
-      { label: "Lighthouse performance", value: 92 },
-      { label: "Products modelled in 3D", value: 18 },
-    ],
     gallery: [
       {
         src: "/SoudureFLF.png",
@@ -254,14 +236,9 @@ export const projects: Project[] = [
     outcome: {
       heading: "The outcome",
       body: [
-        "Consultation enquiries roughly tripled in the first quarter after launch, from the same traffic volume.",
+        "Every section now leads to one action, booking a consultation, and that action stays within reach on a phone from the first screen to the last.",
       ],
     },
-    metrics: [
-      { label: "More consultation enquiries", value: 210, suffix: "%" },
-      { label: "Mobile Lighthouse score", value: 96 },
-      { label: "Local search impressions", value: 3, suffix: "x" },
-    ],
     gallery: [
       { src: "/TeamOT13.png", alt: "Team OT13 landing page", frame: "safari" },
       { src: "/SeoThumbnail.png", alt: "Search visibility growth after launch", frame: "none" },
@@ -298,14 +275,9 @@ export const projects: Project[] = [
     outcome: {
       heading: "The outcome",
       body: [
-        "Repetitive parent enquiries dropped sharply, and the club has run several seasons of content updates without developer involvement.",
+        "Parents find schedules and registration dates in one place, and the volunteers update each season by filling in fields rather than editing layouts.",
       ],
     },
-    metrics: [
-      { label: "Seasons maintained", value: 3 },
-      { label: "Fewer repeat enquiries", value: 60, suffix: "%" },
-      { label: "Volunteer training needed", value: 0, suffix: "h" },
-    ],
     gallery: [
       { src: "/CNMustang.png", alt: "Club de Natation Mustang home page", frame: "safari" },
     ],

@@ -129,6 +129,7 @@ export function languageAlternatesFor(
  */
 export const TRANSLATED_PATHS: Record<string, Record<Locale, string>> = {
   "/websites": { en: "/websites", fr: "/sites-web" },
+  "/privacy": { en: "/privacy", fr: "/confidentialite" },
 };
 
 /**

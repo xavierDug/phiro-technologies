@@ -52,6 +52,7 @@ export const en: Dictionary = {
     studio: "Studio",
     services: "Services",
     contact: "Contact",
+    privacy: "Privacy",
   },
   common: {
     startProject: "Start a project",

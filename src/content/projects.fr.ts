@@ -52,11 +52,6 @@ export const projectsFr: Project[] = [
         "L'accueil est passé d'un cartable papier à un balayage de deux secondes. Les propriétaires ont un portrait des revenus en direct plutôt qu'une réconciliation de fin de mois, et les paiements refusés remontent le jour même plutôt que le mois suivant.",
       ],
     },
-    metrics: [
-      { label: "Accueil des membres plus rapide", value: 94, suffix: "%" },
-      { label: "Heures d'administration économisées par semaine", value: 12, suffix: "h" },
-      { label: "Temps de réconciliation", value: 0, suffix: "h" },
-    ],
     gallery: [
       { src: "/saas-gym.png", alt: "Tableau de bord propriétaire de Members", frame: "safari" },
       { src: "/Demo.png", alt: "Vue de gestion des abonnements de Members", frame: "safari" },
@@ -96,24 +91,13 @@ export const projectsFr: Project[] = [
     outcome: {
       heading: "Le résultat",
       body: [
-        "La réservation a quitté le téléphone presque entièrement dès le premier mois, et le carnet a été mis de côté. Les doubles réservations ont cessé d'être une catégorie de problème.",
+        "Les clients réservent eux-mêmes des plages que l'atelier peut réellement servir, et le carnet papier a disparu. Le comptoir et l'atelier travaillent sur le même horaire en direct : une double réservation n'a plus d'où venir.",
       ],
     },
-    metrics: [
-      { label: "Réservations prises en ligne", value: 78, suffix: "%" },
-      { label: "Moins de conflits d'horaire", value: 100, suffix: "%" },
-      { label: "Temps au téléphone économisé par jour", value: 2, suffix: "h" },
-    ],
     gallery: [
       { src: "/OCHProject.png", alt: "Interface de réservation OCH Planner", frame: "safari" },
       { src: "/PhiroGarageMock.png", alt: "Horaire d'atelier OCH Planner", frame: "none" },
     ],
-    testimonial: {
-      quote:
-        "Le téléphone ne sonne pratiquement plus pour les rendez-vous. Ça seul m'a redonné la moitié de mes matinées.",
-      author: "Propriétaire",
-      role: "Optimum Car Health",
-    },
     featured: true,
   },
   {
@@ -147,14 +131,9 @@ export const projectsFr: Project[] = [
     outcome: {
       heading: "Le résultat",
       body: [
-        "Les clients potentiels arrivent aux appels en comprenant déjà le produit, et le temps passé sur les pages produits a plus que doublé par rapport à l'ancien catalogue.",
+        "Les clients potentiels peuvent retourner une pièce et en comprendre la géométrie avant d'appeler, au lieu de demander à l'équipe de vente de la décrire. L'équipe modifie toujours chaque page dans le WordPress qu'elle connaissait déjà.",
       ],
     },
-    metrics: [
-      { label: "Temps passé sur les pages produits", value: 140, suffix: "%" },
-      { label: "Performance Lighthouse", value: 92 },
-      { label: "Produits modélisés en 3D", value: 18 },
-    ],
     gallery: [
       {
         src: "/SoudureFLF.png",
@@ -195,14 +174,9 @@ export const projectsFr: Project[] = [
     outcome: {
       heading: "Le résultat",
       body: [
-        "Les demandes de consultation ont environ triplé au premier trimestre après le lancement, à volume de trafic égal.",
+        "Chaque section mène à une seule action, réserver une consultation, et cette action reste à portée de pouce sur mobile, du premier écran au dernier.",
       ],
     },
-    metrics: [
-      { label: "Plus de demandes de consultation", value: 210, suffix: "%" },
-      { label: "Score Lighthouse mobile", value: 96 },
-      { label: "Impressions en recherche locale", value: 3, suffix: "x" },
-    ],
     gallery: [
       { src: "/TeamOT13.png", alt: "Page d'atterrissage de Team OT13", frame: "safari" },
       {
@@ -243,14 +217,9 @@ export const projectsFr: Project[] = [
     outcome: {
       heading: "Le résultat",
       body: [
-        "Les demandes répétitives des parents ont fortement diminué, et le club a mené plusieurs saisons de mises à jour de contenu sans intervention de développeur.",
+        "Les parents trouvent horaires et dates d'inscription au même endroit, et les bénévoles mettent chaque saison à jour en remplissant des champs plutôt qu'en modifiant la mise en page.",
       ],
     },
-    metrics: [
-      { label: "Saisons maintenues", value: 3 },
-      { label: "Moins de demandes répétées", value: 60, suffix: "%" },
-      { label: "Formation des bénévoles requise", value: 0, suffix: "h" },
-    ],
     gallery: [
       {
         src: "/CNMustang.png",

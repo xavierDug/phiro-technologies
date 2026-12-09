@@ -48,19 +48,19 @@ export const metadata: Metadata = {
   // ranking signals across two hostnames.
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — Custom Software & Web Development in Montréal`,
+    default: `${SITE_NAME} — Web Design & Development in Montréal`,
     template: `%s — ${SITE_NAME}`,
   },
   description:
-    "Montréal software studio building custom SaaS platforms, web applications and marketing sites. Clean architecture, measurable performance, support past launch.",
+    "Montréal web studio building fast, clear websites for small businesses, in French and English, plus the web apps behind them when a site is not enough.",
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
   category: "technology",
   keywords: [
-    "software development Montréal",
-    "custom SaaS development",
+    "web design Montréal",
+    "website development Montréal",
     "web development agency Québec",
     "Next.js development",
     ".NET development",
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: `${SITE_NAME} — ${SITE_TAGLINE}`,
     description:
-      "Montréal software studio building custom SaaS platforms, web applications and marketing sites that still make sense in three years.",
+      "Montréal web studio building fast, clear websites for small businesses, and the web apps behind them when a site is not enough.",
     url: SITE_URL,
     locale: OG_LOCALE[DEFAULT_LOCALE],
     alternateLocale: [OG_LOCALE.fr],
@@ -87,7 +87,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${SITE_NAME} — ${SITE_TAGLINE}`,
     description:
-      "Montréal software studio building custom SaaS platforms, web applications and marketing sites.",
+      "Montréal web studio building fast, clear websites for small businesses.",
     images: ["/SeoThumbnail.png"],
   },
   robots: {
