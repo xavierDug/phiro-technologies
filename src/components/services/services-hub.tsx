@@ -160,7 +160,18 @@ export function ServicesHub({ locale }: { locale: Locale }) {
           </div>
 
           <div className="mt-20">
-            <h2 className="eyebrow mb-6">{hub.industriesLabel}</h2>
+            <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+              <h2 className="eyebrow shrink-0">{hub.industriesLabel}</h2>
+              <p className="text-sm text-muted sm:text-right">
+                {hub.industriesNote}{" "}
+                <Link
+                  href={localePath("/contact", locale)}
+                  className="whitespace-nowrap text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-ink"
+                >
+                  {hub.industriesNoteLink}
+                </Link>
+              </p>
+            </div>
             <IndustryCards keys={industries} offset={services.length} pages={pages} locale={locale} />
           </div>
         </div>

@@ -74,6 +74,9 @@ export interface ServicesChrome {
     lead: string;
     servicesLabel: string;
     industriesLabel: string;
+    /** Beside the industry cards: these are examples, not a limit. */
+    industriesNote: string;
+    industriesNoteLink: string;
     /** Clients by area, for the service-area line. */
     areaLabel: string;
     areas: string[];
@@ -83,6 +86,8 @@ export interface ServicesChrome {
   breadcrumbHome: string;
   breadcrumbServices: string;
   relatedTitle: string;
+  /** Before the link to the page's blog article. */
+  guideLabel: string;
   learnMore: string;
   seeCaseStudy: string;
   /** Hero stage: title of the facts card, and the label on each capture of real work. */
