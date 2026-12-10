@@ -1,4 +1,5 @@
 import type { Dictionary } from "@/content/dictionaries/types";
+import { SERVICES_HUB } from "@/content/service-paths";
 import { TRANSLATED_PATHS, localePath, stripLocale, type Locale } from "@/lib/seo";
 
 /**
@@ -21,12 +22,14 @@ export const OCH_PATH = "/och-planner";
 
 /**
  * The header's call to action. Everywhere it starts a project; on the
- * website-packages page it books the 15-minute call on that same page, and on
- * the OCH Planner partner page it jumps to that page's lead form.
+ * website-packages page and the service pages it books the 15-minute call on
+ * that same page, and on the OCH Planner partner page it jumps to that page's
+ * lead form.
  */
 export function headerCta(pathname: string, dict: Dictionary, locale: Locale): NavLink {
   const path = stripLocale(pathname);
-  if (path === TRANSLATED_PATHS["/websites"][locale]) {
+  // Service pages carry the same booking form at #book.
+  if (path === TRANSLATED_PATHS["/websites"][locale] || path.startsWith(`${SERVICES_HUB}/`)) {
     return { href: `#${OFFER_ANCHORS[locale].book}`, label: dict.common.bookCall };
   }
   if (path === OCH_PATH) {
@@ -54,7 +57,7 @@ export interface NavLink {
  */
 const NAV_ITEMS = [
   { key: "work", path: "/projects" },
-  { key: "services", path: "/#services" },
+  { key: "services", path: "/services" },
   { key: "about", path: "/about" },
   { key: "blog", path: "/blog" },
 ] as const satisfies readonly { key: keyof Dictionary["nav"]; path: string }[];

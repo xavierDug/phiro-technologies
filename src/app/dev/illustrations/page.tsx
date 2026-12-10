@@ -9,11 +9,11 @@ import { illustrations } from '@/components/illustrations/registry'
  * Returns 404 in production builds.
  * Next 15+: searchParams is a Promise. On Next 13/14 make it a plain object and drop the await.
  */
-type Params = { name?: string; w?: string; theme?: string; bg?: string }
+type Params = { name?: string; w?: string; theme?: string; bg?: string; locale?: string }
 
 export default async function Page({ searchParams }: { searchParams: Promise<Params> }) {
   if (process.env.NODE_ENV === 'production') notFound()
-  const { name, w, theme, bg } = await searchParams
+  const { name, w, theme, bg, locale } = await searchParams
   const dark = theme === 'dark'
 
   if (!name) {
@@ -57,7 +57,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Par
           boxShadow: bg === 'none' ? 'none' : dark ? '0 0 0 1px oklch(1 0 0 / 0.08)' : '0 0 0 1px oklch(0.2 0.01 260 / 0.08)',
         }}
       >
-        <Illustration />
+        <Illustration locale={locale === 'fr' ? 'fr' : 'en'} />
       </div>
     </div>
   )

@@ -4,6 +4,7 @@ import { OFFER_ANCHORS } from "@/content/navigation";
 import { OFFER_PRICES, formatPrice, getOffer } from "@/content/offer";
 import { contactDetails } from "@/content/site";
 import type { Locale } from "@/lib/seo";
+import type { OfferPackageId } from "@/server/leads/offer-lead.dto";
 
 const TERM = "font-mono text-xs uppercase tracking-[0.14em] text-on-ink-faint";
 const LINK = "transition-colors duration-300 hover:text-gold";
@@ -12,7 +13,16 @@ const LINK = "transition-colors duration-300 hover:text-gold";
  * The closing dark band, which here is the booking form rather than a link
  * away. Replaces ClosingCta on this page; the footer follows as usual.
  */
-export function BookingSection({ locale }: { locale: Locale }) {
+export function BookingSection({
+  locale,
+  source,
+  defaultPackage,
+}: {
+  locale: Locale;
+  /** Tags the lead with the page it came from when there is no outreach `?ref=`. */
+  source?: string;
+  defaultPackage?: OfferPackageId;
+}) {
   const copy = getOffer(locale).booking;
   const prices = {
     essential: formatPrice(OFFER_PRICES.essential, locale),
@@ -57,7 +67,7 @@ export function BookingSection({ locale }: { locale: Locale }) {
           </dl>
         </div>
 
-        <BookingForm copy={copy} locale={locale} prices={prices} />
+        <BookingForm copy={copy} locale={locale} prices={prices} source={source} defaultPackage={defaultPackage} />
       </div>
     </section>
   );

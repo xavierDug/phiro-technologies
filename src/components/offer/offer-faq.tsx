@@ -10,8 +10,10 @@ import type { Locale } from "@/lib/seo";
  * Native <details>: works without JS, keyboard-accessible, and the open/close
  * needs no height animation. The plus turns into a cross.
  */
-export function OfferFaq({ locale }: { locale: Locale }) {
+/** `items` replaces the package questions, for pages with their own (service pages). */
+export function OfferFaq({ locale, items }: { locale: Locale; items?: { question: string; answer: string }[] }) {
   const copy = getOffer(locale).faq;
+  const questions = items ?? copy.items;
 
   return (
     <section aria-labelledby="faq-title">
@@ -34,7 +36,7 @@ export function OfferFaq({ locale }: { locale: Locale }) {
         </div>
 
         <Reveal className="border-t border-line">
-          {copy.items.map((item, i) => (
+          {questions.map((item, i) => (
             <details key={item.question} open={i === 0} className="group border-b border-line">
               <summary className="flex min-h-[4.75rem] cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
                 <span className="font-display text-xl leading-snug font-medium tracking-[-0.02em] transition-colors group-hover:text-ink-soft">

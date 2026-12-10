@@ -27,6 +27,18 @@ const WEBSITE_ID = `${SITE_URL}/#website`;
 
 type JsonLd = Record<string, unknown>;
 
+/**
+ * Where the studio works: Montréal first, then the South Shore, Laval and the
+ * North Shore. One list, shared by the Organization and every Service node.
+ */
+const AREA_SERVED: JsonLd[] = [
+  { "@type": "City", name: "Montréal" },
+  { "@type": "City", name: "Laval" },
+  { "@type": "AdministrativeArea", name: "Rive-Sud de Montréal" },
+  { "@type": "AdministrativeArea", name: "Rive-Nord de Montréal" },
+  { "@type": "AdministrativeArea", name: "Québec" },
+];
+
 export function organizationSchema(): JsonLd {
   return {
     "@type": ["Organization", "ProfessionalService"],
@@ -59,11 +71,7 @@ export function organizationSchema(): JsonLd {
     },
     // Service-area business, not a storefront: describe the reach rather than
     // claiming a walk-in address we do not publish.
-    areaServed: [
-      { "@type": "City", name: "Montréal" },
-      { "@type": "AdministrativeArea", name: "Québec" },
-      { "@type": "Country", name: "Canada" },
-    ],
+    areaServed: AREA_SERVED,
     knowsLanguage: ["en-CA", "fr-CA"],
     contactPoint: {
       "@type": "ContactPoint",
@@ -146,6 +154,39 @@ export function articleSchema(
     ...(article.section ? { articleSection: article.section } : {}),
     ...(article.tags?.length ? { keywords: article.tags.join(", ") } : {}),
     ...(article.wordCount ? { wordCount: article.wordCount } : {}),
+  };
+}
+
+export interface ServiceSchemaInput {
+  name: string;
+  description: string;
+  /** Locale-free path. */
+  path: string;
+  serviceType: string;
+  /** Lowest fixed price in CAD, when the service has one. */
+  lowPrice?: number;
+}
+
+export function serviceSchema(service: ServiceSchemaInput, locale: Locale = "en"): JsonLd {
+  const url = absoluteUrl(service.path, locale);
+  return {
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: service.name,
+    description: service.description,
+    serviceType: service.serviceType,
+    url,
+    provider: { "@id": ORG_ID },
+    areaServed: AREA_SERVED,
+    ...(service.lowPrice
+      ? {
+          offers: {
+            "@type": "AggregateOffer",
+            lowPrice: service.lowPrice,
+            priceCurrency: "CAD",
+          },
+        }
+      : {}),
   };
 }
 

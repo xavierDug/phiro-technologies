@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { allPosts, translationPaths } from "@/content/blog";
 import { PRIVACY_LAST_UPDATED } from "@/content/privacy";
 import { projects } from "@/content/projects";
+import { SERVICE_KEYS, servicePath } from "@/content/service-paths";
 import {
   LOCALES,
   SITE_URL,
@@ -32,6 +33,7 @@ interface RouteSpec {
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: RouteSpec[] = [
     { path: "/", priority: 1.0, changeFrequency: "monthly" },
+    { path: "/services", priority: 0.9, changeFrequency: "monthly" },
     { path: "/projects", priority: 0.9, changeFrequency: "monthly" },
     { path: "/blog", priority: 0.9, changeFrequency: "weekly" },
     { path: "/about", priority: 0.8, changeFrequency: "yearly" },
@@ -76,7 +78,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: { languages: languageAlternatesFor(privacy) },
   }));
 
-  return [...localised, ...translatedRoutes, ...postRoutes];
+  // Service and industry pages: translated slugs, paired per page.
+  const serviceRoutes: MetadataRoute.Sitemap = SERVICE_KEYS.flatMap((key) => {
+    const paths = { en: servicePath(key, "en"), fr: servicePath(key, "fr") };
+    return LOCALES.map((locale) => ({
+      url: absoluteUrl(paths[locale], locale),
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+      alternates: { languages: languageAlternatesFor(paths) },
+    }));
+  });
+
+  return [...localised, ...serviceRoutes, ...translatedRoutes, ...postRoutes];
 }
 
 export const baseUrl = SITE_URL;
