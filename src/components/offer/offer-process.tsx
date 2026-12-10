@@ -61,7 +61,7 @@ export function ProcessSteps({ locale, heading, description, steps, icons }: Pro
   );
 }
 
-/** The website-package steps, shared by `/websites` and the package-based service pages. */
+/** The website-package steps, shared by the package-based service pages. */
 export function OfferProcess({ locale }: { locale: Locale }) {
   const copy = getOffer(locale).process;
   return (

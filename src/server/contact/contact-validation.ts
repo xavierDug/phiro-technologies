@@ -1,3 +1,5 @@
+import { parseAttribution } from "@/server/attribution/attribution-validation";
+
 import {
     isBudgetId,
     isProjectTypeId,
@@ -111,6 +113,7 @@ export function parseContactRequest(raw: unknown): ContactValidationResult {
             budget,
             timeline,
             message: message.slice(0, MAX_MESSAGE_LENGTH),
+            attribution: parseAttribution(input.attribution),
         },
     };
 }

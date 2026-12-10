@@ -12,7 +12,7 @@ export const post: Post = {
   tags: ["website redesign", "301 redirects", "SEO", "small business"],
   publishedAt: "2026-12-08",
   author: { name: "Xavier Dugal", role: "Founder, Phiro Technologies" },
-  cover: { src: "/og-default.png", alt: "Website redesign: the signs it's time" },
+  cover: { src: "/og/blog/en/website-redesign-signs", alt: "Website redesign: the signs it's time" },
   body: [
     {
       type: "paragraph",

@@ -7,6 +7,8 @@
  * `leads/lead.dto.ts`, which is the reference for this pattern.
  */
 
+import type { LeadAttributionDto } from "@/server/attribution/attribution.dto";
+
 export const PROJECT_TYPE_IDS = [
     "saas",
     "web-app",
@@ -54,6 +56,8 @@ export interface ContactRequestDto {
     budget: BudgetId;
     timeline: TimelineId;
     message: string;
+    /** Where the visitor came from. Absent when the browser sent nothing usable. */
+    attribution?: LeadAttributionDto;
 }
 
 /** Labels live with the contract so the form and the email cannot disagree. */

@@ -30,6 +30,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     path: servicePath(key, "fr"),
     alternatePaths: { en: servicePath(key, "en"), fr: servicePath(key, "fr") },
     locale: "fr",
+    image: `/og/services/fr/${slug}`,
   });
 }
 

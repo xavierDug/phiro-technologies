@@ -124,13 +124,12 @@ export function languageAlternatesFor(
 }
 
 /**
- * Pages whose URL is translated rather than just prefixed: `/websites` is
- * `/fr/sites-web`, not `/fr/websites`. Keyed by the English (canonical) path;
+ * Pages whose URL is translated rather than just prefixed: `/privacy` is
+ * `/fr/confidentialite`, not `/fr/privacy`. Keyed by the English (canonical) path;
  * each value is the locale-free path per locale. Shared by metadata, the
  * language switcher and anything else that must not 404 on a prefix swap.
  */
 export const TRANSLATED_PATHS: Record<string, Record<Locale, string>> = {
-  "/websites": { en: "/websites", fr: "/sites-web" },
   "/privacy": { en: "/privacy", fr: "/confidentialite" },
   ...SERVICE_TRANSLATED_PATHS,
 };

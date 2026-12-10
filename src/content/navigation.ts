@@ -1,6 +1,6 @@
 import type { Dictionary } from "@/content/dictionaries/types";
 import { SERVICES_HUB } from "@/content/service-paths";
-import { TRANSLATED_PATHS, localePath, stripLocale, type Locale } from "@/lib/seo";
+import { localePath, stripLocale, type Locale } from "@/lib/seo";
 
 /**
  * In-page anchors of the website-packages page, per locale. Here rather than in
@@ -22,14 +22,14 @@ export const OCH_PATH = "/och-planner";
 
 /**
  * The header's call to action. Everywhere it starts a project; on the
- * website-packages page and the service pages it books the 15-minute call on
+ * service pages it books the 15-minute call on
  * that same page, and on the OCH Planner partner page it jumps to that page's
  * lead form.
  */
 export function headerCta(pathname: string, dict: Dictionary, locale: Locale): NavLink {
   const path = stripLocale(pathname);
   // Service pages carry the same booking form at #book.
-  if (path === TRANSLATED_PATHS["/websites"][locale] || path.startsWith(`${SERVICES_HUB}/`)) {
+  if (path.startsWith(`${SERVICES_HUB}/`)) {
     return { href: `#${OFFER_ANCHORS[locale].book}`, label: dict.common.bookCall };
   }
   if (path === OCH_PATH) {

@@ -26,7 +26,7 @@ export interface PrivacyContent {
 }
 
 /** ISO date, rendered per locale. */
-export const PRIVACY_LAST_UPDATED = "2026-12-09";
+export const PRIVACY_LAST_UPDATED = "2026-12-10";
 
 const RESPONSIBLE = "Xavier Dugal";
 
@@ -53,7 +53,8 @@ const en: PrivacyContent = {
       list: [
         "your name, email address and, if you give it, your phone number;",
         "your business name and the details you write about your project;",
-        "the choices you make in the form, such as the type of project or a preferred time to talk.",
+        "the choices you make in the form, such as the type of project or a preferred time to talk;",
+        "with your form, the page you sent it from, the first page of your visit, the site that referred you (for example google.com) and any campaign tags in the link you followed.",
       ],
     },
     {
@@ -65,7 +66,9 @@ const en: PrivacyContent = {
     {
       heading: "Cookies and tracking",
       body: [
-        "This site sets no advertising or tracking cookies. If you arrived from a link in one of our emails, your browser keeps the reference code from that link for the session. It is sent with your booking request so we know which conversation it continues, and it is cleared when you close the tab.",
+        "This site sets no advertising or tracking cookies.",
+        "We measure visits with Vercel Web Analytics and page speed with Vercel Speed Insights. Neither uses cookies. They record which pages are viewed, the referring site, the country, the device type and loading times, in aggregate. A visitor is counted through a hash of the request that resets every day, so it cannot identify you or follow you across days or sites.",
+        "To know which page led to an enquiry, your browser keeps the first page of your visit, the referring site and any campaign tags for the session. If you arrived from a link in one of our emails, it also keeps that link's reference code. This is only sent to us with a form you choose to submit, and it is cleared when you close the tab.",
       ],
     },
     {
@@ -74,7 +77,7 @@ const en: PrivacyContent = {
         "Two providers handle the information on our behalf, under their own security commitments. Both store data outside Québec, in the United States:",
       ],
       list: [
-        "Vercel, which hosts this website;",
+        "Vercel, which hosts this website and provides the visit and speed measurements described above;",
         "Resend, which delivers the email that carries your form submission to us.",
       ],
     },
@@ -116,7 +119,8 @@ const fr: PrivacyContent = {
       list: [
         "votre nom, votre adresse courriel et, si vous le donnez, votre numéro de téléphone;",
         "le nom de votre entreprise et les détails que vous écrivez sur votre projet;",
-        "les choix faits dans le formulaire, comme le type de projet ou le moment préféré pour un appel.",
+        "les choix faits dans le formulaire, comme le type de projet ou le moment préféré pour un appel;",
+        "avec votre formulaire, la page d'où vous l'envoyez, la première page de votre visite, le site qui vous a dirigé vers nous (par exemple google.com) et les étiquettes de campagne du lien suivi, s'il y en a.",
       ],
     },
     {
@@ -128,7 +132,9 @@ const fr: PrivacyContent = {
     {
       heading: "Témoins et suivi",
       body: [
-        "Ce site n'utilise aucun témoin publicitaire ni de suivi. Si vous arrivez par un lien dans l'un de nos courriels, votre navigateur conserve le code de référence de ce lien pour la session. Il est envoyé avec votre demande de rendez-vous pour que nous sachions à quel échange elle fait suite, et il s'efface à la fermeture de l'onglet.",
+        "Ce site n'utilise aucun témoin publicitaire ni de suivi.",
+        "Nous mesurons les visites avec Vercel Web Analytics et la vitesse des pages avec Vercel Speed Insights. Aucun des deux n'utilise de témoins. Ils enregistrent, de façon agrégée, les pages consultées, le site d'origine, le pays, le type d'appareil et les temps de chargement. Un visiteur est compté au moyen d'une empreinte de la requête qui se réinitialise chaque jour : elle ne permet ni de vous identifier ni de vous suivre d'un jour ou d'un site à l'autre.",
+        "Pour savoir quelle page a mené à une demande, votre navigateur conserve pour la session la première page de votre visite, le site d'origine et les étiquettes de campagne. Si vous arrivez par un lien dans l'un de nos courriels, il conserve aussi le code de référence de ce lien. Ces données ne nous sont envoyées qu'avec un formulaire que vous choisissez de soumettre, et elles s'effacent à la fermeture de l'onglet.",
       ],
     },
     {
@@ -137,7 +143,7 @@ const fr: PrivacyContent = {
         "Deux fournisseurs traitent ces renseignements pour notre compte, selon leurs propres engagements de sécurité. Les deux les conservent à l'extérieur du Québec, aux États-Unis :",
       ],
       list: [
-        "Vercel, qui héberge ce site;",
+        "Vercel, qui héberge ce site et fournit les mesures de visites et de vitesse décrites plus haut;",
         "Resend, qui achemine jusqu'à nous le courriel contenant votre formulaire.",
       ],
     },

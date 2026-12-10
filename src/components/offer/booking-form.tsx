@@ -8,6 +8,7 @@ import { buttonStyles } from "@/components/ui/button-link";
 import type { OfferContent } from "@/content/offer";
 import { EASE } from "@/lib/motion";
 import type { Locale } from "@/lib/seo";
+import { readAttribution } from "@/lib/attribution";
 import { cn } from "@/lib/utils";
 import {
   CALL_WINDOW_IDS,
@@ -193,6 +194,7 @@ export function BookingForm({
           ref: refTag.current,
           locale,
           website,
+          attribution: readAttribution(),
         }),
       });
       const data = (await response.json().catch(() => null)) as {

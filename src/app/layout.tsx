@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Inter_Tight, Instrument_Serif } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
+import { AttributionCapture } from "@/components/attribution-capture";
 import { JsonLd } from "@/components/seo/json-ld";
 import { graph, organizationSchema } from "@/lib/schema";
 import {
@@ -132,6 +135,11 @@ export default function RootLayout({
             inLanguage, which only the locale layout knows. */}
         <JsonLd data={graph(organizationSchema())} />
         {children}
+        {/* Cookieless page views and real-visitor Core Web Vitals. Both no-op
+            outside a Vercel deployment. Described on the privacy page. */}
+        <AttributionCapture />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

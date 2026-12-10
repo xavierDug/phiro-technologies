@@ -1,3 +1,4 @@
+import { attributionRows } from "@/server/attribution/attribution-rows";
 import { sendEmail, type SendEmailResult } from "@/server/email/resend.client";
 import {
     BUDGET_LABELS,
@@ -39,7 +40,8 @@ function buildRows(dto: ContactRequestDto): Array<[string, string]> {
         ["Project type", PROJECT_TYPE_LABELS[dto.projectType]],
         ["Budget", BUDGET_LABELS[dto.budget]],
         ["Timeline", TIMELINE_LABELS[dto.timeline]],
-        ["Message", dto.message]
+        ["Message", dto.message],
+        ...attributionRows(dto.attribution)
     );
 
     return rows;

@@ -16,7 +16,7 @@ export const post: Post = {
   tags: ["website cost", "small business", "Québec", "website design"],
   publishedAt: "2026-12-10",
   author: { name: "Xavier Dugal", role: "Founder, Phiro Technologies" },
-  cover: { src: "/og-default.png", alt: "How much does a small business website cost in Québec?" },
+  cover: { src: "/og/blog/en/how-much-does-a-website-cost-quebec", alt: "How much does a small business website cost in Québec?" },
   featured: true,
   body: [
     {
@@ -59,7 +59,7 @@ export const post: Post = {
     },
     {
       type: "paragraph",
-      text: `A bilingual version adds ${BILINGUAL_RATE}% to the package price, and each extra page is ${p("extraPage")}. The full breakdown is on our [websites](/websites) page.`,
+      text: `A bilingual version adds ${BILINGUAL_RATE}% to the package price, and each extra page is ${p("extraPage")}. The full breakdown is on our [website design](/services/website-design#packages) page.`,
     },
     { type: "heading", level: 2, id: "monthly-costs", text: "The monthly costs people forget" },
     {

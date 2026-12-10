@@ -1,5 +1,5 @@
 /**
- * Website-packages offer (`/websites`, `/fr/sites-web`): types, the price
+ * Website-packages offer, shown on the package-based service pages: types, the price
  * table and the locale accessor. Copy lives in `offer.en.ts` / `offer.fr.ts`.
  *
  * Prices are numbers, stored once here and formatted per locale at render
@@ -89,21 +89,6 @@ export interface OfferPlan {
 }
 
 export interface OfferContent {
-  meta: { title: string; description: string };
-  hero: {
-    eyebrow: string;
-    title: string;
-    accent: string;
-    lead: string;
-    book: string;
-    see: string;
-    /** At-a-glance strip; `{essential}`/`{deposit}` tokens allowed. Bold parts in **double stars**. */
-    glance: string[];
-    glanceLabel: string;
-    clientLabel: string;
-    desktopAlt: string;
-    phoneAlt: string;
-  };
   packages: OfferHeading & {
     description: string;
     recommended: string;
@@ -122,10 +107,6 @@ export interface OfferContent {
   process: OfferHeading & {
     description: string;
     steps: { title: string; body: string }[];
-  };
-  work: {
-    title: string;
-    seeAll: string;
   };
   faq: OfferHeading & {
     writePrompt: string;

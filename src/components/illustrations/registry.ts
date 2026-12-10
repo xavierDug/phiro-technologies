@@ -35,7 +35,7 @@ export const illustrations: Record<string, Illustration> = {
   "icon-steps": StepIconsPreview,
 };
 
-/** The three website-package step tiles, in order. Used by `/websites` and the package-based service pages. */
+/** The three website-package step tiles, in order. Used by the package-based service pages. */
 export const stepIllustrations = stepIcons;
 
 /** Tiles for pages with their own steps, keyed by service. */
