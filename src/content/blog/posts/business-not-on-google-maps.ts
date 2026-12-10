@@ -12,7 +12,7 @@ export const post: Post = {
   tags: ["Google Maps", "Google Business Profile", "local SEO", "small business"],
   publishedAt: "2026-12-03",
   author: { name: "Xavier Dugal", role: "Founder, Phiro Technologies" },
-  cover: { src: "/og-default.png", alt: "Why your business doesn't show up on Google Maps" },
+  cover: { src: "/og/blog/en/business-not-on-google-maps", alt: "Why your business doesn't show up on Google Maps" },
   body: [
     {
       type: "paragraph",

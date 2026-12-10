@@ -12,7 +12,7 @@ export const post: Post = {
   tags: ["garage website", "auto repair shop", "local SEO", "appointment booking"],
   publishedAt: "2026-12-01",
   author: { name: "Xavier Dugal", role: "Founder, Phiro Technologies" },
-  cover: { src: "/og-default.png", alt: "Garage websites: what your customers are actually looking for" },
+  cover: { src: "/og/blog/en/garage-website-what-customers-want", alt: "Garage websites: what your customers are actually looking for" },
   body: [
     {
       type: "paragraph",

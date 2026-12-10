@@ -28,7 +28,7 @@ function resolveTarget(
   const path = stripLocale(pathname);
   const currentLocale: Locale = otherLocale === "en" ? "fr" : "en";
 
-  // Pages with a translated URL (`/websites` <-> `/fr/sites-web`).
+  // Pages with a translated URL (`/privacy` <-> `/fr/confidentialite`, service pages).
   const translated = translatePath(path, currentLocale, otherLocale);
   if (translated) return localePath(translated, otherLocale);
 

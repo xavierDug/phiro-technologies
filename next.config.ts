@@ -15,6 +15,25 @@ const nextConfig: NextConfig = {
   },
 
   /**
+   * Baseline security headers on every response. HSTS is sent by Vercel on
+   * the custom domain. No CSP yet: Next's inline bootstrap scripts need
+   * nonces, which would make every page dynamic; revisit with measurement.
+   */
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+        ],
+      },
+    ];
+  },
+
+  /**
    * Retired posts. Permanent, to the blog index rather than a 404, so links
    * and any index equity they earned land on the closest live page.
    */

@@ -11,7 +11,7 @@ export const post: Post = {
   tags: ["refonte de site web", "redirections 301", "référencement", "PME"],
   publishedAt: "2026-12-08",
   author: { name: "Xavier Dugal", role: "Fondateur, Phiro Technologies" },
-  cover: { src: "/og-default.png", alt: "Refonte de site web : les signes qu'il est temps" },
+  cover: { src: "/og/blog/fr/refonte-site-web-signes", alt: "Refonte de site web : les signes qu'il est temps" },
   body: [
     {
       type: "paragraph",

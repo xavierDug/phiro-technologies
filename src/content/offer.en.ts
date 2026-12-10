@@ -1,25 +1,7 @@
 import type { OfferContent } from "@/content/offer";
 
-/** English copy for `/websites`. Prices come from `OFFER_PRICES` via tokens. */
+/** English copy for the website packages shown on the package-based service pages. Prices come from `OFFER_PRICES` via tokens. */
 export const offerEn: OfferContent = {
-  meta: {
-    title: "Website packages",
-    description:
-      "Fixed-price websites for Montréal and South Shore businesses: from {essential}, live in about 5 business days. Clear packages, monthly hosting, no surprises.",
-  },
-  hero: {
-    eyebrow: "Website packages · Montréal & South Shore",
-    title: "A professional website, live in",
-    accent: "days",
-    lead: "Fixed packages, clear prices, no surprises. Designed and built by a Montréal studio.",
-    book: "Book 15 minutes",
-    see: "See the packages",
-    glance: ["From **{essential}**", "Live in **~5 business days**", "**Fixed** price", "**{deposit}** to start"],
-    glanceLabel: "At a glance",
-    clientLabel: "Recent work · Members",
-    desktopAlt: "Members website on desktop, designed and built by Phiro",
-    phoneAlt: "Members website on a phone",
-  },
   packages: {
     eyebrow: "Packages",
     title: "Three packages, fixed",
@@ -111,10 +93,6 @@ export const offerEn: OfferContent = {
       },
       { title: "Launch", body: "We connect your domain and put the site live. The balance is due at launch." },
     ],
-  },
-  work: {
-    title: "Recent work",
-    seeAll: "See all projects",
   },
   faq: {
     eyebrow: "Questions",

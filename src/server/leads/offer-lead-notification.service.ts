@@ -1,3 +1,4 @@
+import { attributionRows } from "@/server/attribution/attribution-rows";
 import { sendEmail, type SendEmailResult } from "@/server/email/resend.client";
 import {
     CALL_WINDOW_LABELS,
@@ -35,6 +36,7 @@ function buildRows(dto: OfferLeadDto): Array<[string, string]> {
     ];
     if (dto.ref) rows.push(["Ref", dto.ref]);
     if (dto.message) rows.push(["Message", dto.message]);
+    rows.push(...attributionRows(dto.attribution));
     return rows;
 }
 

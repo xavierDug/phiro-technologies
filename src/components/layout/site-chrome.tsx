@@ -13,7 +13,7 @@ import { DEFAULT_LOCALE, HREFLANG, type Locale } from "@/lib/seo";
  *
  * Both `(site)` and `fr` layouts render this, which is what keeps the two route
  * trees from drifting: there is one navbar, one footer, one place to change.
- * Partner and campaign pages (`/och-planner`, `/websites`) use it too and add
+ * Partner and campaign pages (`/och-planner`) use it too and add
  * their own colours inside the page.
  *
  * The `lang` attribute goes on `<main>` rather than <html> because Next allows

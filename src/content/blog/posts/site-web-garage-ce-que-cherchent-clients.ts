@@ -11,7 +11,7 @@ export const post: Post = {
   tags: ["site web garage", "atelier mécanique", "référencement local", "prise de rendez-vous"],
   publishedAt: "2026-12-01",
   author: { name: "Xavier Dugal", role: "Fondateur, Phiro Technologies" },
-  cover: { src: "/og-default.png", alt: "Site web pour garage : ce que vos clients cherchent vraiment" },
+  cover: { src: "/og/blog/fr/site-web-garage-ce-que-cherchent-clients", alt: "Site web pour garage : ce que vos clients cherchent vraiment" },
   body: [
     {
       type: "paragraph",

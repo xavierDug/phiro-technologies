@@ -11,7 +11,7 @@ export const post: Post = {
   tags: ["Google Maps", "fiche d'établissement Google", "référencement local", "PME"],
   publishedAt: "2026-12-03",
   author: { name: "Xavier Dugal", role: "Fondateur, Phiro Technologies" },
-  cover: { src: "/og-default.png", alt: "Pourquoi votre entreprise n'apparaît pas sur Google Maps" },
+  cover: { src: "/og/blog/fr/entreprise-absente-google-maps", alt: "Pourquoi votre entreprise n'apparaît pas sur Google Maps" },
   body: [
     {
       type: "paragraph",

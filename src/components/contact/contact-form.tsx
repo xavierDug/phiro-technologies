@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, Check, Loader2, Send } from "lucide-react";
 
 import { buttonStyles } from "@/components/ui/button-link";
 import { useLocale } from "@/components/layout/locale-provider";
+import { readAttribution } from "@/lib/attribution";
 import { cn } from "@/lib/utils";
 import { EASE } from "@/lib/motion";
 import {
@@ -162,7 +163,7 @@ export function ContactForm() {
       const response = await fetch("/api/leads/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, attribution: readAttribution() }),
       });
 
       const data = (await response.json().catch(() => null)) as {

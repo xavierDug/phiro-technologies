@@ -1,3 +1,5 @@
+import { parseAttribution } from "@/server/attribution/attribution-validation";
+
 import {
     classifyContact,
     isCallWindowId,
@@ -80,6 +82,7 @@ export function parseOfferLead(raw: unknown): OfferLeadValidationResult {
             callWindow: isCallWindowId(rawWindow) ? rawWindow : "any",
             message: message || undefined,
             ref: isLeadRef(rawRef) ? rawRef : undefined,
+            attribution: parseAttribution(input.attribution),
             locale: isOfferLeadLocale(rawLocale) ? rawLocale : "en",
         },
     };

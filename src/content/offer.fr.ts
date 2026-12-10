@@ -1,25 +1,7 @@
 import type { OfferContent } from "@/content/offer";
 
-/** Copie française pour `/fr/sites-web`. Les prix viennent de `OFFER_PRICES`. */
+/** Copie française des forfaits affichés sur les pages de services. Les prix viennent de `OFFER_PRICES`. */
 export const offerFr: OfferContent = {
-  meta: {
-    title: "Forfaits web",
-    description:
-      "Sites web à prix fixe pour les entreprises de Montréal et de la Rive-Sud : à partir de {essential}, en ligne en environ 5 jours ouvrables. Forfaits clairs, aucune surprise.",
-  },
-  hero: {
-    eyebrow: "Forfaits web · Montréal et Rive-Sud",
-    title: "Un site professionnel, en ligne en quelques",
-    accent: "jours",
-    lead: "Forfaits fixes, prix clairs, aucune surprise. Conçu et réalisé par un studio montréalais.",
-    book: "Réserver 15 minutes",
-    see: "Voir les forfaits",
-    glance: ["À partir de **{essential}**", "En ligne en **~5 jours ouvrables**", "Prix **fixe**", "**{deposit}** au départ"],
-    glanceLabel: "En bref",
-    clientLabel: "Réalisation récente · Members",
-    desktopAlt: "Site de Members sur ordinateur, conçu et réalisé par Phiro",
-    phoneAlt: "Site de Members sur téléphone",
-  },
   packages: {
     eyebrow: "Forfaits",
     title: "Trois forfaits, des prix",
@@ -128,10 +110,6 @@ export const offerFr: OfferContent = {
         body: "Nous connectons votre domaine et mettons le site en ligne. Le solde est payable au lancement.",
       },
     ],
-  },
-  work: {
-    title: "Réalisations récentes",
-    seeAll: "Voir tous les projets",
   },
   faq: {
     eyebrow: "Questions",

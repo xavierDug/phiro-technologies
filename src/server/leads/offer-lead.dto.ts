@@ -1,11 +1,12 @@
 /**
- * Contract for a booking request from the website-packages page
- * (`/websites`, `/fr/sites-web`).
+ * Contract for a booking request from the booking form on the service pages.
  *
  * Types and plain constants only — no transport, no business logic — so the
  * client booking form and the route handler can both import it. Same shape as
  * `lead.dto.ts` and `contact.dto.ts`.
  */
+
+import type { LeadAttributionDto } from "@/server/attribution/attribution.dto";
 
 export const OFFER_PACKAGE_IDS = ["essential", "standard", "custom", "unsure"] as const;
 export type OfferPackageId = (typeof OFFER_PACKAGE_IDS)[number];
@@ -67,6 +68,8 @@ export interface OfferLeadDto {
     message?: string;
     /** Outreach tag from `?ref=`, when the visitor arrived through one. */
     ref?: string;
+    /** Where the visitor came from. Absent when the browser sent nothing usable. */
+    attribution?: LeadAttributionDto;
     locale: OfferLeadLocale;
 }
 

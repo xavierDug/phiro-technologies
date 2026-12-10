@@ -15,7 +15,7 @@ export const post: Post = {
   tags: ["prix site web", "PME", "Québec", "création de site web"],
   publishedAt: "2026-12-10",
   author: { name: "Xavier Dugal", role: "Fondateur, Phiro Technologies" },
-  cover: { src: "/og-default.png", alt: "Combien coûte un site web pour une PME au Québec?" },
+  cover: { src: "/og/blog/fr/combien-coute-un-site-web-quebec", alt: "Combien coûte un site web pour une PME au Québec?" },
   featured: true,
   body: [
     {
@@ -58,7 +58,7 @@ export const post: Post = {
     },
     {
       type: "paragraph",
-      text: `Une version bilingue ajoute ${BILINGUAL_RATE} % au prix du forfait, et chaque page supplémentaire coûte ${p("extraPage")}. Le détail complet est sur notre page [sites web](/fr/sites-web).`,
+      text: `Une version bilingue ajoute ${BILINGUAL_RATE} % au prix du forfait, et chaque page supplémentaire coûte ${p("extraPage")}. Le détail complet est sur notre page [création de site web](/fr/services/creation-site-web#forfaits).`,
     },
     { type: "heading", level: 2, id: "les-couts-mensuels", text: "Les coûts mensuels, qu'on oublie souvent" },
     {
