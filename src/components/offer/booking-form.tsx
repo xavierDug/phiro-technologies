@@ -95,13 +95,18 @@ export function BookingForm({
   copy,
   locale,
   prices,
+  source,
+  defaultPackage = "standard",
 }: {
   copy: Copy;
   locale: Locale;
   /** Formatted package prices, computed on the server. */
   prices: Partial<Record<OfferPackageId, string>>;
+  /** Fallback lead tag (the page's own) when the visitor came without `?ref=`. */
+  source?: string;
+  defaultPackage?: OfferPackageId;
 }) {
-  const [pkg, setPkg] = useState<OfferPackageId>("standard");
+  const [pkg, setPkg] = useState<OfferPackageId>(defaultPackage);
   const [callWindow, setCallWindow] = useState<CallWindowId>("any");
   const [name, setName] = useState("");
   const [business, setBusiness] = useState("");
@@ -115,8 +120,8 @@ export function BookingForm({
   const nameInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    refTag.current = readRef();
-  }, []);
+    refTag.current = readRef() ?? (source && isLeadRef(source) ? source : undefined);
+  }, [source]);
 
   useEffect(() => {
     let timer: number | undefined;

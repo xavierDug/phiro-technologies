@@ -1,8 +1,10 @@
+import { SERVICE_TRANSLATED_PATHS } from "@/content/service-paths";
+
 /**
  * Central SEO contract for the marketing site.
  *
  * Everything that needs to know the site's absolute origin reads it from here.
- * That matters more than it looks: `phirotechnologies.com` 307-redirects to the
+ * That matters more than it looks: `phirotechnologies.com` 308-redirects to the
  * `www` host, so any canonical or OG URL built on the bare apex points Google at
  * a redirect and splits ranking signals across two hostnames. SITE_URL is the
  * host that actually serves 200s.
@@ -130,6 +132,7 @@ export function languageAlternatesFor(
 export const TRANSLATED_PATHS: Record<string, Record<Locale, string>> = {
   "/websites": { en: "/websites", fr: "/sites-web" },
   "/privacy": { en: "/privacy", fr: "/confidentialite" },
+  ...SERVICE_TRANSLATED_PATHS,
 };
 
 /**

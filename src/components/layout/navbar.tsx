@@ -17,7 +17,7 @@ import { localePath, stripLocale, type Locale } from "@/lib/seo";
 
 /**
  * Compared on the locale-free path so `/about` and `/fr/about` both light up
- * the same nav item. In-page anchors (Services) are never "current".
+ * the same nav item. In-page anchors are never "current".
  */
 function isActive(pathname: string, href: string) {
   if (href.includes("#")) return false;

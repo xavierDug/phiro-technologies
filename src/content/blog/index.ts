@@ -10,13 +10,7 @@
 import type { Locale } from "@/lib/seo";
 import type { Post } from "@/content/blog/types";
 
-import { post as whyYourAgencyWebsiteDoesntRank } from "@/content/blog/posts/why-your-agency-website-doesnt-rank";
-import { post as pourquoiVotreSiteAgenceNeSeClassePas } from "@/content/blog/posts/pourquoi-votre-site-agence-ne-se-classe-pas";
-
-const registry: Post[] = [
-  whyYourAgencyWebsiteDoesntRank,
-  pourquoiVotreSiteAgenceNeSeClassePas,
-];
+const registry: Post[] = [];
 
 /** Newest first. Every consumer wants this order, so sort once here. */
 export const allPosts: Post[] = [...registry].sort(

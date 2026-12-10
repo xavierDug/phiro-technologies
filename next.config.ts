@@ -14,11 +14,21 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
 
+  /**
+   * Retired posts. Permanent, to the blog index rather than a 404, so links
+   * and any index equity they earned land on the closest live page.
+   */
+  async redirects() {
+    return [
+      { source: "/blog/why-your-agency-website-doesnt-rank", destination: "/blog", permanent: true },
+      { source: "/fr/blog/pourquoi-votre-site-agence-ne-se-classe-pas", destination: "/fr/blog", permanent: true },
+    ];
+  },
+
   // NOTE: the apex -> www redirect is issued by Vercel at the domain level,
   // before a request ever reaches Next, so it cannot be configured here.
-  // Set it to *permanent* in the Vercel dashboard: Project -> Settings ->
-  // Domains. It currently answers 307 (temporary), which tells crawlers to keep
-  // the apex indexed rather than consolidating onto www.
+  // It is set to permanent (308) in the Vercel dashboard: Project -> Settings ->
+  // Domains.
 };
 
 export default nextConfig;

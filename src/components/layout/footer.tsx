@@ -3,7 +3,9 @@ import Link from "next/link";
 
 import { LocaleSwitcher } from "@/components/layout/locale-switcher";
 import { buildNavLinks } from "@/content/navigation";
-import { contactDetails, getSiteContent } from "@/content/site";
+import { SERVICE_KEYS, servicePath } from "@/content/service-paths";
+import { getServices } from "@/content/services";
+import { contactDetails } from "@/content/site";
 import { getDictionary } from "@/content/dictionaries";
 import { localePath, SOCIAL_PROFILES, TRANSLATED_PATHS, type Locale } from "@/lib/seo";
 
@@ -16,7 +18,7 @@ const LINK = "transition-colors duration-300 hover:text-gold";
  */
 export function Footer({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
-  const { services } = getSiteContent(locale);
+  const servicePages = getServices(locale).pages;
   const navLinks = buildNavLinks(dict, locale);
   const year = new Date().getFullYear();
 
@@ -49,9 +51,9 @@ export function Footer({ locale }: { locale: Locale }) {
 
           <nav aria-label={dict.footer.services} className="flex flex-col gap-3 text-[0.9375rem]">
             <p className={COLUMN_LABEL}>{dict.footer.services}</p>
-            {services.slice(0, 4).map((service) => (
-              <Link key={service.index} href={localePath("/#services", locale)} className={LINK}>
-                {service.title}
+            {SERVICE_KEYS.map((key) => (
+              <Link key={key} href={localePath(servicePath(key, locale), locale)} className={LINK}>
+                {servicePages[key].name}
               </Link>
             ))}
           </nav>
