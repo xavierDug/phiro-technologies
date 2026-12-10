@@ -55,7 +55,7 @@ export function ServiceView({ serviceKey, locale }: { serviceKey: ServiceKey; lo
         )}
       />
       <ServiceHero page={page} chrome={chrome} locale={locale} />
-      <ServiceIncludes includes={page.includes} illustration={page.illustration} />
+      <ServiceIncludes includes={page.includes} />
       {page.pricing.mode === "packages" ? (
         <>
           <OfferPackages locale={locale} />

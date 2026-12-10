@@ -19,7 +19,7 @@ import { servicesFr } from "@/content/services.fr";
 
 export type ServiceKind = "service" | "industry";
 
-/** Which illustration the hero shows. Keys of `components/illustrations/registry.ts`. */
+/** The scene on this page's card in the services hub. Keys of `components/illustrations/registry.ts`. */
 export type ServiceIllustrationKey =
   | "hero-website"
   | "hero-redesign"
