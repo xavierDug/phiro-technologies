@@ -1,30 +1,18 @@
-import { illustrations } from "@/components/illustrations/registry";
 import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/ui/headline";
 import type { ServicePage } from "@/content/services";
 
 /**
- * What the client gets. The heading and the page's scene hold still on the
- * left (sticky on large screens) while the numbered list runs on the right.
+ * What the client gets. The heading holds still on the left (sticky on large
+ * screens) while the numbered list runs on the right. No scene here: the hero
+ * already shows real work, and the scenes are kept for the hub cards.
  */
-export function ServiceIncludes({
-  includes,
-  illustration,
-}: {
-  includes: ServicePage["includes"];
-  illustration: ServicePage["illustration"];
-}) {
-  const Art = illustrations[illustration];
+export function ServiceIncludes({ includes }: { includes: ServicePage["includes"] }) {
   return (
     <section aria-labelledby="includes-title" className="border-t border-line">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-10 sm:py-[clamp(5rem,9vw,8rem)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading id="includes-title" eyebrow={includes.eyebrow} title={includes.title} accent={includes.accent} />
-          {Art && (
-            <div className="mt-10 overflow-hidden rounded-[24px] border border-line">
-              <Art />
-            </div>
-          )}
         </div>
         <RevealGroup as="ul" className="grid content-start gap-x-10 sm:grid-cols-2">
           {includes.items.map((item, i) => (
