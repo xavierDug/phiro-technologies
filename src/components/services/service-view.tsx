@@ -77,7 +77,7 @@ export function ServiceView({ serviceKey, locale }: { serviceKey: ServiceKey; lo
       )}
       <ServiceProof title={page.proof.title} slugs={page.proof.projects} cta={chrome.seeCaseStudy} locale={locale} />
       <OfferFaq locale={locale} items={faq} />
-      <ServiceRelated keys={page.related} locale={locale} />
+      <ServiceRelated keys={page.related} guideFor={serviceKey} locale={locale} />
       <BookingSection
         locale={locale}
         source={`page-${serviceKey}`}

@@ -10,7 +10,25 @@
 import type { Locale } from "@/lib/seo";
 import type { Post } from "@/content/blog/types";
 
-const registry: Post[] = [];
+import { post as combienCouteUnSiteWeb } from "@/content/blog/posts/combien-coute-un-site-web-quebec";
+import { post as howMuchDoesAWebsiteCost } from "@/content/blog/posts/how-much-does-a-website-cost-quebec";
+import { post as refonteSiteWebSignes } from "@/content/blog/posts/refonte-site-web-signes";
+import { post as websiteRedesignSigns } from "@/content/blog/posts/website-redesign-signs";
+import { post as entrepriseAbsenteGoogleMaps } from "@/content/blog/posts/entreprise-absente-google-maps";
+import { post as businessNotOnGoogleMaps } from "@/content/blog/posts/business-not-on-google-maps";
+import { post as siteWebGarage } from "@/content/blog/posts/site-web-garage-ce-que-cherchent-clients";
+import { post as garageWebsite } from "@/content/blog/posts/garage-website-what-customers-want";
+
+const registry: Post[] = [
+  combienCouteUnSiteWeb,
+  howMuchDoesAWebsiteCost,
+  refonteSiteWebSignes,
+  websiteRedesignSigns,
+  entrepriseAbsenteGoogleMaps,
+  businessNotOnGoogleMaps,
+  siteWebGarage,
+  garageWebsite,
+];
 
 /** Newest first. Every consumer wants this order, so sort once here. */
 export const allPosts: Post[] = [...registry].sort(
