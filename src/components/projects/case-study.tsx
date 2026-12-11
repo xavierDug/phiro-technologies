@@ -2,9 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
+import { CaseScreens } from "@/components/projects/case-screens";
 import { BrowserFrame } from "@/components/ui/browser-frame";
 import { ButtonLink } from "@/components/ui/button-link";
 import { NumberTicker } from "@/components/ui/number-ticker";
+import { SonarGrid } from "@/components/ui/sonar-grid";
 import { Reveal } from "@/components/motion/reveal";
 import type { GalleryItem, Project, ProjectSection } from "@/content/projects";
 import { getDictionary } from "@/content/dictionaries";
@@ -78,7 +80,9 @@ export function CaseStudy({ project, next, locale }: { project: Project; next: P
 
   return (
     <article>
-      <header className="mx-auto max-w-7xl px-5 pt-14 pb-16 sm:px-10 sm:pt-20">
+      <header className="relative isolate -mt-[4.5rem] overflow-hidden pt-[4.5rem]">
+        <SonarGrid area={[0.62, 0.12, 0.95, 0.5]} />
+        <div className="mx-auto max-w-7xl px-5 pt-14 pb-16 sm:px-10 sm:pt-20">
         <Link
           href={localePath("/projects", locale)}
           className="eyebrow group fade-up inline-flex items-center gap-2 transition-colors hover:text-ink"
@@ -117,6 +121,7 @@ export function CaseStudy({ project, next, locale }: { project: Project; next: P
             ))}
           </dl>
         </div>
+        </div>
       </header>
 
       <div className="mx-auto max-w-7xl px-5 pb-28 sm:px-10 sm:pb-36">
@@ -153,7 +158,16 @@ export function CaseStudy({ project, next, locale }: { project: Project; next: P
         <Narrative section={project.approach} divided />
       </div>
 
-      {gallery.length > 0 && (
+      {gallery.length > 1 && (
+        <div className="mb-28 border-t border-line sm:mb-32">
+          <CaseScreens
+            label={labels.screens}
+            screens={gallery.map((item) => ({ src: item.src, alt: item.alt, phone: item.frame === "iphone" }))}
+          />
+        </div>
+      )}
+
+      {gallery.length === 1 && (
         <div className="mx-auto grid max-w-7xl gap-6 px-5 pb-28 sm:px-10 sm:pb-32 md:grid-cols-2">
           {gallery.map((item, i) => (
             <Reveal key={item.src} className={cn(gallery.length % 2 === 1 && i === 0 && "md:col-span-2")}>

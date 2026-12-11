@@ -422,10 +422,11 @@ p { text-wrap: pretty; }
 .develop[data-stage="2"] .develop-print--faint,
 .develop[data-stage="3"] .develop-print { opacity: 0; }
 
-/* Services: PackageChapters. Three screens tall with a sticky stage, only
-   where the whole chapter fits (same query as PIN_QUERY in the component). */
+/* Pinned chapters (Services packages, case-study screens): one screen per
+   chapter with a sticky stage, only where a whole chapter fits (same query
+   as PIN_QUERY in use-pinned.ts). Unpinned they are plain switchers. */
 @media (min-width: 1024px) and (min-height: 720px) {
-  .chapters-pin { height: 300svh; }
+  .chapters-pin { height: calc(var(--chapters, 3) * 100svh); }
   .chapters-stage {
     position: sticky;
     top: 4.5rem;
@@ -434,3 +435,11 @@ p { text-wrap: pretty; }
     height: calc(100svh - 4.5rem);
   }
 }
+
+/* Case-study screens: each layer wipes up from below while its picture
+   slides the other way, so the frame reads as a reveal, not a slide. */
+.wipe-layer, .wipe-layer > img { transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1); }
+.wipe-layer { transform: translateY(100%); }
+.wipe-layer > img { transform: translateY(-100%) scale(1.06); }
+.wipe-layer[data-in] { transform: none; }
+.wipe-layer[data-in] > img { transform: none; }

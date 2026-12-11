@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { ArrowUpRight, Check, Clock } from "lucide-react";
 
+import { usePinned } from "@/components/motion/use-pinned";
 import { buttonStyles } from "@/components/ui/button-link";
 import { Headline } from "@/components/ui/headline";
 import { cn } from "@/lib/utils";
@@ -33,9 +34,6 @@ interface PackageChaptersProps {
   bookHref: string;
 }
 
-/** Pinned only where the whole chapter fits: wide and tall enough. Matches `.chapters-pin` in globals.css. */
-const PIN_QUERY = "(min-width: 1024px) and (min-height: 720px)";
-
 /**
  * The Services page's moment: the three packages as chapters of one pinned
  * screen. Scrolling through the section (three screens tall) moves the active
@@ -49,16 +47,8 @@ const PIN_QUERY = "(min-width: 1024px) and (min-height: 720px)";
 export function PackageChapters({ chapters, eyebrow, title, accent, terms, bookHref }: PackageChaptersProps) {
   const ref = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
-  const [pinned, setPinned] = useState(false);
+  const pinned = usePinned();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-
-  useEffect(() => {
-    const mq = window.matchMedia(PIN_QUERY);
-    const sync = () => setPinned(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
 
   useMotionValueEvent(scrollYProgress, "change", (p) => {
     if (!pinned) return;
@@ -74,7 +64,7 @@ export function PackageChapters({ chapters, eyebrow, title, accent, terms, bookH
   };
 
   return (
-    <section ref={ref} aria-labelledby="chapters-heading" className="chapters-pin">
+    <section ref={ref} aria-labelledby="chapters-heading" className="chapters-pin" style={{ "--chapters": chapters.length } as React.CSSProperties}>
       <div className="chapters-stage">
         <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 py-24 sm:px-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center lg:gap-[4.5rem] lg:py-0">
           <div className="min-w-0">
