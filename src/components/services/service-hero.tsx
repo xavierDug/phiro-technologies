@@ -159,7 +159,7 @@ export function ServiceHero({ page, chrome, locale }: { page: ServicePage; chrom
               <ul className="divide-y divide-line">
                 {hero.glance.map((item) => (
                   <li key={item} className="flex items-center gap-3 py-3.5 text-[0.9375rem] text-muted last:pb-0.5">
-                    <span aria-hidden="true" className="grid size-5 shrink-0 place-items-center rounded-full bg-gold">
+                    <span aria-hidden="true" className="grid size-5 shrink-0 place-items-center rounded-full bg-gold text-on-gold">
                       <Check className="size-3 text-ink" strokeWidth={3} />
                     </span>
                     <span>

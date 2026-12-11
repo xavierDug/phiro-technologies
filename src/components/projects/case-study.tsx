@@ -217,7 +217,7 @@ export function CaseStudy({ project, next, locale }: { project: Project; next: P
               {next.name}
             </p>
           </div>
-          <span className="grid size-16 place-items-center rounded-full bg-gold transition-transform duration-500 ease-[var(--ease-expo)] group-hover:translate-x-1.5">
+          <span className="grid size-16 place-items-center rounded-full bg-gold text-on-gold transition-transform duration-500 ease-[var(--ease-expo)] group-hover:translate-x-1.5">
             <ArrowRight aria-hidden="true" className="size-6" />
           </span>
         </div>

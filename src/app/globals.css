@@ -66,6 +66,47 @@
   --ring: var(--ink);
 }
 
+/* ---------------------------------------------------------------------------
+   Dark showpiece (the site's theme, set on SiteChrome).
+
+   The role tokens above are re-pointed rather than replaced, so every
+   component written against them (`bg-paper` = the ground, `text-ink` = the
+   text, `bg-ink` = the strong fill, `text-muted`, `border-line`…) turns dark
+   with no per-page rewrite. Grounds that must stay black whatever the theme
+   (device bodies, the code block, a dark card) use the literal `night*`
+   tokens; text on a gold fill uses `on-gold`.
+
+   Contrast on #0b0b0d: text 17.9:1 · muted 7.8:1 · faint 5.7:1 · gold 12.4:1.
+   The shadcn aliases are re-declared because a `var()` resolves where it is
+   declared, not where it is used.
+--------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  --paper: #0b0b0d;
+  --panel: #141417;
+  --card: #141417;
+  --ink: #f6f4ef;
+  --ink-soft: #ffffff;
+  --muted: #a3a3a8;
+  --faint: #8a8a90;
+  --line: rgb(255 255 255 / 0.12);
+  --line-strong: rgb(255 255 255 / 0.24);
+  --error: #ff8f80;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --popover: var(--card);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--gold);
+
+  color-scheme: dark;
+  background: var(--paper);
+  color: var(--ink);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -87,6 +128,12 @@
   --color-on-ink-faint: var(--on-ink-faint);
   --color-line-on-ink: var(--line-on-ink);
   --color-error: var(--error);
+
+  /* Literal darks: never re-pointed by a theme. */
+  --color-night: #0b0b0d;
+  --color-night-raised: #141417;
+  --color-night-high: #1d1d22;
+  --color-on-gold: #0b0b0d;
 
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
@@ -149,8 +196,21 @@ p { text-wrap: pretty; }
   box-decoration-break: clone;
 }
 
-/* On the dark band the highlighter would put paper text on gold, so the
-   accent word becomes gold text instead (12.4:1 on ink). */
+/* On a dark ground the highlighter would put light text on gold, so the
+   accent word becomes gold text instead (12.4:1 on ink). The highlighter
+   stays for light bands nested in the dark theme (`.theme-light`). */
+[data-theme="dark"] .accent {
+  background: none;
+  color: var(--gold);
+  padding-inline: 0 0.04em;
+  margin-inline: 0;
+}
+[data-theme="dark"] .theme-light .accent {
+  background: linear-gradient(transparent 64%, var(--gold) 64%, var(--gold) 92%, transparent 92%);
+  color: inherit;
+  padding-inline: 0.08em;
+  margin-inline: -0.04em;
+}
 .accent-on-ink {
   font-family: var(--font-instrument-serif), Georgia, serif;
   font-style: italic;
@@ -181,11 +241,11 @@ p { text-wrap: pretty; }
 
 ::selection {
   background: var(--gold);
-  color: var(--ink);
+  color: var(--color-on-gold);
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--ring);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -241,14 +301,42 @@ p { text-wrap: pretty; }
   }
 }
 
-/* Home hero (dark). Eyebrows on the dark ground take the on-ink grey. */
-[data-nav-dark] .eyebrow { color: var(--on-ink-muted); }
+/* Light band inside the dark theme (the founder section): the light role
+   values again, scoped to the band. */
+.theme-light {
+  --paper: #f6f4ef;
+  --panel: #ece8de;
+  --card: #ffffff;
+  --ink: #0b0b0d;
+  --ink-soft: #2e2e33;
+  --muted: #55555b;
+  --faint: #6b6b71;
+  --line: rgb(11 11 13 / 0.1);
+  --line-strong: rgb(11 11 13 / 0.22);
+  --ring: #0b0b0d;
+  color-scheme: light;
+  background: var(--paper);
+  color: var(--ink);
+}
 
-/* Two warm glows on the ink ground, so the dark reads lit rather than flat. */
-.hero-glow {
-  background:
-    radial-gradient(45% 55% at 88% 12%, rgb(245 200 67 / 0.14), transparent 70%),
-    radial-gradient(55% 50% at 6% 100%, rgb(240 140 40 / 0.2), transparent 72%);
+/* SonarGrid (adapted from 21st.dev @n1m4mz/sonar-grid): the site's one
+   background. Heroes keep it off the headline side (left third) and fade it
+   out before the section edge; the closing CTA panel shows it top right.
+   No glows or gradient orbs anywhere. */
+.sonar {
+  --sonar-x: linear-gradient(to right, transparent 34%, #000 66%);
+  --sonar-y: linear-gradient(to bottom, transparent 0, #000 16%, #000 48%, transparent 94%);
+  -webkit-mask-image: var(--sonar-x), var(--sonar-y);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--sonar-x), var(--sonar-y);
+  mask-composite: intersect;
+}
+.sonar--panel {
+  --sonar-x: linear-gradient(to right, transparent 40%, #000 75%);
+  --sonar-y: linear-gradient(to bottom, #000 30%, transparent 100%);
+}
+@media (max-width: 767px) {
+  .sonar { --sonar-x: linear-gradient(to right, transparent 0, #000 40%); }
 }
 
 /* MarkerHeadline: a gold bar sweeps over each line (left to right), the words
@@ -310,6 +398,9 @@ p { text-wrap: pretty; }
   transition: transform 0.5s var(--ease-out-expo);
 }
 .wh-strong .wh-word.is-on::before { transform: none; }
+/* Dark theme: the strong words light up gold instead of taking a bar. */
+[data-theme="dark"] .wh-strong .wh-word::before { content: none; }
+[data-theme="dark"] .wh-strong .wh-word.is-on { color: var(--gold); }
 
 /* Featured screenshot (DevelopImage): two grey prints over the picture fade
    out in turn while it settles from a slight zoom. Filters are static; only

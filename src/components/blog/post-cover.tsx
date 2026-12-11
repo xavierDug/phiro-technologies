@@ -21,7 +21,7 @@ export function PostCover({
     <div
       aria-hidden="true"
       className={cn(
-        "relative flex flex-col justify-between overflow-hidden rounded-2xl bg-ink text-on-ink",
+        "relative flex flex-col justify-between overflow-hidden rounded-2xl bg-night-raised text-on-ink",
         size === "lg" ? "p-8 sm:p-14" : "p-7 sm:p-10",
         className
       )}

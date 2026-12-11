@@ -20,7 +20,7 @@ export function FeaturedPost({ post, dict, locale }: { post: Post; dict: Diction
         <PostCover category={post.category} title={post.title} size="lg" className="aspect-[4/3]" />
         <div>
           <p className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="inline-flex h-7 items-center rounded-full bg-gold px-3 text-xs font-medium">
+            <span className="inline-flex h-7 items-center rounded-full bg-gold px-3 text-xs font-medium text-on-gold">
               {dict.blog.featured}
             </span>
             <span className="eyebrow">

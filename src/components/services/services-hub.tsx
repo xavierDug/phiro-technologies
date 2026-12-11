@@ -27,7 +27,7 @@ function CardText({ page, index, locale, className }: { page: ServicePage; index
         </div>
         <span
           aria-hidden="true"
-          className="grid size-11 shrink-0 place-items-center rounded-full border border-line-strong transition-colors duration-300 group-hover:border-gold group-hover:bg-gold"
+          className="grid size-11 shrink-0 place-items-center rounded-full border border-line-strong transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-on-gold"
         >
           <ArrowUpRight className="size-[1.125rem] transition-transform duration-300 group-hover:translate-x-px group-hover:-translate-y-px" />
         </span>

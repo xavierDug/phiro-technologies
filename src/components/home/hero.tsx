@@ -2,6 +2,7 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { Magnetic } from "@/components/motion/magnetic";
 import { MarkerHeadline, type HeadlineCopy } from "@/components/home/marker-headline";
 import { WorkReel, type ReelItem } from "@/components/home/work-reel";
+import { SonarGrid } from "@/components/ui/sonar-grid";
 import { fillPrices } from "@/content/offer";
 import { getProjects } from "@/content/projects";
 import { getDictionary } from "@/content/dictionaries";
@@ -19,7 +20,7 @@ function headline(locale: Locale): HeadlineCopy {
  * Server component. A dark, full-bleed opening: the headline set huge, with
  * the gold marker that flips it between French and English (the studio's
  * bilingual work, said in one move), then the work itself as a reel. The
- * navbar turns light-on-dark over it (`data-nav-dark`).
+ * sonar field sits behind it, kept off the headline side.
  *
  * The real h1 is server text in the page's language; the big set headline is
  * its visual twin. Entrances are CSS so the first paint needs no JavaScript.
@@ -38,11 +39,8 @@ export function Hero({ locale }: { locale: Locale }) {
   }));
 
   return (
-    <section
-      data-nav-dark
-      className="relative isolate -mt-[4.5rem] overflow-hidden bg-ink pt-[4.5rem] text-on-ink"
-    >
-      <div aria-hidden="true" className="hero-glow absolute inset-0 -z-10" />
+    <section className="relative isolate -mt-[4.5rem] overflow-hidden pt-[4.5rem]">
+      <SonarGrid />
 
       <div className="mx-auto max-w-7xl px-5 pt-10 sm:px-10 sm:pt-16">
         <h1 className="sr-only">

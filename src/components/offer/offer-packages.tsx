@@ -11,13 +11,13 @@ import { cn } from "@/lib/utils";
 function PackageCard({
   item,
   locale,
-  bookAnchor,
+  bookHref,
   recommendedLabel,
   quotedLabel,
 }: {
   item: OfferPackage;
   locale: Locale;
-  bookAnchor: string;
+  bookHref: string;
   recommendedLabel: string;
   quotedLabel: string;
 }) {
@@ -31,14 +31,14 @@ function PackageCard({
       className={cn(
         "flex flex-col rounded-[18px] border px-8 pt-9 pb-8 transition-colors duration-300",
         dark
-          ? "order-first border-ink bg-ink text-on-ink shadow-[0_24px_48px_rgb(11_11_13/0.14)] lg:order-none"
+          ? "order-first border-gold/60 bg-night-raised text-on-ink lg:order-none"
           : "border-line bg-card hover:border-line-strong"
       )}
     >
       <div className="flex h-7 items-center justify-between gap-3">
         <p className={cn("eyebrow", dark ? "!text-on-ink-faint" : "!text-faint")}>{number}</p>
         {dark && (
-          <p className="inline-flex h-7 items-center rounded-full bg-gold px-3 font-mono text-[0.6875rem] tracking-[0.14em] text-ink uppercase">
+          <p className="inline-flex h-7 items-center rounded-full bg-gold px-3 font-mono text-[0.6875rem] tracking-[0.14em] text-on-gold uppercase">
             {recommendedLabel}
           </p>
         )}
@@ -70,9 +70,9 @@ function PackageCard({
         ))}
       </ul>
 
-      {/* A plain in-page link: BookingForm picks up data-package and checks it. */}
+      {/* A plain link to the booking form: BookingForm picks up data-package and checks it. */}
       <a
-        href={`#${bookAnchor}`}
+        href={bookHref}
         data-package={item.id}
         className={cn(buttonStyles({ variant: dark ? "gold" : "outline" }), "mt-9 w-full")}
       >
@@ -82,7 +82,30 @@ function PackageCard({
   );
 }
 
-/** Three package cards on the panel band; Standard leads on narrow screens. */
+/**
+ * The three package cards; Standard leads on narrow screens. `bookHref` is
+ * the booking form: an in-page anchor on the service page, that page's
+ * anchor from elsewhere (Home).
+ */
+export function PackageCards({ locale, bookHref }: { locale: Locale; bookHref: string }) {
+  const copy = getOffer(locale).packages;
+  return (
+    <RevealGroup className="mx-auto grid max-w-xl gap-5 lg:max-w-none lg:grid-cols-3">
+      {copy.items.map((item) => (
+        <PackageCard
+          key={item.id}
+          item={item}
+          locale={locale}
+          bookHref={bookHref}
+          recommendedLabel={copy.recommended}
+          quotedLabel={copy.quoted}
+        />
+      ))}
+    </RevealGroup>
+  );
+}
+
+/** The packages section of the service page. */
 export function OfferPackages({ locale }: { locale: Locale }) {
   const copy = getOffer(locale).packages;
   const anchors = OFFER_ANCHORS[locale];
@@ -99,18 +122,7 @@ export function OfferPackages({ locale }: { locale: Locale }) {
           className="mb-14"
         />
 
-        <RevealGroup className="mx-auto grid max-w-xl gap-5 lg:max-w-none lg:grid-cols-3">
-          {copy.items.map((item) => (
-            <PackageCard
-              key={item.id}
-              item={item}
-              locale={locale}
-              bookAnchor={anchors.book}
-              recommendedLabel={copy.recommended}
-              quotedLabel={copy.quoted}
-            />
-          ))}
-        </RevealGroup>
+        <PackageCards locale={locale} bookHref={`#${anchors.book}`} />
       </div>
     </section>
   );

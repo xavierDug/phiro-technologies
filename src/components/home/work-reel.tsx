@@ -250,7 +250,7 @@ export function WorkReel({ items, label, drag, view }: WorkReelProps) {
                   draggable={false}
                   onPointerEnter={() => setOverCard(true)}
                   onPointerLeave={() => setOverCard(false)}
-                  className="group relative block aspect-[4/3] overflow-hidden rounded-[26px] bg-ink-soft shadow-[0_40px_80px_-40px_rgb(0_0_0/0.8)] outline-offset-4"
+                  className="group relative block aspect-[4/3] overflow-hidden rounded-[26px] bg-night-high shadow-[0_40px_80px_-40px_rgb(0_0_0/0.8)] outline-offset-4"
                 >
                   <Image
                     src={item.cover}
@@ -271,7 +271,7 @@ export function WorkReel({ items, label, drag, view }: WorkReelProps) {
                         {item.name}
                       </span>
                     </span>
-                    <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line-on-ink text-on-ink transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-ink">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line-on-ink text-on-ink transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-on-gold">
                       <ArrowUpRight aria-hidden="true" className="size-4" />
                     </span>
                   </span>
@@ -289,7 +289,7 @@ export function WorkReel({ items, label, drag, view }: WorkReelProps) {
           <div ref={disc} aria-hidden="true" className="pointer-events-none fixed top-0 left-0 z-40">
             <span
               className={cn(
-                "absolute -top-12 -left-12 grid size-24 place-items-center rounded-full bg-gold text-center font-display text-[0.9375rem] leading-tight font-medium text-ink transition-transform duration-300 ease-[var(--ease-expo)]",
+                "absolute -top-12 -left-12 grid size-24 place-items-center rounded-full bg-gold text-center font-display text-[0.9375rem] leading-tight font-medium text-on-gold transition-transform duration-300 ease-[var(--ease-expo)]",
                 discOn ? (dragging ? "scale-75" : "scale-100") : "scale-0"
               )}
             >

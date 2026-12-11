@@ -15,7 +15,7 @@ export const buttonStyles = cva(
   {
     variants: {
       variant: {
-        gold: "bg-gold text-ink hover:bg-gold-hover",
+        gold: "bg-gold text-on-gold hover:bg-gold-hover",
         ink: "bg-ink text-paper hover:bg-ink-soft",
         outline: "border border-line-strong text-ink hover:border-ink",
         "outline-on-ink": "border border-line-on-ink text-on-ink hover:border-on-ink",

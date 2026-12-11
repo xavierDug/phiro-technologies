@@ -23,7 +23,7 @@ export function Footer({ locale }: { locale: Locale }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="overflow-hidden bg-ink text-on-ink">
+    <footer className="overflow-hidden bg-paper text-on-ink">
       <div className="mx-auto max-w-7xl px-5 sm:px-10">
         <div className="grid gap-12 border-t border-line-on-ink py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1.2fr]">
           <Link

@@ -193,7 +193,7 @@ export function ContactForm() {
         role="status"
         className="flex min-h-[520px] flex-col items-start justify-center"
       >
-        <span className="grid size-14 place-items-center rounded-full bg-gold">
+        <span className="grid size-14 place-items-center rounded-full bg-gold text-on-gold">
           <Check className="size-6" aria-hidden="true" />
         </span>
         <h2 className="mt-8 text-5xl">{t.successTitle}.</h2>
