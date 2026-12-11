@@ -1,81 +1,86 @@
 import { ButtonLink } from "@/components/ui/button-link";
 import { Magnetic } from "@/components/motion/magnetic";
-import { BilingualFlip } from "@/components/home/bilingual-flip";
+import { MarkerHeadline, type HeadlineCopy } from "@/components/home/marker-headline";
+import { WorkReel, type ReelItem } from "@/components/home/work-reel";
 import { fillPrices } from "@/content/offer";
+import { getProjects } from "@/content/projects";
 import { getDictionary } from "@/content/dictionaries";
 import { localePath, type Locale } from "@/lib/seo";
 
+/** Reel order: the websites lead, the software follows. */
+const REEL = ["och-planner", "coach-fitness", "garageops", "soudure-flf", "members", "cn-mustang"];
+
+function headline(locale: Locale): HeadlineCopy {
+  const hero = getDictionary(locale).sections.hero;
+  return { ...hero.display, accent: hero.titleAccent };
+}
+
 /**
- * Server component. The headline, buttons and screenshot enter with CSS
- * (globals.css), so they paint with the first HTML and the h1 counts as LCP
- * without waiting for JavaScript. The one client island is the FR/EN switch
- * on the screenshot: the OCH Planner store, which we built in both languages.
+ * Server component. A dark, full-bleed opening: the headline set huge, with
+ * the gold marker that flips it between French and English (the studio's
+ * bilingual work, said in one move), then the work itself as a reel. The
+ * navbar turns light-on-dark over it (`data-nav-dark`).
+ *
+ * The real h1 is server text in the page's language; the big set headline is
+ * its visual twin. Entrances are CSS so the first paint needs no JavaScript.
  */
 export function Hero({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const copy = dict.sections.hero;
-  const words = copy.titleLead.split(" ");
+  const categories = dict.sections.projectCategories;
+  const all = getProjects(locale);
+  const items: ReelItem[] = REEL.flatMap((slug) => all.filter((p) => p.slug === slug)).map((p) => ({
+    href: localePath(`/projects/${p.slug}`, locale),
+    name: p.name,
+    meta: `${categories[p.category]} · ${p.year}`,
+    cover: p.cover,
+    alt: p.title,
+  }));
 
   return (
-    <section className="overflow-hidden">
-      <div className="mx-auto max-w-7xl px-5 pt-12 sm:px-10 sm:pt-[clamp(3rem,6vw,5rem)]">
-        <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-10">
-          <div className="min-w-0 flex-[1_1_34rem]">
-            <p className="fade-up mb-8 flex items-center gap-3" style={{ "--delay": "0ms" } as React.CSSProperties}>
-              <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-gold shadow-[0_0_0_4px_rgb(245_200_67/0.25)]" />
-              <span className="eyebrow">{copy.badge}</span>
-            </p>
-            <h1 className="max-w-[13ch] text-[clamp(3rem,6.6vw,6.25rem)] leading-[0.98] tracking-[-0.045em]">
-              {words.map((word, i) => (
-                <span key={i}>
-                  <span className="word-mask">
-                    <span className="word-rise" style={{ "--i": i } as React.CSSProperties}>
-                      {word}
-                    </span>
-                  </span>{" "}
-                </span>
-              ))}
-              <span className="word-mask">
-                <span className="word-rise" style={{ "--i": words.length } as React.CSSProperties}>
-                  <span className="accent accent-draw">{copy.titleAccent}</span>.
-                </span>
-              </span>
-            </h1>
-          </div>
+    <section
+      data-nav-dark
+      className="relative isolate -mt-[4.5rem] overflow-hidden bg-ink pt-[4.5rem] text-on-ink"
+    >
+      <div aria-hidden="true" className="hero-glow absolute inset-0 -z-10" />
 
-          <div className="fade-up min-w-0 flex-[0_1_25rem]" style={{ "--delay": "420ms" } as React.CSSProperties}>
-            <p className="text-lg leading-relaxed text-muted">{copy.lead}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+      <div className="mx-auto max-w-7xl px-5 pt-10 sm:px-10 sm:pt-16">
+        <h1 className="sr-only">
+          {copy.titleLead} {copy.titleAccent}.
+        </h1>
+        <MarkerHeadline
+          initial={locale}
+          copy={{ en: headline("en"), fr: headline("fr") }}
+          badge={copy.badge}
+          label={copy.flip.label}
+          groupLabel={copy.flip.groupLabel}
+          names={copy.flip.names}
+        >
+          <div className="fade-up" style={{ "--delay": "520ms" } as React.CSSProperties}>
+            <p className="max-w-[34rem] text-lg leading-relaxed text-on-ink-muted xl:text-base">
+              {copy.lead}
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row xl:flex-col">
               <Magnetic>
-                <ButtonLink href={localePath("/contact", locale)} icon="up-right" className="w-full sm:w-auto">
+                <ButtonLink
+                  href={localePath("/contact", locale)}
+                  icon="up-right"
+                  className="w-full sm:w-auto xl:w-full"
+                >
                   {dict.common.startProject}
                 </ButtonLink>
               </Magnetic>
-              <ButtonLink href="#work" variant="outline">
+              <ButtonLink href="#work" variant="outline-on-ink" className="xl:w-full">
                 {dict.common.seeWork}
               </ButtonLink>
             </div>
-            <p className="mt-6 font-mono text-xs text-faint">{fillPrices(copy.fact, locale)}</p>
+            <p className="mt-5 font-mono text-xs text-on-ink-faint">{fillPrices(copy.fact, locale)}</p>
           </div>
-        </div>
+        </MarkerHeadline>
       </div>
 
-      <div
-        className="fade-up mx-auto mt-14 max-w-7xl px-5 sm:mt-16 sm:px-10"
-        style={{ "--delay": "560ms" } as React.CSSProperties}
-      >
-        <div className="max-h-[clamp(300px,44vw,600px)] overflow-hidden rounded-t-xl">
-          <BilingualFlip
-            initial={locale}
-            label={copy.flip.label}
-            groupLabel={copy.flip.groupLabel}
-            names={copy.flip.names}
-            shots={{
-              fr: { src: "/work/hero-och-fr.webp", alt: copy.flip.alt.fr, url: "ochplanner.com" },
-              en: { src: "/work/hero-och-en.webp", alt: copy.flip.alt.en, url: "ochplanner.com/en" },
-            }}
-          />
-        </div>
+      <div className="fade-up mt-4 sm:mt-8 xl:mt-10" style={{ "--delay": "680ms" } as React.CSSProperties}>
+        <WorkReel items={items} label={copy.reel.label} drag={copy.reel.drag} view={copy.reel.view} />
       </div>
     </section>
   );

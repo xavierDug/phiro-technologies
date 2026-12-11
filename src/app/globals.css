@@ -241,26 +241,39 @@ p { text-wrap: pretty; }
   }
 }
 
-/* Hero accent: the highlighter draws under the word once it has risen.
-   A scaled pseudo-element, so only transform animates. */
-.accent-draw {
-  position: relative;
-  isolation: isolate;
-  background: none;
+/* Home hero (dark). Eyebrows on the dark ground take the on-ink grey. */
+[data-nav-dark] .eyebrow { color: var(--on-ink-muted); }
+
+/* Two warm glows on the ink ground, so the dark reads lit rather than flat. */
+.hero-glow {
+  background:
+    radial-gradient(45% 55% at 88% 12%, rgb(245 200 67 / 0.14), transparent 70%),
+    radial-gradient(55% 50% at 6% 100%, rgb(240 140 40 / 0.2), transparent 72%);
 }
-.accent-draw::before {
-  content: "";
+
+/* MarkerHeadline: a gold bar sweeps over each line (left to right), the words
+   swap underneath, and the bar lifts off to the right. Transform only. */
+.marker-line { position: relative; display: inline-block; }
+.marker-bar {
   position: absolute;
-  inset: 64% 0 8%;
-  z-index: -1;
+  inset: 0.12em -0.05em 0.04em;
   background: var(--gold);
+  transform: scaleX(0);
   transform-origin: left;
-  animation: marker-draw 0.7s var(--ease-out-expo) both;
-  animation-delay: calc(var(--i, 0) * 60ms + 700ms);
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  transition-delay: calc(var(--l, 0) * 70ms);
 }
-@keyframes marker-draw {
-  from { transform: scaleX(0); }
-  to { transform: none; }
+.marker[data-phase="cover"] .marker-bar { transform: scaleX(1); }
+.marker[data-phase="reveal"] .marker-bar { transform: scaleX(0); transform-origin: right; }
+
+/* WorkReel: a real scroller with its bar hidden. Without the arc (lite tier)
+   the cards keep a fixed alternating lean. */
+.reel { scrollbar-width: none; overscroll-behavior-x: contain; }
+.reel::-webkit-scrollbar { display: none; }
+.reel-card { transform: rotate(-1.5deg); }
+.reel-card:nth-child(even) { transform: translateY(18px) rotate(1.5deg); }
+@media (prefers-reduced-motion: reduce) {
+  .reel-card, .reel-card:nth-child(even) { transform: none; }
 }
 
 /* Text links: the underline draws in on hover (and on keyboard focus). */

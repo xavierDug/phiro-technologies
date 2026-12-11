@@ -29,13 +29,20 @@ export interface SectionsDict {
     lead: string;
     /** One hard fact under the buttons. `{essential}` is filled from OFFER_PRICES. */
     fact: string;
-    /** The live FR/EN switch on the hero screenshot (a real bilingual client site). */
+    /**
+     * The headline as set large: one entry per line before the accent line,
+     * then the words that lead into the accent word on the last line.
+     * Every line must fit at 9vw, since lines never wrap.
+     */
+    display: { lines: string[]; accentLead: string };
+    /** The switch that flips the big headline between French and English. */
     flip: {
       label: string;
       groupLabel: string;
       names: { fr: string; en: string };
-      alt: { fr: string; en: string };
     };
+    /** The draggable project reel at the foot of the hero. */
+    reel: { label: string; drag: string; view: string };
   };
   /** The one statement on the home page, highlighted word by word on scroll. `strong` gets the highlighter. */
   statement: {

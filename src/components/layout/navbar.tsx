@@ -53,6 +53,7 @@ export function Navbar() {
   const cta = headerCta(pathname, dict, locale);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [onDark, setOnDark] = useState(false);
   const { scrollY } = useScroll();
 
   // setState bails out when the value is unchanged, so this only re-renders
@@ -72,6 +73,29 @@ export function Navbar() {
     };
   }, [open]);
 
+  // Light-on-dark while the bar sits over a section marked `data-nav-dark`
+  // (the home hero). The observer watches only the strip the bar covers.
+  useEffect(() => {
+    const sections = document.querySelectorAll("[data-nav-dark]");
+    if (!sections.length) {
+      setOnDark(false);
+      return;
+    }
+    const under = new Set<Element>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) under.add(entry.target);
+          else under.delete(entry.target);
+        }
+        setOnDark(under.size > 0);
+      },
+      { rootMargin: "0px 0px -92% 0px" }
+    );
+    sections.forEach((section) => io.observe(section));
+    return () => io.disconnect();
+  }, [pathname]);
+
   // Navigating closes the menu.
   useEffect(() => setOpen(false), [pathname]);
 
@@ -79,7 +103,13 @@ export function Navbar() {
     <>
       <header
         data-scrolled={scrolled || undefined}
-        className="sticky top-0 z-50 border-b border-transparent bg-paper/85 backdrop-blur-md transition-[border-color,background-color] duration-300 data-[scrolled]:border-line data-[scrolled]:bg-paper/92"
+        data-dark={onDark || undefined}
+        className={cn(
+          "group/nav sticky top-0 z-50 border-b backdrop-blur-md transition-[border-color,background-color,color] duration-300",
+          onDark
+            ? "border-transparent bg-ink/0 text-on-ink data-[scrolled]:border-line-on-ink data-[scrolled]:bg-ink/80"
+            : "border-transparent bg-paper/85 data-[scrolled]:border-line data-[scrolled]:bg-paper/92"
+        )}
       >
         <nav
           aria-label="Main"
@@ -98,9 +128,10 @@ export function Navbar() {
                     className={cn(
                       "relative py-1 text-[0.9375rem] transition-colors duration-300",
                       "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-ink after:transition-transform after:duration-300 after:ease-[var(--ease-expo)]",
+                      "group-data-[dark]/nav:after:bg-on-ink",
                       active
-                        ? "text-ink after:scale-x-100"
-                        : "text-muted after:scale-x-0 hover:text-ink hover:after:scale-x-100"
+                        ? "text-ink after:scale-x-100 group-data-[dark]/nav:text-on-ink"
+                        : "text-muted after:scale-x-0 hover:text-ink hover:after:scale-x-100 group-data-[dark]/nav:text-on-ink-muted group-data-[dark]/nav:hover:text-on-ink"
                     )}
                   >
                     {link.label}
@@ -111,12 +142,12 @@ export function Navbar() {
           </ul>
 
           <div className="flex items-center gap-4">
-            <LocaleSwitcher className="hidden sm:inline-flex" />
+            <LocaleSwitcher className="hidden sm:inline-flex group-data-[dark]/nav:text-on-ink-muted group-data-[dark]/nav:hover:text-on-ink" />
             <ButtonLink
               href={cta.href}
               variant="ink"
               size="sm"
-              className="hidden sm:inline-flex"
+              className="hidden sm:inline-flex group-data-[dark]/nav:bg-paper group-data-[dark]/nav:text-ink group-data-[dark]/nav:hover:bg-white"
             >
               {cta.label}
             </ButtonLink>
@@ -125,7 +156,7 @@ export function Navbar() {
               onClick={() => setOpen(true)}
               aria-label={dict.nav.menu}
               aria-expanded={open}
-              className="grid size-11 place-items-center rounded-full border border-line-strong md:hidden"
+              className="grid size-11 place-items-center rounded-full border border-line-strong md:hidden group-data-[dark]/nav:border-line-on-ink"
             >
               <Menu className="size-[18px]" aria-hidden="true" />
             </button>

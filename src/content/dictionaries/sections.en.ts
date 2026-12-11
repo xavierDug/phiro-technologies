@@ -7,15 +7,13 @@ export const sectionsEn: SectionsDict = {
     titleAccent: "business",
     lead: "Phiro is a small studio that designs and builds fast, clear websites for businesses that need them to do a job, and the web apps behind them when a site is not enough.",
     fact: "From {essential} · live in about 5 business days",
+    display: { lines: ["Websites that", "bring in"], accentLead: "" },
     flip: {
       label: "One site, two languages",
-      groupLabel: "Language of the preview",
-      names: { fr: "Show the French version", en: "Show the English version" },
-      alt: {
-        fr: "The OCH Planner store we built, in French: label printers and reminder stickers for garages",
-        en: "The OCH Planner store we built, in English: label printers and reminder stickers for garages",
-      },
+      groupLabel: "Language of the headline",
+      names: { fr: "Show the headline in French", en: "Show the headline in English" },
     },
+    reel: { label: "Recent projects", drag: "Drag", view: "View" },
   },
   statement: {
     eyebrow: "Why it works",
