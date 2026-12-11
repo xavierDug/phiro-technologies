@@ -5,65 +5,46 @@ export const sectionsEn: SectionsDict = {
     badge: "Montréal web studio · Available for new projects",
     titleLead: "Websites that bring in",
     titleAccent: "business",
-    lead: "Phiro is a small studio that designs and builds fast, clear websites for businesses that need them to do a job — and the web apps behind them when a site is not enough.",
+    lead: "Phiro is a small studio that designs and builds fast, clear websites for businesses that need them to do a job, and the web apps behind them when a site is not enough.",
+    fact: "From {essential} · live in about 5 business days",
+    flip: {
+      label: "One site, two languages",
+      groupLabel: "Language of the preview",
+      names: { fr: "Show the French version", en: "Show the English version" },
+      alt: {
+        fr: "The OCH Planner store we built, in French: label printers and reminder stickers for garages",
+        en: "The OCH Planner store we built, in English: label printers and reminder stickers for garages",
+      },
+    },
   },
-  clients: {
-    label: "Clients we have built for",
+  statement: {
+    eyebrow: "Why it works",
+    lead: "Most small-business sites look fine and do nothing. We build yours so visitors",
+    strong: "call, book or buy.",
+    end: "Live in about five business days. Your domain, words and photos stay yours.",
   },
-  intro: {
-    eyebrow: "The studio",
-    statement:
-      "Most business websites look fine and do nothing. We build the other kind: clear about what you offer, quick on a phone, easy for your team to update — and judged by the enquiries it brings in.",
-    link: "About the studio",
-  },
-  services: {
-    eyebrow: "Services",
-    title: "What we can do",
-    accent: "for you",
-    description:
-      "Websites first. When the site is not enough, the same team builds the software behind it.",
+  featured: {
+    eyebrow: "Featured project",
+    title: "The shop floor and the office, on one",
+    accent: "screen",
+    link: "Read the case study",
   },
   work: {
     eyebrow: "Selected work",
-    title: "Recent",
-    accent: "projects",
+    title: "More recent",
+    accent: "work",
     allProjects: "All projects",
   },
-  process: {
-    eyebrow: "How we work",
-    title: "Four steps, no",
-    accent: "theatre",
-    description: "Each step ends with something you can hold us to.",
-    youGet: "You get",
-    images: [
-      "A one-page scope for Garage Dufresne: the site’s one job, three pages, a struck-out “not now” list, with a “Scope approved” card",
-      "The Members website in a browser and on a phone, with check-in and payment notifications",
-      "PageSpeed Insights for phirotechnologies.com on a laptop: 99 performance, 100 accessibility, 100 best practices, 100 SEO",
-      "A text thread on a phone: “Can we add holiday hours?” at 2:14 PM, answered “Done, it’s live.” at 2:21 PM",
-    ],
+  packages: {
+    eyebrow: "Packages",
+    title: "Websites at a fixed",
+    accent: "price",
+    description: "Software and web apps are quoted after a 15-minute call.",
+    link: "Compare packages",
   },
-  mobile: {
-    eyebrow: "On the small screen",
-    title: "Designed on a phone",
-    accent: "first",
-    description: "Most of your visitors arrive on a phone. That is the version we design first, and the one we test hardest.",
-    link: "See the work",
-    screens: [
-      "A club-management website homepage, on a phone",
-      "The account menu of a club-management app, on a phone",
-    ],
-  },
-  stats: {
-    ariaLabel: "Phiro in numbers",
-  },
-  testimonial: {
-    eyebrow: "Client words",
-  },
-  journal: {
-    eyebrow: "Journal",
-    title: "Notes from the",
-    accent: "build",
-    allArticles: "All articles",
+  founder: {
+    stepsLabel: "How we work",
+    link: "About the studio",
   },
   cta: {
     eyebrow: "Next step",

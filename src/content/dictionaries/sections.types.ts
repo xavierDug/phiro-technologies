@@ -27,28 +27,29 @@ export interface SectionsDict {
     /** The accent word, set in serif italic over the gold highlighter. */
     titleAccent: string;
     lead: string;
+    /** One hard fact under the buttons. `{essential}` is filled from OFFER_PRICES. */
+    fact: string;
+    /** The live FR/EN switch on the hero screenshot (a real bilingual client site). */
+    flip: {
+      label: string;
+      groupLabel: string;
+      names: { fr: string; en: string };
+      alt: { fr: string; en: string };
+    };
   };
-  clients: {
-    label: string;
-  };
-  intro: {
+  /** The one statement on the home page, highlighted word by word on scroll. `strong` gets the highlighter. */
+  statement: {
     eyebrow: string;
-    statement: string;
-    link: string;
+    lead: string;
+    strong: string;
+    end: string;
   };
-  services: HeadingCopy;
+  /** The featured case study on the home page. */
+  featured: HeadingCopy & { link: string };
   work: HeadingCopy & { allProjects: string };
-  /** `images`: alt text for the step visuals, in step order. */
-  process: HeadingCopy & { youGet: string; images: string[] };
-  /** Dark band of phone captures on the home page. */
-  mobile: HeadingCopy & { link: string; screens: string[] };
-  stats: {
-    ariaLabel: string;
-  };
-  testimonial: {
-    eyebrow: string;
-  };
-  journal: HeadingCopy & { allArticles: string };
+  /** Website packages on the home page; names, blurbs and prices come from the offer content. */
+  packages: HeadingCopy & { link: string };
+  founder: { stepsLabel: string; link: string };
   cta: HeadingCopy & { emailUs: string };
   about: {
     values: HeadingCopy;

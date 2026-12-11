@@ -108,17 +108,6 @@
 
   --ease-expo: var(--ease-out-expo);
 
-  --animate-marquee: marquee var(--duration) infinite linear;
-  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
-
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(calc(-100% - var(--gap))); }
-  }
-  @keyframes marquee-vertical {
-    from { transform: translateY(0); }
-    to { transform: translateY(calc(-100% - var(--gap))); }
-  }
 }
 
 html {
@@ -252,83 +241,79 @@ p { text-wrap: pretty; }
   }
 }
 
-/* Home hero work strip (WorkStrip). Cards sit on the INSIDE of a cylinder of
-   radius --r; the ring is pushed back by --r so the front card lands on the
-   z=0 plane, and the perspective is only slightly larger than --r, which puts
-   the camera just inside the cylinder: the centre card is flat, its
-   neighbours bend toward the viewer. Only transform animates. */
-.work-strip {
-  --r: 1300px;
-  --persp: 1500px;
-  --w: 452px;
-  --step: 22.5deg;
+/* Hero accent: the highlighter draws under the word once it has risen.
+   A scaled pseudo-element, so only transform animates. */
+.accent-draw {
   position: relative;
-  height: 480px;
-  perspective: var(--persp);
-  perspective-origin: 50% 42%;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%);
+  isolation: isolate;
+  background: none;
 }
-.work-strip__ring {
+.accent-draw::before {
+  content: "";
   position: absolute;
-  left: 50%;
-  top: 44%;
-  transform-style: preserve-3d;
-  transform: translateZ(var(--r)) rotateY(-6deg);
-  animation: work-strip-turn 150s linear infinite;
+  inset: 64% 0 8%;
+  z-index: -1;
+  background: var(--gold);
+  transform-origin: left;
+  animation: marker-draw 0.7s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 60ms + 700ms);
 }
-.work-strip:hover .work-strip__ring,
-.work-strip:focus-within .work-strip__ring {
-  animation-play-state: paused;
-}
-.work-strip__card {
-  position: absolute;
-  left: calc(var(--w) / -2);
-  top: -162px;
-  width: var(--w);
-  transform: rotateY(calc(var(--i) * var(--step))) translateZ(calc(var(--r) * -1));
-  backface-visibility: hidden;
-}
-.work-strip__floor {
-  position: absolute;
-  inset: auto 12% 34px;
-  height: 40px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(11 11 13 / 0.1), transparent);
-  pointer-events: none;
-}
-@keyframes work-strip-turn {
-  from { transform: translateZ(var(--r)) rotateY(-6deg); }
-  to { transform: translateZ(var(--r)) rotateY(-366deg); }
-}
-@media (max-width: 639px) {
-  .work-strip { --r: 680px; --persp: 780px; --w: 236px; height: 280px; }
-  .work-strip__card { top: -86px; }
-  .work-strip__floor { bottom: 18px; }
-}
-/* Touch and reduced motion: three cards, held still. */
-@media (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .work-strip__ring { animation: none; }
+@keyframes marker-draw {
+  from { transform: scaleX(0); }
+  to { transform: none; }
 }
 
-/* A marquee that jumps to its last frame is worse than one that holds still. */
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .animate-marquee-vertical {
-    animation: none !important;
+/* Text links: the underline draws in on hover (and on keyboard focus). */
+.link-draw {
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+  padding-bottom: 2px;
+}
+@media (hover: hover) {
+  .link-draw {
+    background-size: 0 1px;
+    transition: background-size 0.35s var(--ease-out-expo);
+  }
+  .group:hover .link-draw,
+  .group:focus-visible .link-draw {
+    background-size: 100% 1px;
   }
 }
 
-/* Home process steps: the active step's rail fills over the autoplay
-   interval; `animationend` advances to the next step. Only rendered when
-   autoplay is on (never under reduced motion), so it can't fast-cycle. */
-@keyframes step-fill {
-  from { transform: scaleY(0); }
-  to { transform: scaleY(1); }
+/* Home statement (ScrollHighlight): words rest at half ink and switch to ink
+   as the scroll reaches them. 45% ink on paper is about 3.3:1, fine for type
+   this large. The highlighter under the strong words is a scaled
+   pseudo-element; under reduced motion every word is on from the start. */
+.wh-word { color: color-mix(in oklab, var(--ink) 45%, var(--paper)); }
+.wh-word.is-on { color: var(--ink); }
+.wh-strong .wh-word { position: relative; isolation: isolate; }
+.wh-strong .wh-word::before {
+  content: "";
+  position: absolute;
+  inset: 64% -0.06em 8%;
+  z-index: -1;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out-expo);
 }
-.step-fill {
-  transform-origin: top;
-  animation: step-fill var(--step-ms, 6000ms) linear both;
+.wh-strong .wh-word.is-on::before { transform: none; }
+
+/* Featured screenshot (DevelopImage): two grey prints over the picture fade
+   out in turn while it settles from a slight zoom. Filters are static; only
+   opacity and transform animate. Stage 0 (server HTML) is the plain picture. */
+.develop img { transition: transform 1.4s var(--ease-out-expo); }
+.develop-print {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transition: opacity 0.8s ease, transform 1.4s var(--ease-out-expo);
 }
-.step-fill[data-paused="true"] { animation-play-state: paused; }
+.develop-print--faint { filter: grayscale(1) contrast(0.55) brightness(1.32); }
+.develop-print--grey { filter: grayscale(1); }
+.develop[data-stage="1"] img { transform: scale(1.06); }
+.develop[data-stage="2"] img { transform: scale(1.02); }
+.develop[data-stage="2"] .develop-print--faint,
+.develop[data-stage="3"] .develop-print { opacity: 0; }
