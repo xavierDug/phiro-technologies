@@ -24,7 +24,7 @@ export function ProjectsView({ locale }: { locale: Locale }) {
           )
         )}
       />
-      <PageHero eyebrow={copy.eyebrow} title={copy.title} accent={copy.accent} description={copy.description} />
+      <PageHero eyebrow={copy.eyebrow} title={copy.title} accent={copy.accent} description={copy.description} sonar display />
       <ProjectIndex projects={projects} categories={CATEGORY_KEYS} />
       <ClosingCta locale={locale} />
     </>
