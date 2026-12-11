@@ -13,6 +13,8 @@ interface DevelopImageProps {
   height: number;
   sizes: string;
   className?: string;
+  /** Added to the picture and both prints, for a cover crop (`h-full object-cover object-[…]`). */
+  imgClassName?: string;
 }
 
 /**
@@ -31,16 +33,17 @@ type Stage = 0 | 1 | 2 | 3 | 4;
  * of the same image with a static CSS filter, faded out in turn, so only
  * opacity and transform animate, and the copies share the browser's cached file.
  */
-export function DevelopImage({ src, alt, width, height, sizes, className }: DevelopImageProps) {
+export function DevelopImage({ src, alt, width, height, sizes, className, imgClassName }: DevelopImageProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const inView = useInView(ref, { once: true, amount: 0.35 });
   const [stage, setStage] = useState<Stage>(0);
 
-  // Arm only when the picture starts below the fold, so nothing on screen ever turns grey.
+  // Arm only when at most a sliver of the picture is on screen at load (its
+  // top in the last 15% of the viewport), so nothing in view visibly turns grey.
   useEffect(() => {
     const el = ref.current;
-    if (reduce || !el || el.getBoundingClientRect().top < window.innerHeight) return;
+    if (reduce || !el || el.getBoundingClientRect().top < window.innerHeight * 0.85) return;
     setStage(1);
   }, [reduce]);
 
@@ -58,11 +61,11 @@ export function DevelopImage({ src, alt, width, height, sizes, className }: Deve
 
   return (
     <div ref={ref} data-stage={stage} className={cn("develop relative overflow-hidden", className)}>
-      <Image src={src} alt={alt} width={width} height={height} sizes={sizes} className="w-full" />
+      <Image src={src} alt={alt} width={width} height={height} sizes={sizes} className={cn("w-full", imgClassName)} />
       {prints && (
         <>
-          <Image src={src} alt="" aria-hidden="true" width={width} height={height} sizes={sizes} className="develop-print develop-print--grey" />
-          <Image src={src} alt="" aria-hidden="true" width={width} height={height} sizes={sizes} className="develop-print develop-print--faint" />
+          <Image src={src} alt="" aria-hidden="true" width={width} height={height} sizes={sizes} className={cn("develop-print develop-print--grey", imgClassName)} />
+          <Image src={src} alt="" aria-hidden="true" width={width} height={height} sizes={sizes} className={cn("develop-print develop-print--faint", imgClassName)} />
         </>
       )}
     </div>
