@@ -52,9 +52,6 @@ export function Hero({ locale }: { locale: Locale }) {
           initial={locale}
           copy={{ en: headline("en"), fr: headline("fr") }}
           badge={copy.badge}
-          label={copy.flip.label}
-          groupLabel={copy.flip.groupLabel}
-          names={copy.flip.names}
         >
           <div className="fade-up" style={{ "--delay": "520ms" } as React.CSSProperties}>
             <p className="max-w-[34rem] text-lg leading-relaxed text-on-ink-muted xl:text-base">

@@ -17,11 +17,6 @@ export const sectionsFr: SectionsDict = {
     lead: "Phiro est un petit studio qui conçoit et développe des sites web rapides et clairs pour les entreprises qui ont besoin qu'ils travaillent, et les applications web derrière eux quand un site ne suffit plus.",
     fact: "À partir de {essential} · en ligne en 5 jours ouvrables environ",
     display: { lines: ["Des sites web", "qui vous amènent"], accentLead: "des" },
-    flip: {
-      label: "Un site, deux langues",
-      groupLabel: "Langue du titre",
-      names: { fr: "Afficher le titre en français", en: "Afficher le titre en anglais" },
-    },
     reel: { label: "Projets récents", drag: "Glisser", view: "Voir" },
   },
   statement: {

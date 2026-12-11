@@ -35,12 +35,6 @@ export interface SectionsDict {
      * Every line must fit at 9vw, since lines never wrap.
      */
     display: { lines: string[]; accentLead: string };
-    /** The switch that flips the big headline between French and English. */
-    flip: {
-      label: string;
-      groupLabel: string;
-      names: { fr: string; en: string };
-    };
     /** The draggable project reel at the foot of the hero. */
     reel: { label: string; drag: string; view: string };
   };

@@ -27,10 +27,15 @@ interface WorkReelProps {
 /** How far a card leans at the edge of the screen, and how far it drops there. */
 const MAX_TILT = 7;
 const MAX_DROP = 70;
+/** The set is rendered three times so the reel can wrap with no visible seam. */
+const COPIES = 3;
+/** The drift, in pixels per second. */
+const DRIFT = 34;
 
 /**
  * The projects as big cards on a shallow arc, bleeding off both sides of the
- * hero. A real horizontal scroller underneath (touch, trackpad, keyboard and
+ * hero, in an endless loop with no first or last card. A real horizontal
+ * scroller underneath (touch, trackpad, keyboard and
  * Tab all work); a mouse can also drag it. While the pointer is over the reel
  * a gold disc follows it and says what a press does: drag, or view the card.
  *
@@ -45,12 +50,70 @@ export function WorkReel({ items, label, drag, view }: WorkReelProps) {
   const [overReel, setOverReel] = useState(false);
   const [overCard, setOverCard] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [focusInside, setFocusInside] = useState(false);
   const dragState = useRef({
     down: false,
     startX: 0,
     startScroll: 0,
     moved: false,
   });
+  const held = useRef(false);
+  held.current = overReel || dragging || focusInside;
+
+  // The loop. The middle copy is the real one; whenever the scroll drifts half
+  // a set past either end it jumps back by exactly one set, which lands on an
+  // identical frame. The first card of the first copy is pulled left by CSS,
+  // so the server render already opens on a cut card, and the first jump (to
+  // the middle copy) is invisible. Outside the lite tier the reel also drifts
+  // slowly, held while the pointer is over it, while it is dragged, while a
+  // card has focus and while it is off screen.
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    const kids = el.children as HTMLCollectionOf<HTMLElement>;
+    const n = kids.length / COPIES;
+    let pos = 0;
+    const shift = (by: number) => {
+      el.scrollLeft += by;
+      pos += by;
+      dragState.current.startScroll += by;
+    };
+    const wrap = () => {
+      const set = kids[n].offsetLeft - kids[0].offsetLeft;
+      if (el.scrollLeft < set * 0.5) shift(set);
+      else if (el.scrollLeft > set * 1.5) shift(-set);
+    };
+    wrap();
+    pos = el.scrollLeft;
+    el.addEventListener("scroll", wrap, { passive: true });
+
+    let visible = true;
+    const io = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting));
+    io.observe(el);
+
+    let frame = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min(64, now - last);
+      last = now;
+      if (held.current || !visible || document.hidden) {
+        pos = el.scrollLeft;
+      } else {
+        // Someone scrolled it (wheel, trackpad, keyboard): carry on from there.
+        if (Math.abs(el.scrollLeft - pos) > 2) pos = el.scrollLeft;
+        pos += (DRIFT * dt) / 1000;
+        el.scrollLeft = pos;
+      }
+      frame = window.requestAnimationFrame(tick);
+    };
+    if (!lite) frame = window.requestAnimationFrame(tick);
+
+    return () => {
+      el.removeEventListener("scroll", wrap);
+      io.disconnect();
+      window.cancelAnimationFrame(frame);
+    };
+  }, [lite]);
 
   // The arc: each card leans and drops by its distance from the screen's centre.
   useEffect(() => {
@@ -164,46 +227,59 @@ export function WorkReel({ items, label, drag, view }: WorkReelProps) {
         onPointerUp={endDrag}
         onClickCapture={onClickCapture}
         onDragStart={(e) => e.preventDefault()}
-        className={cn(
-          "reel flex gap-5 overflow-x-auto px-5 pt-8 pb-28 select-none sm:gap-8 sm:px-10 sm:pb-36",
-          "lg:px-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]"
-        )}
+        onFocus={() => setFocusInside(true)}
+        onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setFocusInside(false)}
+        className="reel flex gap-5 overflow-x-auto pt-8 pb-28 select-none sm:gap-8 sm:pb-36"
       >
-        {items.map((item) => (
-          <li key={item.href} className="reel-card w-[80vw] shrink-0 sm:w-[54vw] lg:w-[34rem]">
-            <Link
-              href={item.href}
-              draggable={false}
-              onPointerEnter={() => setOverCard(true)}
-              onPointerLeave={() => setOverCard(false)}
-              className="group relative block aspect-[4/3] overflow-hidden rounded-[26px] bg-ink-soft shadow-[0_40px_80px_-40px_rgb(0_0_0/0.8)] outline-offset-4"
-            >
-              <Image
-                src={item.cover}
-                alt={item.alt}
-                fill
-                sizes="(max-width: 640px) 80vw, (max-width: 1024px) 54vw, 544px"
-                draggable={false}
-                className="object-cover object-top transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.04]"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 bg-[linear-gradient(to_top,rgb(11_11_13/0.92)_0%,rgb(11_11_13/0.55)_32%,transparent_62%)]"
-              />
-              <span className="absolute inset-x-6 bottom-5 flex items-end justify-between gap-4 sm:inset-x-8 sm:bottom-7">
-                <span>
-                  <span className="eyebrow block">{item.meta}</span>
-                  <span className="mt-2 block font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-none font-medium tracking-[-0.04em] text-on-ink">
-                    {item.name}
+        {Array.from({ length: COPIES }, (_, copy) =>
+          items.map((item, i) => {
+            const real = copy === 1;
+            return (
+              <li
+                key={`${copy}-${item.href}`}
+                aria-hidden={real ? undefined : true}
+                className={cn(
+                  "reel-card w-[80vw] shrink-0 sm:w-[54vw] lg:w-[34rem]",
+                  // Opens on a card cut by the screen's left edge (about 60% hidden).
+                  copy === 0 && i === 0 && "-ml-[48vw] sm:-ml-[32vw] lg:-ml-[20rem]"
+                )}
+              >
+                <Link
+                  href={item.href}
+                  tabIndex={real ? undefined : -1}
+                  draggable={false}
+                  onPointerEnter={() => setOverCard(true)}
+                  onPointerLeave={() => setOverCard(false)}
+                  className="group relative block aspect-[4/3] overflow-hidden rounded-[26px] bg-ink-soft shadow-[0_40px_80px_-40px_rgb(0_0_0/0.8)] outline-offset-4"
+                >
+                  <Image
+                    src={item.cover}
+                    alt={item.alt}
+                    fill
+                    sizes="(max-width: 640px) 80vw, (max-width: 1024px) 54vw, 544px"
+                    draggable={false}
+                    className="object-cover object-top transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.04]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-[linear-gradient(to_top,rgb(11_11_13/0.92)_0%,rgb(11_11_13/0.55)_32%,transparent_62%)]"
+                  />
+                  <span className="absolute inset-x-6 bottom-5 flex items-end justify-between gap-4 sm:inset-x-8 sm:bottom-7">
+                    <span>
+                      <span className="eyebrow block">{item.meta}</span>
+                      <span className="mt-2 block font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-none font-medium tracking-[-0.04em] text-on-ink">
+                        {item.name}
+                      </span>
+                    </span>
+                    <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line-on-ink text-on-ink transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-ink">
+                      <ArrowUpRight aria-hidden="true" className="size-4" />
+                    </span>
                   </span>
-                </span>
-                <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line-on-ink text-on-ink transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-ink">
-                  <ArrowUpRight aria-hidden="true" className="size-4" />
-                </span>
-              </span>
-            </Link>
-          </li>
-        ))}
+                </Link>
+              </li>
+            );
+          })
+        )}
       </ul>
 
       {/* Portalled to <body>: the CSS entrances leave a transform on the hero's
