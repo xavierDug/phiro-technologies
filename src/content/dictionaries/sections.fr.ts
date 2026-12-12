@@ -27,8 +27,8 @@ export const sectionsFr: SectionsDict = {
   },
   featured: {
     eyebrow: "Projet vedette",
-    title: "L'atelier et le bureau, sur un même",
-    accent: "écran",
+    title: "Abonnements, paiements et présences, dans un seul",
+    accent: "système",
     link: "Lire l'étude de cas",
   },
   work: {

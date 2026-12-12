@@ -172,7 +172,7 @@ export function ProjectIndex({ projects, categories }: { projects: ProjectSummar
           >
             <div
               className={cn(
-                "relative aspect-[4/3] overflow-hidden rounded-[22px] bg-night-high shadow-[0_40px_80px_-30px_rgb(0_0_0/0.8)] transition-[opacity,transform] duration-[300ms,450ms] ease-[ease,var(--ease-expo)]",
+                "relative aspect-[16/10] overflow-hidden rounded-[22px] bg-night-high shadow-[0_40px_80px_-30px_rgb(0_0_0/0.8)] transition-[opacity,transform] duration-[300ms,450ms] ease-[ease,var(--ease-expo)]",
                 hovered ? "scale-100 opacity-100" : "scale-[0.6] opacity-0"
               )}
             >

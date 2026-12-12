@@ -4,13 +4,14 @@ import { ArrowUpRight } from "lucide-react";
 import { DevelopImage } from "@/components/home/develop-image";
 import { ProjectCard } from "@/components/projects/project-card";
 import { Headline } from "@/components/ui/headline";
+import { mediaSize } from "@/content/media";
 import { getProjects, toProjectSummary } from "@/content/projects";
 import { getDictionary } from "@/content/dictionaries";
 import { localePath, type Locale } from "@/lib/seo";
 
-const FEATURED = "garageops";
+const FEATURED = "members";
 /** Under the featured case: one store, one product, one local business site. */
-const MORE = ["och-planner", "members", "soudure-flf"];
+const MORE = ["garageops", "och-planner", "soudure-flf"];
 
 /**
  * The work, below the reel: one case study shown large (its screenshot
@@ -49,9 +50,9 @@ export function FeaturedProject({ locale }: { locale: Locale }) {
           <DevelopImage
             src={project.cover}
             alt={project.title}
-            width={1600}
-            height={800}
+            {...mediaSize(project.cover)}
             sizes="(max-width: 1280px) 100vw, 1200px"
+            quality={90}
             className="transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.02]"
           />
           <span

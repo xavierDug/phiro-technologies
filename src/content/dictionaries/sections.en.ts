@@ -18,8 +18,8 @@ export const sectionsEn: SectionsDict = {
   },
   featured: {
     eyebrow: "Featured project",
-    title: "The shop floor and the office, on one",
-    accent: "screen",
+    title: "Memberships, payments and check-ins, in one",
+    accent: "system",
     link: "Read the case study",
   },
   work: {
