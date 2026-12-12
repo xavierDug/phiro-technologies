@@ -11,6 +11,7 @@ import { SonarGrid } from "@/components/ui/sonar-grid";
 import { getDictionary } from "@/content/dictionaries";
 import { OFFER_ANCHORS } from "@/content/navigation";
 import { OFFER_PRICES, fillPrices, formatPrice, getOffer } from "@/content/offer";
+import { mediaSize } from "@/content/media";
 import { getProjects } from "@/content/projects";
 import { SERVICES_HUB, SERVICE_KEYS, servicePath, type ServiceKey } from "@/content/service-paths";
 import { getServices, type ServicePage } from "@/content/services";
@@ -121,7 +122,7 @@ export function packageChapters(locale: Locale): PackageChapter[] {
         features: item.features,
         recommended: item.recommended ? offer.packages.recommended : undefined,
         cta: item.cta,
-        image: { src: work.cover, alt: work.title },
+        image: { src: work.cover, alt: work.title, ...mediaSize(work.cover) },
       },
     ];
   });

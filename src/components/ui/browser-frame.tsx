@@ -17,9 +17,9 @@ export function BrowserFrame({
   return (
     <div className={cn("browser-frame", flushBottom && "rounded-b-none", className)}>
       <div aria-hidden="true" className="flex gap-1.5 border-b border-line bg-card px-3.5 py-3">
-        <span className="size-2.5 rounded-full bg-panel" />
-        <span className="size-2.5 rounded-full bg-panel" />
-        <span className="size-2.5 rounded-full bg-panel" />
+        <span className="size-2.5 rounded-full bg-white/15" />
+        <span className="size-2.5 rounded-full bg-white/15" />
+        <span className="size-2.5 rounded-full bg-white/15" />
       </div>
       {children}
     </div>

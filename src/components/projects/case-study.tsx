@@ -9,6 +9,7 @@ import { NumberTicker } from "@/components/ui/number-ticker";
 import { SonarGrid } from "@/components/ui/sonar-grid";
 import { Reveal } from "@/components/motion/reveal";
 import type { GalleryItem, Project, ProjectSection } from "@/content/projects";
+import { mediaSize } from "@/content/media";
 import { getDictionary } from "@/content/dictionaries";
 import { localePath, type Locale } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -162,7 +163,7 @@ export function CaseStudy({ project, next, locale }: { project: Project; next: P
         <div className="mb-28 border-t border-line sm:mb-32">
           <CaseScreens
             label={labels.screens}
-            screens={gallery.map((item) => ({ src: item.src, alt: item.alt, phone: item.frame === "iphone" }))}
+            screens={gallery.map((item) => ({ src: item.src, alt: item.alt, phone: item.frame === "iphone", ...mediaSize(item.src) }))}
           />
         </div>
       )}

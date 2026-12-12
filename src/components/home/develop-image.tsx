@@ -10,6 +10,8 @@ interface DevelopImageProps {
   src: string;
   alt: string;
   width: number;
+  /** next/image quality; screenshots with text read better above the default 75. */
+  quality?: number;
   height: number;
   sizes: string;
   className?: string;
@@ -33,7 +35,7 @@ type Stage = 0 | 1 | 2 | 3 | 4;
  * of the same image with a static CSS filter, faded out in turn, so only
  * opacity and transform animate, and the copies share the browser's cached file.
  */
-export function DevelopImage({ src, alt, width, height, sizes, className, imgClassName }: DevelopImageProps) {
+export function DevelopImage({ src, alt, width, height, quality, sizes, className, imgClassName }: DevelopImageProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const inView = useInView(ref, { once: true, amount: 0.35 });
@@ -61,11 +63,11 @@ export function DevelopImage({ src, alt, width, height, sizes, className, imgCla
 
   return (
     <div ref={ref} data-stage={stage} className={cn("develop relative overflow-hidden", className)}>
-      <Image src={src} alt={alt} width={width} height={height} sizes={sizes} className={cn("w-full", imgClassName)} />
+      <Image src={src} alt={alt} width={width} height={height} quality={quality} sizes={sizes} className={cn("w-full", imgClassName)} />
       {prints && (
         <>
-          <Image src={src} alt="" aria-hidden="true" width={width} height={height} sizes={sizes} className={cn("develop-print develop-print--grey", imgClassName)} />
-          <Image src={src} alt="" aria-hidden="true" width={width} height={height} sizes={sizes} className={cn("develop-print develop-print--faint", imgClassName)} />
+          <Image src={src} alt="" aria-hidden="true" width={width} height={height} quality={quality} sizes={sizes} className={cn("develop-print develop-print--grey", imgClassName)} />
+          <Image src={src} alt="" aria-hidden="true" width={width} height={height} quality={quality} sizes={sizes} className={cn("develop-print develop-print--faint", imgClassName)} />
         </>
       )}
     </div>

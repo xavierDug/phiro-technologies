@@ -72,10 +72,10 @@ function Chips<T extends string>({
             onChange={() => onChange(option)}
             className="peer absolute inset-0 m-0 cursor-pointer opacity-0"
           />
-          <span className="pointer-events-none inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4.5 text-sm text-on-ink transition-colors duration-300 group-hover/chip:border-white/40 peer-checked:border-on-ink peer-checked:bg-on-ink peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-on-ink">
+          <span className="pointer-events-none inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4.5 text-sm text-on-ink transition-colors duration-300 group-hover/chip:border-white/40 peer-checked:border-gold peer-checked:bg-gold peer-checked:text-on-gold peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-on-ink">
             {labels[option]}
             {prices?.[option] && (
-              <small className="font-mono text-xs text-on-ink-faint transition-colors group-has-[:checked]/chip:text-muted">
+              <small className="font-mono text-xs text-on-ink-faint transition-colors group-has-[:checked]/chip:text-on-gold/70">
                 {prices[option]}
               </small>
             )}

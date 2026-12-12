@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useRef, useState } from "react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { ArrowUpRight, Check, Clock } from "lucide-react";
@@ -8,6 +7,7 @@ import { ArrowUpRight, Check, Clock } from "lucide-react";
 import { usePinned } from "@/components/motion/use-pinned";
 import { buttonStyles } from "@/components/ui/button-link";
 import { Headline } from "@/components/ui/headline";
+import { ScreenFit } from "@/components/ui/screen-fit";
 import { cn } from "@/lib/utils";
 
 export interface PackageChapter {
@@ -22,7 +22,7 @@ export interface PackageChapter {
   recommended?: string;
   cta: string;
   /** A real site of about this size, from the work. */
-  image: { src: string; alt: string };
+  image: { src: string; alt: string; width: number; height: number };
 }
 
 interface PackageChaptersProps {
@@ -165,22 +165,30 @@ export function PackageChapters({ chapters, eyebrow, title, accent, terms, bookH
             <p className="mt-7 font-mono text-xs text-faint">{terms}</p>
           </div>
 
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[26px] border border-line bg-night-high shadow-[0_40px_80px_-40px_rgb(0_0_0/0.7)]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[26px] border border-line bg-night-high">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 [background-image:radial-gradient(rgb(255_255_255/0.07)_1px,transparent_1px)] [background-size:22px_22px]"
+            />
             {chapters.map((chapter, i) => {
               const on = i === active;
               return (
-                <Image
+                <div
                   key={chapter.id}
-                  src={chapter.image.src}
-                  alt={on ? chapter.image.alt : ""}
                   aria-hidden={!on}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 640px"
                   className={cn(
-                    "object-cover object-top transition-[opacity,transform] duration-[600ms,1200ms] ease-[ease,var(--ease-expo)]",
-                    on ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"
+                    "absolute inset-[8%] transition-[opacity,transform] duration-[500ms,900ms] ease-[ease,var(--ease-expo)]",
+                    on ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
                   )}
-                />
+                >
+                  <ScreenFit
+                    src={chapter.image.src}
+                    alt={on ? chapter.image.alt : ""}
+                    width={chapter.image.width}
+                    height={chapter.image.height}
+                    sizes="(max-width: 1024px) 90vw, 620px"
+                  />
+                </div>
               );
             })}
           </div>

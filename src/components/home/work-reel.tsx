@@ -229,7 +229,7 @@ export function WorkReel({ items, label, drag, view }: WorkReelProps) {
         onDragStart={(e) => e.preventDefault()}
         onFocus={() => setFocusInside(true)}
         onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setFocusInside(false)}
-        className="reel flex gap-5 overflow-x-auto pt-8 pb-28 select-none sm:gap-8 sm:pb-36"
+        className="reel flex gap-5 overflow-x-auto overflow-y-hidden overscroll-x-contain pt-8 pb-28 select-none sm:gap-8 sm:pb-36"
       >
         {Array.from({ length: COPIES }, (_, copy) =>
           items.map((item, i) => {
@@ -250,7 +250,7 @@ export function WorkReel({ items, label, drag, view }: WorkReelProps) {
                   draggable={false}
                   onPointerEnter={() => setOverCard(true)}
                   onPointerLeave={() => setOverCard(false)}
-                  className="group relative block aspect-[4/3] overflow-hidden rounded-[26px] bg-night-high shadow-[0_40px_80px_-40px_rgb(0_0_0/0.8)] outline-offset-4"
+                  className="group relative block aspect-[16/10] overflow-hidden rounded-[26px] bg-night-high shadow-[0_40px_80px_-40px_rgb(0_0_0/0.8)] outline-offset-4"
                 >
                   <Image
                     src={item.cover}

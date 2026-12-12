@@ -1,24 +1,27 @@
 "use client";
 
-import Image from "next/image";
 import { useRef, useState } from "react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 
 import { usePinned } from "@/components/motion/use-pinned";
+import { ScreenFit } from "@/components/ui/screen-fit";
 import { cn } from "@/lib/utils";
 
 export interface CaseScreen {
   src: string;
   alt: string;
-  /** Phone captures sit whole on the stage instead of filling it. */
+  width: number;
+  height: number;
+  /** Phone captures get a phone frame instead of browser chrome. */
   phone?: boolean;
 }
 
 /**
  * A case study's moment: its screens as chapters of one pinned stage, a
- * screen per scroll step. Each new screen wipes up over the last (the layer
- * rises while its picture slides the other way); the panel names it and the
- * bars jump to any chapter. Unpinned (narrow or short screens) the bars are
+ * screen per scroll step, each shown whole in its own frame (ScreenFit).
+ * Each new screen wipes up over the last (the layer rises while its frame
+ * slides the other way); the panel beside the stage names it and the bars
+ * jump to any chapter. Unpinned (narrow or short screens) the bars are
  * the only control. Only transforms change; reduced motion makes the wipes
  * instant (globals.css). Server HTML shows the first screen.
  */
@@ -55,30 +58,39 @@ export function CaseScreens({ screens, label }: { screens: CaseScreen[]; label: 
           <h2 id="screens-heading" className="eyebrow mb-6">
             {label}
           </h2>
-          <div className="relative aspect-[16/10] min-h-0 overflow-hidden rounded-[28px] border border-line bg-night-high lg:aspect-auto lg:flex-1">
-            {screens.map((screen, i) => (
+          <div className="flex min-h-0 flex-col gap-4 lg:flex-1 lg:flex-row lg:gap-6">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] border border-line bg-night-high sm:aspect-[16/10] lg:order-2 lg:aspect-auto lg:flex-1">
               <div
-                key={screen.src}
-                data-in={i <= active || undefined}
-                aria-hidden={i !== active}
-                className={cn("wipe-layer absolute inset-0 overflow-hidden", screen.phone && "bg-night-raised")}
-              >
-                <Image
-                  src={screen.src}
-                  alt={i === active ? screen.alt : ""}
-                  fill
-                  sizes="(max-width: 1280px) 100vw, 1200px"
-                  priority={i === 0}
-                  className={screen.phone ? "object-contain object-[50%_50%] py-[4%] sm:object-[72%_50%]" : "object-cover object-top"}
-                />
-              </div>
-            ))}
+                aria-hidden="true"
+                className="absolute inset-0 [background-image:radial-gradient(rgb(255_255_255/0.07)_1px,transparent_1px)] [background-size:22px_22px]"
+              />
+              {screens.map((screen, i) => (
+                <div
+                  key={screen.src}
+                  data-in={i <= active || undefined}
+                  aria-hidden={i !== active}
+                  className="wipe-layer absolute inset-0 overflow-hidden bg-night-high"
+                >
+                  <div className="wipe-inner absolute inset-[6%] sm:inset-[7%]">
+                    <ScreenFit
+                      src={screen.src}
+                      alt={i === active ? screen.alt : ""}
+                      width={screen.width}
+                      height={screen.height}
+                      phone={screen.phone}
+                      sizes={screen.phone ? "(max-width: 1024px) 40vw, 360px" : "(max-width: 1024px) 90vw, 900px"}
+                      priority={i === 0}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
 
-            <div className="absolute inset-x-3 bottom-3 z-10 rounded-[20px] border border-line bg-night/85 p-5 backdrop-blur-md sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[26rem] sm:p-7">
+            <div className="rounded-[20px] border border-line bg-panel p-5 sm:p-7 lg:order-1 lg:w-[22rem] lg:shrink-0 lg:self-end">
               <p className="font-mono text-xs tracking-[0.14em] text-gold tabular-nums">
                 {String(active + 1).padStart(2, "0")} / {total}
               </p>
-              <p aria-live="polite" className="mt-3 font-display text-[1.375rem] leading-snug font-medium tracking-[-0.025em] text-on-ink">
+              <p aria-live="polite" className="mt-3 font-display text-[1.375rem] leading-snug font-medium tracking-[-0.025em]">
                 {screens[active].alt}
               </p>
               <div className="mt-5 flex gap-1">

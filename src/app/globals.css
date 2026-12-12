@@ -234,9 +234,7 @@ p { text-wrap: pretty; }
   border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
-  box-shadow:
-    0 1px 2px rgb(11 11 13 / 0.05),
-    0 40px 70px -36px rgb(11 11 13 / 0.38);
+  box-shadow: 0 40px 70px -36px rgb(0 0 0 / 0.8);
 }
 
 ::selection {
@@ -483,8 +481,8 @@ p { text-wrap: pretty; }
 
 /* Case-study screens: each layer wipes up from below while its picture
    slides the other way, so the frame reads as a reveal, not a slide. */
-.wipe-layer, .wipe-layer > img { transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1); }
+.wipe-layer, .wipe-layer > .wipe-inner { transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1); }
 .wipe-layer { transform: translateY(100%); }
-.wipe-layer > img { transform: translateY(-100%) scale(1.06); }
+.wipe-layer > .wipe-inner { transform: translateY(-100%); }
 .wipe-layer[data-in] { transform: none; }
-.wipe-layer[data-in] > img { transform: none; }
+.wipe-layer[data-in] > .wipe-inner { transform: none; }
