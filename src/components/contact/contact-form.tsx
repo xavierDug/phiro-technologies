@@ -81,8 +81,8 @@ function OptionGrid<T extends string>({
             className={cn(
               "flex min-h-14 items-center justify-between gap-3 rounded-xl border px-4.5 text-left text-[0.9375rem] transition-[border-color,background-color,box-shadow] duration-200",
               selected
-                ? "border-ink bg-card shadow-[inset_0_0_0_1px_var(--ink)]"
-                : "border-line-strong bg-paper hover:border-ink/40"
+                ? "border-gold bg-night-high shadow-[inset_0_0_0_1px_var(--gold)]"
+                : "border-line-strong bg-paper text-muted hover:border-ink hover:text-ink"
             )}
           >
             {labels[option]}
@@ -90,7 +90,7 @@ function OptionGrid<T extends string>({
               aria-hidden="true"
               className={cn(
                 "size-[18px] shrink-0 rounded-full border transition-[border-width,border-color] duration-200",
-                selected ? "border-[5px] border-ink" : "border-line-strong"
+                selected ? "border-[5px] border-gold" : "border-line-strong"
               )}
             />
           </button>
@@ -221,7 +221,7 @@ export function ContactForm() {
         </ol>
         <div className="h-0.5 w-full rounded-full bg-panel">
           <m.div
-            className="h-0.5 rounded-full bg-ink"
+            className="h-0.5 rounded-full bg-gold"
             initial={false}
             animate={{ scaleX: (step + 1) / STEP_COUNT }}
             style={{ transformOrigin: "left" }}
