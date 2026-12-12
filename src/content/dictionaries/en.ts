@@ -19,12 +19,15 @@ export const en: Dictionary = {
     title: "Notes from the",
     titleAccent: "build",
     description:
-      "What we learn shipping software — architecture decisions, performance work, and the technical SEO nobody looks at until traffic stops arriving.",
+      "Plain answers to what Québec business owners ask before they pay for a website: what it costs, why Google can't find them, when to redesign.",
     featured: "Latest",
     latest: "More writing",
     allPosts: "All posts",
     readArticle: "Read article",
     minuteRead: "min read",
+    pauseTopics: "Pause",
+    playTopics: "Play",
+    topics: "Topics we write about",
     emptyTitle: "Nothing published here yet",
     emptyBody:
       "The first articles are being written. In the meantime, the work itself is the better read.",

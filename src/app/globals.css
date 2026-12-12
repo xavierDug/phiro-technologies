@@ -289,6 +289,22 @@ p { text-wrap: pretty; }
   animation-delay: var(--delay, 0ms);
 }
 
+/* Journal topic strip: two identical halves, the track slides by one half
+   and loops. Hover or .is-paused holds it. */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  animation: marquee 48s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee.is-paused .marquee-track {
+  animation-play-state: paused;
+}
+
 /* Contact: a card-coloured cover slides up off the brief card, carrying a
    gold line on its lower edge, so the line climbs and the form is uncovered
    beneath it. Transform only; under reduced motion it ends at once. */

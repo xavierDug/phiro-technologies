@@ -4,6 +4,7 @@ import { PageHero } from "@/components/sections/page-hero";
 import { ClosingCta } from "@/components/sections/closing-cta";
 import { FeaturedPost } from "@/components/blog/featured-post";
 import { PostList } from "@/components/blog/post-list";
+import { TopicMarquee } from "@/components/blog/topic-marquee";
 import { JsonLd } from "@/components/seo/json-ld";
 import { featuredPost, postsForLocale } from "@/content/blog";
 import { getDictionary } from "@/content/dictionaries";
@@ -19,6 +20,10 @@ export function BlogIndex({ locale }: { locale: Locale }) {
   const posts = postsForLocale(locale);
   const lead = featuredPost(locale);
   const rest = posts.filter((post) => post.slug !== lead?.slug);
+  // The strip reads the posts' own tags, first letter up, each once.
+  const topics = [
+    ...new Map(posts.flatMap((post) => post.tags).map((tag) => [tag.toLowerCase(), tag.charAt(0).toUpperCase() + tag.slice(1)])).values(),
+  ];
 
   return (
     <>
@@ -40,18 +45,28 @@ export function BlogIndex({ locale }: { locale: Locale }) {
         title={dict.blog.title}
         accent={dict.blog.titleAccent}
         description={dict.blog.description}
+        sonar
       />
+
+      {topics.length > 0 && (
+        <TopicMarquee
+          topics={topics}
+          label={dict.blog.topics}
+          pauseLabel={dict.blog.pauseTopics}
+          playLabel={dict.blog.playTopics}
+        />
+      )}
 
       {lead ? (
         <>
-          <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-10">
+          <section className="mx-auto max-w-7xl px-5 pt-10 pb-24 sm:px-10">
             <FeaturedPost post={lead} dict={dict} locale={locale} />
           </section>
 
           {rest.length > 0 && (
             <section className="mx-auto max-w-7xl px-5 pb-32 sm:px-10">
-              <h2 className="mb-6 text-[1.75rem] tracking-[-0.02em]">{dict.blog.latest}</h2>
-              <PostList posts={rest} dict={dict} locale={locale} />
+              <h2 className="eyebrow mb-8">{dict.blog.latest}</h2>
+              <PostList posts={rest} dict={dict} locale={locale} start={2} />
             </section>
           )}
         </>

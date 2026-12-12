@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/seo";
 const base = buildMetadata({
   title: "Blogue",
   description:
-    "Des textes concrets sur le référencement technique, la performance web et l'architecture logicielle, par un studio montréalais qui livre en production.",
+    "Des réponses claires pour les entrepreneurs québécois : combien coûte un site web, pourquoi vous n'apparaissez pas sur Google Maps, et quand une refonte vaut la peine.",
   path: "/blog",
   locale: "fr",
 });
