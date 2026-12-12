@@ -29,7 +29,7 @@ const CHAPTER_WORK: Record<string, string> = {
 };
 
 /** One ruled row per page: name, lead, its first glance fact, the round arrow. */
-function ServiceRows({ keys, pages, locale }: { keys: ServiceKey[]; pages: Record<ServiceKey, ServicePage>; locale: Locale }) {
+export function ServiceRows({ keys, pages, locale }: { keys: ServiceKey[]; pages: Record<ServiceKey, ServicePage>; locale: Locale }) {
   return (
     <ul className="border-b border-line">
       {keys.map((key) => {
@@ -60,7 +60,7 @@ function ServiceRows({ keys, pages, locale }: { keys: ServiceKey[]; pages: Recor
 }
 
 /** Hosting and Care side by side; Care, the one that saves emails, carries the gold edge. */
-function HubPlans({ locale }: { locale: Locale }) {
+export function HubPlans({ locale }: { locale: Locale }) {
   const offer = getOffer(locale);
   const copy = offer.plans;
   const extras = offer.extras.items.map((item) => `${item.label} ${fillPrices(item.value, locale)}${item.note ? ` ${item.note}` : ""}`);
@@ -73,9 +73,9 @@ function HubPlans({ locale }: { locale: Locale }) {
           {copy.items.map((plan, i) => (
             <div
               key={plan.name}
-              className={cn("flex flex-col gap-5 rounded-[20px] border bg-panel p-8 sm:p-10", i === 1 ? "border-gold/50" : "border-line")}
+              className={cn("flex min-w-0 flex-col gap-5 rounded-[20px] border bg-panel p-7 sm:p-10", i === 1 ? "border-gold/50" : "border-line")}
             >
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className="text-[2rem] tracking-[-0.035em]">{plan.name}</h3>
                 <p
                   className={cn(
@@ -86,8 +86,8 @@ function HubPlans({ locale }: { locale: Locale }) {
                   {plan.badge}
                 </p>
               </div>
-              <p className="flex items-baseline gap-2.5">
-                <span className="font-display text-[4rem] leading-none font-medium tracking-[-0.045em] tabular-nums">
+              <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                <span className="font-display text-[clamp(3rem,12vw,4rem)] leading-none font-medium tracking-[-0.045em] tabular-nums">
                   {formatPrice(OFFER_PRICES[plan.priceKey], locale)}
                 </span>
                 <span className="font-mono text-xs text-faint">{copy.perMonth}</span>
@@ -102,6 +102,29 @@ function HubPlans({ locale }: { locale: Locale }) {
       </div>
     </section>
   );
+}
+
+/** The three packages as chapters, each beside a real site of about its size. */
+export function packageChapters(locale: Locale): PackageChapter[] {
+  const offer = getOffer(locale);
+  const projects = getProjects(locale);
+  return offer.packages.items.flatMap((item) => {
+    const work = projects.find((p) => p.slug === CHAPTER_WORK[item.id]);
+    if (!work) return [];
+    return [
+      {
+        id: item.id,
+        name: item.name,
+        price: item.priceKey ? formatPrice(OFFER_PRICES[item.priceKey], locale) : offer.packages.quoted,
+        blurb: item.blurb,
+        delivery: item.delivery,
+        features: item.features,
+        recommended: item.recommended ? offer.packages.recommended : undefined,
+        cta: item.cta,
+        image: { src: work.cover, alt: work.title },
+      },
+    ];
+  });
 }
 
 /**
@@ -121,24 +144,7 @@ export function ServicesHub({ locale }: { locale: Locale }) {
   const websites = localePath(servicePath("website-design", locale), locale);
   const bookHref = `${websites}#${OFFER_ANCHORS[locale].book}`;
 
-  const projects = getProjects(locale);
-  const chapters: PackageChapter[] = offer.packages.items.flatMap((item) => {
-    const work = projects.find((p) => p.slug === CHAPTER_WORK[item.id]);
-    if (!work) return [];
-    return [
-      {
-        id: item.id,
-        name: item.name,
-        price: item.priceKey ? formatPrice(OFFER_PRICES[item.priceKey], locale) : offer.packages.quoted,
-        blurb: item.blurb,
-        delivery: item.delivery,
-        features: item.features,
-        recommended: item.recommended ? offer.packages.recommended : undefined,
-        cta: item.cta,
-        image: { src: work.cover, alt: work.title },
-      },
-    ];
-  });
+  const chapters = packageChapters(locale);
 
   return (
     <>

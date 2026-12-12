@@ -1,9 +1,7 @@
 import { Check, Clock, Plus } from "lucide-react";
 
 import { buttonStyles } from "@/components/ui/button-link";
-import { SectionHeading } from "@/components/ui/headline";
 import { RevealGroup, RevealItem } from "@/components/motion/reveal";
-import { OFFER_ANCHORS } from "@/content/navigation";
 import { OFFER_PRICES, formatPrice, getOffer, type OfferPackage } from "@/content/offer";
 import type { Locale } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -102,28 +100,5 @@ export function PackageCards({ locale, bookHref }: { locale: Locale; bookHref: s
         />
       ))}
     </RevealGroup>
-  );
-}
-
-/** The packages section of the service page. */
-export function OfferPackages({ locale }: { locale: Locale }) {
-  const copy = getOffer(locale).packages;
-  const anchors = OFFER_ANCHORS[locale];
-
-  return (
-    <section id={anchors.packages} aria-labelledby="packages-title" className="scroll-mt-20 bg-panel">
-      <div className="mx-auto max-w-7xl px-5 pt-20 pb-14 sm:px-10 sm:pt-[clamp(5rem,9vw,8rem)] sm:pb-20">
-        <SectionHeading
-          id="packages-title"
-          eyebrow={copy.eyebrow}
-          title={copy.title}
-          accent={copy.accent}
-          description={copy.description}
-          className="mb-14"
-        />
-
-        <PackageCards locale={locale} bookHref={`#${anchors.book}`} />
-      </div>
-    </section>
   );
 }

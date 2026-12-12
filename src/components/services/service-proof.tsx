@@ -31,9 +31,9 @@ export function ServiceProof({
   if (projects.length === 0) return null;
 
   return (
-    <section aria-labelledby="proof-title" className="bg-panel">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-10 sm:py-[clamp(4rem,7vw,6rem)]">
-        <h2 id="proof-title" className="mb-10 text-[clamp(1.75rem,2.8vw,2.25rem)] tracking-[-0.035em]">
+    <section aria-labelledby="proof-title" className="mx-auto max-w-7xl px-5 sm:px-10">
+      <div className="border-t border-line py-20 sm:py-[clamp(5rem,8vw,7rem)]">
+        <h2 id="proof-title" className="mb-12 max-w-[20ch] text-[clamp(2rem,3.6vw,3rem)] leading-[1.05] tracking-[-0.04em]">
           {title}
         </h2>
         <RevealGroup as="ul" className={cn("grid gap-x-6 gap-y-12", projects.length > 2 ? "md:grid-cols-3" : "md:grid-cols-2")}>
