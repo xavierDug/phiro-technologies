@@ -27,28 +27,30 @@ export interface SectionsDict {
     /** The accent word, set in serif italic over the gold highlighter. */
     titleAccent: string;
     lead: string;
+    /** One hard fact under the buttons. `{essential}` is filled from OFFER_PRICES. */
+    fact: string;
+    /**
+     * The headline as set large: one entry per line before the accent line,
+     * then the words that lead into the accent word on the last line.
+     * Every line must fit at 9vw, since lines never wrap.
+     */
+    display: { lines: string[]; accentLead: string };
+    /** The draggable project reel at the foot of the hero. */
+    reel: { label: string; drag: string; view: string };
   };
-  clients: {
-    label: string;
-  };
-  intro: {
+  /** The one statement on the home page, highlighted word by word on scroll. `strong` gets the highlighter. */
+  statement: {
     eyebrow: string;
-    statement: string;
-    link: string;
+    lead: string;
+    strong: string;
+    end: string;
   };
-  services: HeadingCopy;
+  /** The featured case study on the home page. */
+  featured: HeadingCopy & { link: string };
   work: HeadingCopy & { allProjects: string };
-  /** `images`: alt text for the step visuals, in step order. */
-  process: HeadingCopy & { youGet: string; images: string[] };
-  /** Dark band of phone captures on the home page. */
-  mobile: HeadingCopy & { link: string; screens: string[] };
-  stats: {
-    ariaLabel: string;
-  };
-  testimonial: {
-    eyebrow: string;
-  };
-  journal: HeadingCopy & { allArticles: string };
+  /** Website packages on the home page; names, blurbs and prices come from the offer content. */
+  packages: HeadingCopy & { link: string };
+  founder: { stepsLabel: string; link: string };
   cta: HeadingCopy & { emailUs: string };
   about: {
     values: HeadingCopy;

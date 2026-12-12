@@ -4,7 +4,7 @@ export const post: Post = {
   slug: "refonte-site-web-signes",
   locale: "fr",
   translationKey: "website-redesign-signs",
-  title: "Refonte de site web : les signes qu'il est temps, et comment ne pas perdre Google",
+  title: "Refonte de site web : les signes qu'il est temps, et comment ne pas perdre Google",
   excerpt:
     "Six signes que votre site vous coûte des clients, et les étapes pour refaire un site sans perdre la place que vous avez déjà dans les résultats de Google.",
   category: "Sites web",

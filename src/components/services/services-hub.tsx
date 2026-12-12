@@ -1,11 +1,17 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-import { illustrations } from "@/components/illustrations/registry";
-import { RevealGroup, RevealItem } from "@/components/motion/reveal";
+import { Reveal } from "@/components/motion/reveal";
+import { OfferFaq } from "@/components/offer/offer-faq";
 import { ClosingCta } from "@/components/sections/closing-cta";
 import { JsonLd } from "@/components/seo/json-ld";
-import { fillPrices } from "@/content/offer";
+import { ButtonLink } from "@/components/ui/button-link";
+import { SectionHeading } from "@/components/ui/headline";
+import { SonarGrid } from "@/components/ui/sonar-grid";
+import { getDictionary } from "@/content/dictionaries";
+import { OFFER_ANCHORS } from "@/content/navigation";
+import { OFFER_PRICES, fillPrices, formatPrice, getOffer } from "@/content/offer";
+import { getProjects } from "@/content/projects";
 import { SERVICES_HUB, SERVICE_KEYS, servicePath, type ServiceKey } from "@/content/service-paths";
 import { getServices, type ServicePage } from "@/content/services";
 import { breadcrumbSchema, graph } from "@/lib/schema";
@@ -13,94 +19,126 @@ import { localePath, type Locale } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 import { Glance } from "./glance";
+import { PackageChapters, type PackageChapter } from "./package-chapters";
 
-/** Name, number, lead, the round arrow and the glance chips: shared by both card shapes. */
-function CardText({ page, index, locale, className }: { page: ServicePage; index: number; locale: Locale; className?: string }) {
+/** A real site of about each package's size, shown beside it. */
+const CHAPTER_WORK: Record<string, string> = {
+  essential: "coach-fitness",
+  standard: "soudure-flf",
+  custom: "och-planner",
+};
+
+/** One ruled row per page: name, lead, its first glance fact, the round arrow. */
+function ServiceRows({ keys, pages, locale }: { keys: ServiceKey[]; pages: Record<ServiceKey, ServicePage>; locale: Locale }) {
   return (
-    <div className={cn("flex flex-1 flex-col p-6 lg:p-7", className)}>
-      <div className="flex items-start justify-between gap-6">
-        <div>
-          <p aria-hidden="true" className="font-mono text-xs tracking-[0.14em] text-faint">
-            {String(index + 1).padStart(2, "0")}
-          </p>
-          <h3 className="mt-3 text-[clamp(1.5rem,2.2vw,1.875rem)] leading-[1.1] tracking-[-0.035em]">{page.name}</h3>
-        </div>
-        <span
-          aria-hidden="true"
-          className="grid size-11 shrink-0 place-items-center rounded-full border border-line-strong transition-colors duration-300 group-hover:border-gold group-hover:bg-gold"
-        >
-          <ArrowUpRight className="size-[1.125rem] transition-transform duration-300 group-hover:translate-x-px group-hover:-translate-y-px" />
-        </span>
-      </div>
-      <p className="mt-3 max-w-[46ch] text-[0.9375rem] leading-relaxed text-muted">{page.hero.lead}</p>
-      <ul className="mt-auto flex flex-wrap gap-2 pt-6">
-        {page.hero.glance.map((item) => (
-          <li key={item} className="rounded-full border border-line bg-paper px-3 py-1 text-[0.8125rem] text-muted">
-            <Glance text={fillPrices(item, locale)} />
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-/** The page's scene, inset in the card, filling whatever box the layout gives it. */
-function CardArt({ page, className }: { page: ServicePage; className?: string }) {
-  const Art = illustrations[page.illustration];
-  if (!Art) return null;
-  return (
-    <div className={cn("relative m-2 mb-0 overflow-hidden rounded-[18px] border border-line", className)}>
-      <Art className="absolute inset-0 h-full w-full transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.04]" />
-    </div>
-  );
-}
-
-const CARD =
-  "group flex h-full overflow-hidden rounded-[24px] border border-line bg-card transition-[translate,box-shadow,border-color] duration-500 ease-[var(--ease-expo)] hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_1px_2px_rgb(11_11_13/0.05),0_32px_60px_-34px_rgb(11_11_13/0.35)]";
-
-/** Bento of the services: wide, narrow / narrow, wide on large screens. Scene on top, text under it. */
-function ServiceBento({ keys, pages, locale }: { keys: ServiceKey[]; pages: Record<ServiceKey, ServicePage>; locale: Locale }) {
-  return (
-    <RevealGroup as="ul" className="grid gap-5 md:grid-cols-2 lg:grid-cols-12">
-      {keys.map((key, i) => {
-        const wide = i % 4 === 0 || i % 4 === 3;
+    <ul className="border-b border-line">
+      {keys.map((key) => {
+        const page = pages[key];
         return (
-          <RevealItem as="li" key={key} className={wide ? "lg:col-span-7" : "lg:col-span-5"}>
-            <Link href={localePath(servicePath(key, locale), locale)} className={cn(CARD, "flex-col")}>
-              <CardArt page={pages[key]} className="aspect-[8/5] lg:aspect-auto lg:h-[clamp(16rem,23vw,20rem)]" />
-              <CardText page={pages[key]} index={i} locale={locale} />
+          <li key={key} className="border-t border-line">
+            <Link
+              href={localePath(servicePath(key, locale), locale)}
+              className="group -mx-4 grid items-center gap-x-8 gap-y-3 rounded-[20px] px-4 py-7 transition-colors duration-300 hover:bg-panel sm:-mx-6 sm:px-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_11rem_2.75rem] md:py-9"
+            >
+              <h3 className="text-[clamp(1.875rem,3vw,2.75rem)] leading-none tracking-[-0.045em]">{page.name}</h3>
+              <p className="max-w-[28rem] text-[0.9375rem] leading-relaxed text-muted">{page.hero.lead}</p>
+              <p className="text-sm text-muted md:text-right">
+                <Glance text={fillPrices(page.hero.glance[0], locale)} />
+              </p>
+              <span
+                aria-hidden="true"
+                className="hidden size-11 place-items-center rounded-full border border-line-strong transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-on-gold md:grid"
+              >
+                <ArrowUpRight className="size-[1.125rem] transition-transform duration-300 group-hover:translate-x-px group-hover:-translate-y-px" />
+              </span>
             </Link>
-          </RevealItem>
+          </li>
         );
       })}
-    </RevealGroup>
+    </ul>
   );
 }
 
-/** Industries: a pair of cards in the same shape as the bento's narrow ones. */
-function IndustryCards({ keys, offset, pages, locale }: { keys: ServiceKey[]; offset: number; pages: Record<ServiceKey, ServicePage>; locale: Locale }) {
+/** Hosting and Care side by side; Care, the one that saves emails, carries the gold edge. */
+function HubPlans({ locale }: { locale: Locale }) {
+  const offer = getOffer(locale);
+  const copy = offer.plans;
+  const extras = offer.extras.items.map((item) => `${item.label} ${fillPrices(item.value, locale)}${item.note ? ` ${item.note}` : ""}`);
+
   return (
-    <RevealGroup as="ul" className="grid gap-5 md:grid-cols-2">
-      {keys.map((key, i) => (
-        <RevealItem as="li" key={key}>
-          <Link href={localePath(servicePath(key, locale), locale)} className={cn(CARD, "flex-col")}>
-            <CardArt page={pages[key]} className="aspect-[8/5] lg:aspect-auto lg:h-[clamp(16rem,23vw,20rem)]" />
-            <CardText page={pages[key]} index={offset + i} locale={locale} />
-          </Link>
-        </RevealItem>
-      ))}
-    </RevealGroup>
+    <section aria-labelledby="plans-title" className="mx-auto max-w-7xl px-5 sm:px-10">
+      <div className="border-t border-line py-28 sm:py-36">
+        <SectionHeading id="plans-title" eyebrow={copy.eyebrow} title={copy.title} accent={copy.accent} description={copy.description} />
+        <Reveal className="mt-14 grid gap-5 md:grid-cols-2 sm:mt-18">
+          {copy.items.map((plan, i) => (
+            <div
+              key={plan.name}
+              className={cn("flex flex-col gap-5 rounded-[20px] border bg-panel p-8 sm:p-10", i === 1 ? "border-gold/50" : "border-line")}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="text-[2rem] tracking-[-0.035em]">{plan.name}</h3>
+                <p
+                  className={cn(
+                    "rounded-full px-3 py-1.5 font-mono text-[0.6875rem] tracking-[0.14em] uppercase",
+                    i === 1 ? "bg-gold text-on-gold" : "border border-line-strong text-muted"
+                  )}
+                >
+                  {plan.badge}
+                </p>
+              </div>
+              <p className="flex items-baseline gap-2.5">
+                <span className="font-display text-[4rem] leading-none font-medium tracking-[-0.045em] tabular-nums">
+                  {formatPrice(OFFER_PRICES[plan.priceKey], locale)}
+                </span>
+                <span className="font-mono text-xs text-faint">{copy.perMonth}</span>
+              </p>
+              <p className="leading-relaxed text-muted">{plan.body}</p>
+            </div>
+          ))}
+        </Reveal>
+        <p className="mt-7 font-mono text-xs text-faint">
+          {offer.extras.label}: {extras.join(" · ")}
+        </p>
+      </div>
+    </section>
   );
 }
 
-/** `/services` and `/fr/services`: every service and industry page, each with its scene. */
+/**
+ * `/services` and `/fr/services`. The hero (with the sonar field) lists every
+ * service and industry page as rows; below it, the packages as pinned
+ * chapters (the page's moment), the monthly plans and the questions.
+ */
 export function ServicesHub({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
   const { chrome, pages } = getServices(locale);
+  const offer = getOffer(locale);
   const { hub } = chrome;
   const byKind = (kind: ServicePage["kind"]) => SERVICE_KEYS.filter((key) => pages[key].kind === kind);
   const services = byKind("service");
   const industries = byKind("industry");
   const words = hub.title.split(" ");
+  const websites = localePath(servicePath("website-design", locale), locale);
+  const bookHref = `${websites}#${OFFER_ANCHORS[locale].book}`;
+
+  const projects = getProjects(locale);
+  const chapters: PackageChapter[] = offer.packages.items.flatMap((item) => {
+    const work = projects.find((p) => p.slug === CHAPTER_WORK[item.id]);
+    if (!work) return [];
+    return [
+      {
+        id: item.id,
+        name: item.name,
+        price: item.priceKey ? formatPrice(OFFER_PRICES[item.priceKey], locale) : offer.packages.quoted,
+        blurb: item.blurb,
+        delivery: item.delivery,
+        features: item.features,
+        recommended: item.recommended ? offer.packages.recommended : undefined,
+        cta: item.cta,
+        image: { src: work.cover, alt: work.title },
+      },
+    ];
+  });
 
   return (
     <>
@@ -115,48 +153,52 @@ export function ServicesHub({ locale }: { locale: Locale }) {
           )
         )}
       />
-      <section aria-labelledby="services-hub-title">
-        <div className="mx-auto max-w-7xl px-5 pt-12 pb-20 sm:px-10 sm:pt-[clamp(3.5rem,7vw,6rem)] sm:pb-28">
+      <section aria-labelledby="services-hub-title" className="relative isolate -mt-[4.5rem] overflow-hidden pt-[4.5rem]">
+        <SonarGrid area={[0.6, 0.12, 0.95, 0.45]} className="h-[min(100%,56rem)]" />
+        <div className="mx-auto max-w-7xl px-5 pt-14 pb-24 sm:px-10 sm:pt-[clamp(4rem,8vw,7.5rem)] sm:pb-32">
           <p className="fade-up eyebrow mb-8" style={{ "--delay": "0ms" } as React.CSSProperties}>
             {hub.eyebrow}
           </p>
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
-            <h1
-              id="services-hub-title"
-              className="max-w-[13ch] text-[clamp(2.75rem,6.2vw,6rem)] leading-[0.98] tracking-[-0.045em] lg:col-span-7"
-            >
-              {words.map((word, i) => (
-                <span key={i}>
-                  <span className="word-mask">
-                    <span className="word-rise" style={{ "--i": i } as React.CSSProperties}>
-                      {word}
-                    </span>
-                  </span>{" "}
-                </span>
-              ))}
-              <span className="word-mask">
-                <span className="word-rise" style={{ "--i": words.length } as React.CSSProperties}>
-                  <span className="accent">{hub.accent}</span>.
-                </span>
+          <h1 id="services-hub-title" className="max-w-[14ch] text-[clamp(3rem,7.4vw,6.75rem)] leading-[0.96] tracking-[-0.045em]">
+            {words.map((word, i) => (
+              <span key={i}>
+                <span className="word-mask">
+                  <span className="word-rise" style={{ "--i": i } as React.CSSProperties}>
+                    {word}
+                  </span>
+                </span>{" "}
               </span>
-            </h1>
-            <div className="lg:col-span-5 lg:pb-2">
-              <p className="fade-up max-w-[32rem] text-lg leading-relaxed text-muted" style={{ "--delay": "220ms" } as React.CSSProperties}>
-                {hub.lead}
-              </p>
-              <p
-                className="fade-up mt-7 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-xs tracking-[0.12em] text-muted uppercase"
-                style={{ "--delay": "320ms" } as React.CSSProperties}
-              >
+            ))}
+            <span className="word-mask">
+              <span className="word-rise" style={{ "--i": words.length } as React.CSSProperties}>
+                <span className="accent">{hub.accent}</span>.
+              </span>
+            </span>
+          </h1>
+          <div
+            className="fade-up mt-12 flex flex-wrap items-end justify-between gap-x-12 gap-y-8"
+            style={{ "--delay": "260ms" } as React.CSSProperties}
+          >
+            <div>
+              <p className="max-w-[34rem] text-lg leading-relaxed text-muted">{hub.lead}</p>
+              <p className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-xs tracking-[0.12em] text-muted uppercase">
                 <span className="text-faint">{hub.areaLabel}</span>
                 {hub.areas.join(" · ")}
               </p>
             </div>
+            <div className="flex flex-wrap gap-3">
+              <ButtonLink href={bookHref} icon="up-right">
+                {dict.common.bookCall}
+              </ButtonLink>
+              <ButtonLink href={localePath("/projects", locale)} variant="outline">
+                {dict.common.seeWork}
+              </ButtonLink>
+            </div>
           </div>
 
-          <div className="mt-[clamp(3rem,6vw,5rem)]">
+          <div className="mt-24 sm:mt-32">
             <h2 className="eyebrow mb-6">{hub.servicesLabel}</h2>
-            <ServiceBento keys={services} pages={pages} locale={locale} />
+            <ServiceRows keys={services} pages={pages} locale={locale} />
           </div>
 
           <div className="mt-20">
@@ -172,10 +214,27 @@ export function ServicesHub({ locale }: { locale: Locale }) {
                 </Link>
               </p>
             </div>
-            <IndustryCards keys={industries} offset={services.length} pages={pages} locale={locale} />
+            <ServiceRows keys={industries} pages={pages} locale={locale} />
           </div>
         </div>
       </section>
+
+      <div className="mx-auto max-w-7xl px-5 sm:px-10">
+        <div className="border-t border-line" />
+      </div>
+      <PackageChapters
+        chapters={chapters}
+        eyebrow={offer.packages.eyebrow}
+        title={offer.packages.title}
+        accent={offer.packages.accent}
+        terms={offer.packages.description}
+        bookHref={bookHref}
+      />
+      <HubPlans locale={locale} />
+      <div className="mx-auto max-w-7xl px-5 sm:px-10">
+        <div className="border-t border-line" />
+      </div>
+      <OfferFaq locale={locale} />
       <ClosingCta locale={locale} />
     </>
   );

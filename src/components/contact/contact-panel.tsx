@@ -1,13 +1,15 @@
 import { ContactForm } from "@/components/contact/contact-form";
 import { Headline } from "@/components/ui/headline";
+import { SonarGrid } from "@/components/ui/sonar-grid";
 import { contactDetails } from "@/content/site";
 import { getDictionary } from "@/content/dictionaries";
 import type { Locale } from "@/lib/seo";
 
 /**
- * Contact page: the pitch and the direct details on the left, the three-step
- * form on a white card on the right. Server component; the form is the only
- * client island.
+ * Contact page: the pitch and the direct details on the left over the Sonar
+ * Grid, the three-step brief on a card on the right. A gold line climbs the
+ * card and uncovers the brief on load (CSS only, transform; see .brief-line).
+ * Server component; the form is the only client island.
  */
 export function ContactPanel({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
@@ -22,7 +24,9 @@ export function ContactPanel({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <section className="mx-auto max-w-7xl px-5 pt-14 pb-28 sm:px-10 sm:pt-24 sm:pb-36">
+    <section className="relative isolate -mt-[4.5rem] overflow-hidden pt-[4.5rem]">
+      <SonarGrid area={[0.6, 0.15, 0.95, 0.7]} />
+      <div className="mx-auto max-w-7xl px-5 pt-14 pb-28 sm:px-10 sm:pt-24 sm:pb-36">
       <div className="grid items-start gap-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:gap-24">
         <div>
           <p className="eyebrow fade-up mb-8">{page.eyebrow}</p>
@@ -58,11 +62,13 @@ export function ContactPanel({ locale }: { locale: Locale }) {
         </div>
 
         <div
-          className="fade-up rounded-3xl border border-line bg-card p-6 sm:p-12"
+          className="fade-up relative overflow-hidden rounded-[28px] border border-line bg-card p-6 sm:p-12"
           style={{ "--delay": "180ms" } as React.CSSProperties}
         >
           <ContactForm />
+          <span aria-hidden="true" className="brief-line" />
         </div>
+      </div>
       </div>
     </section>
   );

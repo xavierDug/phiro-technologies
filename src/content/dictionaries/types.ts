@@ -35,6 +35,11 @@ export interface BlogDict {
   allPosts: string;
   readArticle: string;
   minuteRead: string;
+  /** The topic strip's pause / play toggle. */
+  pauseTopics: string;
+  playTopics: string;
+  /** Accessible name of the topic strip. */
+  topics: string;
   /** Shown when a locale has no posts yet. */
   emptyTitle: string;
   emptyBody: string;

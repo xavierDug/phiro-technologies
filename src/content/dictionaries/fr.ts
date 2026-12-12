@@ -27,12 +27,15 @@ export const fr: Dictionary = {
     title: "Notes de",
     titleAccent: "chantier",
     description:
-      "Ce que nous apprenons en livrant des logiciels : décisions d'architecture, travail de performance, et le référencement technique que personne ne regarde avant que le trafic cesse d'arriver.",
+      "Des réponses claires aux questions que se posent les entrepreneurs québécois avant de payer pour un site web : combien ça coûte, pourquoi Google ne les trouve pas, quand refaire le site.",
     featured: "Dernier article",
     latest: "Autres articles",
     allPosts: "Tous les articles",
     readArticle: "Lire l'article",
     minuteRead: "min de lecture",
+    pauseTopics: "Pause",
+    playTopics: "Lecture",
+    topics: "Les sujets dont on parle",
     emptyTitle: "Rien de publié pour l'instant",
     emptyBody:
       "Les premiers articles sont en cours d'écriture. Entre-temps, nos réalisations en disent davantage.",

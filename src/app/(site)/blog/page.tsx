@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/seo";
 const base = buildMetadata({
   title: "Journal",
   description:
-    "Practical writing on technical SEO, web performance and software architecture from a Montréal studio that ships production systems.",
+    "Plain answers for Québec business owners: what a website costs, why you don't show up on Google Maps, and when a redesign is worth it.",
   path: "/blog",
   locale: "en",
 });

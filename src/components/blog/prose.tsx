@@ -97,7 +97,7 @@ function BlockView({ block }: { block: Block }) {
     case "code":
       return (
         <figure className={cn(MEASURE, "mt-8")}>
-          <div className="overflow-hidden rounded-xl bg-ink text-on-ink">
+          <div className="overflow-hidden rounded-xl bg-night-raised text-on-ink">
             <div className="flex items-center justify-between border-b border-line-on-ink px-5 py-2.5">
               <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-on-ink-muted">{block.lang}</span>
               <span aria-hidden="true" className="size-1.5 rounded-full bg-gold" />

@@ -1,34 +1,33 @@
 import { Hero } from "@/components/home/hero";
-import { Clients } from "@/components/home/clients";
-import { Intro } from "@/components/home/intro";
-import { FeaturedWork } from "@/components/home/featured-work";
-import { Services } from "@/components/home/services";
-import { MobileShowcase } from "@/components/home/mobile-showcase";
-import { Process } from "@/components/home/process";
-import { Stats } from "@/components/home/stats";
-import { Testimonial } from "@/components/home/testimonial";
-import { JournalTeaser } from "@/components/home/journal-teaser";
+import { Statement } from "@/components/home/statement";
+import { FeaturedProject } from "@/components/home/featured-project";
+import { Packages } from "@/components/home/packages";
+import { Founder } from "@/components/home/founder";
+import { ProcessSteps } from "@/components/offer/offer-process";
 import { ClosingCta } from "@/components/sections/closing-cta";
+import { getOffer } from "@/content/offer";
 import type { Locale } from "@/lib/seo";
 
 /**
  * The home page composition, shared by `/` and `/fr`. Every section is a
- * server component; the client islands are small and leaf-level (hero
- * parallax, magnetic CTA, scroll reveals, the stats ticker).
+ * server component. Client islands: the hero's marker flip, reel and sonar
+ * field, the statement's scroll highlight and the featured screenshot's
+ * develop (the page's two moments), plus the magnetic CTAs.
  */
 export function HomeView({ locale }: { locale: Locale }) {
+  const process = getOffer(locale).process;
+
   return (
     <>
       <Hero locale={locale} />
-      <Clients locale={locale} />
-      <Intro locale={locale} />
-      <FeaturedWork locale={locale} />
-      <Services locale={locale} />
-      <MobileShowcase locale={locale} />
-      <Process locale={locale} />
-      <Stats locale={locale} />
-      <Testimonial locale={locale} />
-      <JournalTeaser locale={locale} />
+      <Statement locale={locale} />
+      <FeaturedProject locale={locale} />
+      <Packages locale={locale} />
+      <div className="mx-auto max-w-7xl px-5 sm:px-10">
+        <div className="border-t border-line" />
+      </div>
+      <ProcessSteps locale={locale} heading={process} description={process.description} steps={process.steps} />
+      <Founder locale={locale} />
       <ClosingCta locale={locale} />
     </>
   );

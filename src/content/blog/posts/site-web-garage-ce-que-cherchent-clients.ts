@@ -4,7 +4,7 @@ export const post: Post = {
   slug: "site-web-garage-ce-que-cherchent-clients",
   locale: "fr",
   translationKey: "garage-website-what-customers-want",
-  title: "Site web pour garage : ce que vos clients cherchent vraiment",
+  title: "Site web pour garage : ce que vos clients cherchent vraiment",
   excerpt:
     "Ce qu'un client cherche sur le site d'un garage avant d'appeler, dans l'ordre où il le cherche, et ce que vous pouvez laisser de côté sans regret.",
   category: "Sites web",

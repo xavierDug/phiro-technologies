@@ -114,7 +114,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6f4ef",
+  themeColor: "#0b0b0d",
   colorScheme: "light",
 };
 
@@ -126,6 +126,7 @@ export default function RootLayout({
   return (
     <html
       lang={HREFLANG[DEFAULT_LOCALE]}
+      data-theme="dark"
       className={`${geist.variable} ${geistMono.variable} ${displaySans.variable} ${instrumentSerif.variable}`}
     >
       <body className="bg-paper font-sans text-ink antialiased">

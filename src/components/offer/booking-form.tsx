@@ -223,7 +223,7 @@ export function BookingForm({
         role="status"
         className="flex min-h-[28rem] flex-col items-start justify-center rounded-[18px] border border-line-on-ink bg-white/[0.04] p-6 sm:p-10"
       >
-        <span className="grid size-14 place-items-center rounded-full bg-gold text-ink">
+        <span className="grid size-14 place-items-center rounded-full bg-gold text-on-gold">
           <Check className="size-6" aria-hidden="true" />
         </span>
         <h3 className="mt-8 text-[clamp(2rem,4vw,3rem)]">{copy.successTitle.replace("{name}", name.trim().split(" ")[0])}.</h3>

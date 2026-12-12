@@ -14,65 +14,39 @@ export const sectionsFr: SectionsDict = {
     badge: "Studio web montréalais · Disponibles pour de nouveaux projets",
     titleLead: "Des sites web qui vous amènent des",
     titleAccent: "clients",
-    lead: "Phiro est un petit studio qui conçoit et développe des sites web rapides et clairs pour les entreprises qui ont besoin qu'ils travaillent — et les applications web derrière eux quand un site ne suffit plus.",
+    lead: "Phiro est un petit studio qui conçoit et développe des sites web rapides et clairs pour les entreprises qui ont besoin qu'ils travaillent, et les applications web derrière eux quand un site ne suffit plus.",
+    fact: "À partir de {essential} · en ligne en 5 jours ouvrables environ",
+    display: { lines: ["Des sites web", "qui vous amènent"], accentLead: "des" },
+    reel: { label: "Projets récents", drag: "Glisser", view: "Voir" },
   },
-  clients: {
-    label: "Ils nous ont fait confiance",
+  statement: {
+    eyebrow: "Pourquoi ça marche",
+    lead: "La plupart des sites de PME ont l'air corrects et ne font rien. Nous bâtissons le vôtre pour que vos visiteurs",
+    strong: "appellent, réservent ou achètent.",
+    end: "En ligne en cinq jours ouvrables environ. Votre domaine, vos textes et vos photos restent à vous.",
   },
-  intro: {
-    eyebrow: "Le studio",
-    statement:
-      "La plupart des sites d'entreprise ont l'air corrects et ne font rien. Nous bâtissons l'autre sorte : clairs sur ce que vous offrez, rapides sur un téléphone, faciles à mettre à jour pour votre équipe — et jugés aux demandes qu'ils vous amènent.",
-    link: "À propos du studio",
-  },
-  services: {
-    eyebrow: "Services",
-    title: "Ce que nous pouvons faire",
-    accent: "pour vous",
-    description:
-      "Les sites web d'abord. Quand le site ne suffit plus, la même équipe bâtit le logiciel derrière.",
+  featured: {
+    eyebrow: "Projet vedette",
+    title: "L'atelier et le bureau, sur un même",
+    accent: "écran",
+    link: "Lire l'étude de cas",
   },
   work: {
     eyebrow: "Réalisations choisies",
-    title: "Projets",
-    accent: "récents",
+    title: "D'autres",
+    accent: "réalisations",
     allProjects: "Tous les projets",
   },
-  process: {
-    eyebrow: "Notre façon de travailler",
-    title: "Quatre étapes, sans",
-    accent: "théâtre",
-    description: "Chaque étape se termine par un livrable concret.",
-    youGet: "Vous obtenez",
-    images: [
-      "Une portée d’une page pour Garage Dufresne : la seule mission du site, trois pages, une liste « pas maintenant » barrée, avec une carte « Portée approuvée »",
-      "Le site de Members dans un navigateur et sur téléphone, avec des notifications de check-in et de paiement",
-      "PageSpeed Insights pour phirotechnologies.com sur un portable : 99 en performance, 100 en accessibilité, 100 en bonnes pratiques, 100 en SEO",
-      "Une conversation texto sur un téléphone : « Can we add holiday hours? » à 14 h 14, puis « Done, it’s live. » à 14 h 21",
-    ],
+  packages: {
+    eyebrow: "Forfaits",
+    title: "Des sites web à prix",
+    accent: "fixe",
+    description: "Les logiciels et applications web sont estimés après un appel de 15 minutes.",
+    link: "Comparer les forfaits",
   },
-  mobile: {
-    eyebrow: "Sur le petit écran",
-    title: "Conçu d’abord sur un",
-    accent: "téléphone",
-    description: "La plupart de vos visiteurs arrivent sur un téléphone. C’est la version que nous concevons en premier, et celle que nous testons le plus.",
-    link: "Voir nos projets",
-    screens: [
-      "La page d’accueil d’un site de gestion de clubs, sur un téléphone",
-      "Le menu de compte d’une application de gestion de clubs, sur un téléphone",
-    ],
-  },
-  stats: {
-    ariaLabel: "Phiro en chiffres",
-  },
-  testimonial: {
-    eyebrow: "La parole aux clients",
-  },
-  journal: {
-    eyebrow: "Blogue",
-    title: "Notes de",
-    accent: "chantier",
-    allArticles: "Tous les articles",
+  founder: {
+    stepsLabel: "Notre façon de travailler",
+    link: "À propos du studio",
   },
   cta: {
     eyebrow: "Prochaine étape",

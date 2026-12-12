@@ -33,7 +33,7 @@ export function BookingSection({
     <section
       id={OFFER_ANCHORS[locale].book}
       aria-labelledby="booking-title"
-      className="scroll-mt-16 bg-ink text-on-ink"
+      className="scroll-mt-16 bg-night-raised text-on-ink"
     >
       <div className="mx-auto grid max-w-7xl items-start gap-12 px-5 pt-24 pb-20 sm:px-10 sm:pt-32 sm:pb-24 lg:grid-cols-[5fr_7fr] lg:gap-18">
         <div>

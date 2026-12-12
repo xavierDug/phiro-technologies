@@ -7,8 +7,8 @@ import type { Dictionary } from "@/content/dictionaries/types";
 import { localePath, type Locale } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-/** Alternating panel tints so a grid of covers doesn't read as one beige block. */
-const PANELS = ["bg-panel", "bg-[#e3e9ee]"] as const;
+/** Alternating panel tints so a grid of covers doesn't read as one block. */
+const PANELS = ["bg-panel", "bg-night-high"] as const;
 
 interface ProjectCardProps {
   project: ProjectSummary;
@@ -45,7 +45,7 @@ export function ProjectCard({ project, dict, locale, index = 0, as: Title = "h3"
             height={500}
             priority={priority}
             sizes="(max-width: 768px) 45vw, 260px"
-            className="w-[44%] rounded-2xl shadow-[0_30px_60px_-30px_rgb(11_11_13/0.4)] transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.04]"
+            className="w-[44%] rounded-2xl shadow-[0_30px_60px_-30px_rgb(0_0_0/0.7)] transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.04]"
           />
         ) : (
           <BrowserFrame

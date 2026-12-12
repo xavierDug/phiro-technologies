@@ -18,7 +18,7 @@ import type { Locale } from "@/lib/seo";
  */
 export function OchOfferView({ locale }: { locale: Locale }) {
   return (
-    <div className="och-scope">
+    <div className="och-scope theme-light">
       <OchHero locale={locale} />
       <OchDemo locale={locale} />
       <OchMobile locale={locale} />

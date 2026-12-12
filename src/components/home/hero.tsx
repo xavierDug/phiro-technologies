@@ -1,68 +1,81 @@
 import { ButtonLink } from "@/components/ui/button-link";
 import { Magnetic } from "@/components/motion/magnetic";
-import { WorkStrip } from "@/components/home/work-strip";
+import { MarkerHeadline, type HeadlineCopy } from "@/components/home/marker-headline";
+import { WorkReel, type ReelItem } from "@/components/home/work-reel";
+import { SonarGrid } from "@/components/ui/sonar-grid";
+import { fillPrices } from "@/content/offer";
+import { getProjects } from "@/content/projects";
 import { getDictionary } from "@/content/dictionaries";
 import { localePath, type Locale } from "@/lib/seo";
 
+/** Reel order: the websites lead, the software follows. */
+const REEL = ["och-planner", "coach-fitness", "garageops", "soudure-flf", "members", "cn-mustang"];
+
+function headline(locale: Locale): HeadlineCopy {
+  const hero = getDictionary(locale).sections.hero;
+  return { ...hero.display, accent: hero.titleAccent };
+}
+
 /**
- * Server component. Every entrance here is a CSS animation (globals.css), so
- * the headline and the screenshots are painted with the first HTML — nothing
- * above the fold waits for JavaScript. The work strip below is CSS 3D too;
- * the only client code is the CTA's magnetic hover.
+ * Server component. A dark, full-bleed opening: the headline set huge, with
+ * the gold marker that flips it between French and English (the studio's
+ * bilingual work, said in one move), then the work itself as a reel. The
+ * sonar field sits behind it, kept off the headline side.
+ *
+ * The real h1 is server text in the page's language; the big set headline is
+ * its visual twin. Entrances are CSS so the first paint needs no JavaScript.
  */
 export function Hero({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const copy = dict.sections.hero;
-  const words = copy.titleLead.split(" ");
+  const categories = dict.sections.projectCategories;
+  const all = getProjects(locale);
+  const items: ReelItem[] = REEL.flatMap((slug) => all.filter((p) => p.slug === slug)).map((p) => ({
+    href: localePath(`/projects/${p.slug}`, locale),
+    name: p.name,
+    meta: `${categories[p.category]} · ${p.year}`,
+    cover: p.cover,
+    alt: p.title,
+  }));
 
   return (
-    <section className="overflow-hidden pb-6 sm:pb-10">
-      <div className="mx-auto flex max-w-7xl flex-col items-center px-5 pt-14 text-center sm:px-10 sm:pt-[clamp(3.5rem,7vw,6.5rem)]">
-        <p className="fade-up mb-8 flex items-center gap-3" style={{ "--delay": "0ms" } as React.CSSProperties}>
-          <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-gold shadow-[0_0_0_4px_rgb(245_200_67/0.25)]" />
-          <span className="eyebrow">{copy.badge}</span>
-        </p>
+    <section className="relative isolate -mt-[4.5rem] overflow-hidden pt-[4.5rem]">
+      <SonarGrid />
 
-        <h1 className="max-w-[12ch] text-[clamp(3.25rem,8vw,7.5rem)] leading-[0.98] tracking-[-0.045em]">
-          {words.map((word, i) => (
-            <span key={i}>
-              <span className="word-mask">
-                <span className="word-rise" style={{ "--i": i } as React.CSSProperties}>
-                  {word}
-                </span>
-              </span>{" "}
-            </span>
-          ))}
-          <span className="word-mask">
-            <span className="word-rise" style={{ "--i": words.length } as React.CSSProperties}>
-              <span className="accent">{copy.titleAccent}</span>.
-            </span>
-          </span>
+      <div className="mx-auto max-w-7xl px-5 pt-10 sm:px-10 sm:pt-16">
+        <h1 className="sr-only">
+          {copy.titleLead} {copy.titleAccent}.
         </h1>
-
-        <p
-          className="fade-up mt-8 max-w-[35rem] text-lg leading-relaxed text-muted sm:text-xl"
-          style={{ "--delay": "420ms" } as React.CSSProperties}
+        <MarkerHeadline
+          initial={locale}
+          copy={{ en: headline("en"), fr: headline("fr") }}
+          badge={copy.badge}
         >
-          {copy.lead}
-        </p>
-        <div
-          className="fade-up mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:justify-center"
-          style={{ "--delay": "520ms" } as React.CSSProperties}
-        >
-          <Magnetic>
-            <ButtonLink href={localePath("/contact", locale)} icon="up-right" className="w-full sm:w-auto">
-              {dict.common.startProject}
-            </ButtonLink>
-          </Magnetic>
-          <ButtonLink href={localePath("/projects", locale)} variant="outline">
-            {dict.common.seeWork}
-          </ButtonLink>
-        </div>
+          <div className="fade-up" style={{ "--delay": "520ms" } as React.CSSProperties}>
+            <p className="max-w-[34rem] text-lg leading-relaxed text-on-ink-muted xl:text-base">
+              {copy.lead}
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row xl:flex-col">
+              <Magnetic>
+                <ButtonLink
+                  href={localePath("/contact", locale)}
+                  icon="up-right"
+                  className="w-full sm:w-auto xl:w-full"
+                >
+                  {dict.common.startProject}
+                </ButtonLink>
+              </Magnetic>
+              <ButtonLink href="#work" variant="outline-on-ink" className="xl:w-full">
+                {dict.common.seeWork}
+              </ButtonLink>
+            </div>
+            <p className="mt-5 font-mono text-xs text-on-ink-faint">{fillPrices(copy.fact, locale)}</p>
+          </div>
+        </MarkerHeadline>
       </div>
 
-      <div className="mt-[clamp(2.5rem,5vw,4.5rem)]">
-        <WorkStrip locale={locale} />
+      <div className="fade-up mt-4 sm:mt-8 xl:mt-10" style={{ "--delay": "680ms" } as React.CSSProperties}>
+        <WorkReel items={items} label={copy.reel.label} drag={copy.reel.drag} view={copy.reel.view} />
       </div>
     </section>
   );

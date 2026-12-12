@@ -79,7 +79,10 @@ export function Navbar() {
     <>
       <header
         data-scrolled={scrolled || undefined}
-        className="sticky top-0 z-50 border-b border-transparent bg-paper/85 backdrop-blur-md transition-[border-color,background-color] duration-300 data-[scrolled]:border-line data-[scrolled]:bg-paper/92"
+        className={cn(
+          "sticky top-0 z-50 border-b border-transparent bg-paper/0 transition-[border-color,background-color] duration-300",
+          "data-[scrolled]:border-line data-[scrolled]:bg-paper/80 data-[scrolled]:backdrop-blur-md"
+        )}
       >
         <nav
           aria-label="Main"
