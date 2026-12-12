@@ -17,8 +17,8 @@ type Quoted = Extract<ServicePage["pricing"], { mode: "quoted" }>;
 export function ServiceQuote({ pricing, book, locale }: { pricing: Quoted; book: string; locale: Locale }) {
   const anchors = OFFER_ANCHORS[locale];
   return (
-    <section id={anchors.packages} aria-labelledby="quote-title" className="scroll-mt-20 bg-panel">
-      <div className="mx-auto grid max-w-7xl items-start gap-12 px-5 py-20 sm:px-10 sm:py-[clamp(5rem,9vw,8rem)] lg:grid-cols-[5fr_6fr] lg:gap-16">
+    <section id={anchors.packages} aria-labelledby="quote-title" className="mx-auto max-w-7xl scroll-mt-20 px-5 sm:px-10">
+      <div className="grid items-start gap-12 border-t border-line py-20 sm:py-[clamp(5rem,9vw,8rem)] lg:grid-cols-[5fr_6fr] lg:gap-16">
         <SectionHeading
           id="quote-title"
           eyebrow={pricing.eyebrow}
@@ -26,11 +26,11 @@ export function ServiceQuote({ pricing, book, locale }: { pricing: Quoted; book:
           accent={pricing.accent}
           description={fillPrices(pricing.description, locale)}
         />
-        <Reveal className="rounded-[18px] border border-line bg-card px-8 pt-8 pb-8">
+        <Reveal className="rounded-[20px] border border-gold/50 bg-panel p-8 sm:p-10">
           <ul className="space-y-4">
             {pricing.points.map((point) => (
               <li key={point} className="flex items-start gap-3 text-[1.0625rem] leading-snug">
-                <Check aria-hidden="true" strokeWidth={2} className="mt-1 size-4 shrink-0" />
+                <Check aria-hidden="true" strokeWidth={2} className="mt-1 size-4 shrink-0 text-gold" />
                 {fillPrices(point, locale)}
               </li>
             ))}

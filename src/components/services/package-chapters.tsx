@@ -32,6 +32,8 @@ interface PackageChaptersProps {
   accent: string;
   terms: string;
   bookHref: string;
+  /** Anchor id, so a "See pricing" link can land on the section. */
+  id?: string;
 }
 
 /**
@@ -44,7 +46,7 @@ interface PackageChaptersProps {
  * buttons. Only opacity and transform change; under reduced motion the
  * crossfades are instant (globals.css). Server HTML shows the first package.
  */
-export function PackageChapters({ chapters, eyebrow, title, accent, terms, bookHref }: PackageChaptersProps) {
+export function PackageChapters({ chapters, eyebrow, title, accent, terms, bookHref, id }: PackageChaptersProps) {
   const ref = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const pinned = usePinned();
@@ -64,7 +66,7 @@ export function PackageChapters({ chapters, eyebrow, title, accent, terms, bookH
   };
 
   return (
-    <section ref={ref} aria-labelledby="chapters-heading" className="chapters-pin" style={{ "--chapters": chapters.length } as React.CSSProperties}>
+    <section ref={ref} id={id} aria-labelledby="chapters-heading" className="chapters-pin scroll-mt-[4.5rem]" style={{ "--chapters": chapters.length } as React.CSSProperties}>
       <div className="chapters-stage">
         <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 py-24 sm:px-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center lg:gap-[4.5rem] lg:py-0">
           <div className="min-w-0">

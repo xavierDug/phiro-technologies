@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 
 import { ButtonLink } from "@/components/ui/button-link";
 import { Magnetic } from "@/components/motion/magnetic";
+import { SonarGrid } from "@/components/ui/sonar-grid";
 import { OFFER_ANCHORS } from "@/content/navigation";
 import { fillPrices } from "@/content/offer";
 import { getProjects } from "@/content/projects";
@@ -74,7 +75,8 @@ export function ServiceHero({ page, chrome, locale }: { page: ServicePage; chrom
   const [front, back] = work;
 
   return (
-    <section aria-labelledby="service-title" className="relative overflow-hidden">
+    <section aria-labelledby="service-title" className="relative isolate -mt-[4.5rem] overflow-hidden pt-[4.5rem]">
+      <SonarGrid area={[0.62, 0.08, 0.95, 0.3]} className="h-[min(100%,48rem)]" />
       <div className="mx-auto max-w-7xl px-5 pt-10 pb-16 sm:px-10 sm:pt-[clamp(3rem,6vw,5rem)] sm:pb-[clamp(4rem,7vw,6rem)]">
         <nav aria-label="Breadcrumb" className="fade-up mb-8 sm:mb-10" style={{ "--delay": "0ms" } as React.CSSProperties}>
           <ol className="flex flex-wrap items-center gap-2 font-mono text-xs tracking-[0.12em] text-faint uppercase">
@@ -141,7 +143,7 @@ export function ServiceHero({ page, chrome, locale }: { page: ServicePage; chrom
         >
           <div
             aria-hidden="true"
-            className="absolute inset-0 [background-image:radial-gradient(rgb(11_11_13/0.13)_1px,transparent_1px)] [background-size:18px_18px] [mask-image:radial-gradient(ellipse_70%_80%_at_68%_40%,black,transparent)]"
+            className="absolute inset-0 [background-image:radial-gradient(rgb(255_255_255/0.09)_1px,transparent_1px)] [background-size:18px_18px] [mask-image:radial-gradient(ellipse_70%_80%_at_68%_40%,black,transparent)]"
           />
           <div aria-hidden="true" className="absolute top-1/2 left-[64%] size-[38rem] -translate-1/2 rounded-full border border-line" />
           <div aria-hidden="true" className="absolute top-1/2 left-[64%] size-[56rem] -translate-1/2 rounded-full border border-line" />
@@ -149,7 +151,7 @@ export function ServiceHero({ page, chrome, locale }: { page: ServicePage; chrom
           <div className="relative grid gap-8 px-5 pt-5 sm:px-8 sm:pt-8 lg:grid-cols-[minmax(0,21rem)_1fr] lg:gap-10 lg:px-12 lg:pt-12">
             {/* Facts. */}
             <div
-              className="fade-up z-[2] self-start rounded-[18px] border border-line bg-card p-5 shadow-[0_1px_2px_rgb(11_11_13/0.05),0_28px_56px_-28px_rgb(11_11_13/0.3)] lg:mt-8 lg:p-6"
+              className="fade-up z-[2] self-start rounded-[18px] border border-line bg-card p-5 shadow-[0_28px_56px_-28px_rgb(0_0_0/0.7)] lg:mt-8 lg:p-6"
               style={{ "--delay": "520ms" } as React.CSSProperties}
             >
               <div className="flex items-center justify-between border-b border-line pb-3.5">
@@ -160,7 +162,7 @@ export function ServiceHero({ page, chrome, locale }: { page: ServicePage; chrom
                 {hero.glance.map((item) => (
                   <li key={item} className="flex items-center gap-3 py-3.5 text-[0.9375rem] text-muted last:pb-0.5">
                     <span aria-hidden="true" className="grid size-5 shrink-0 place-items-center rounded-full bg-gold text-on-gold">
-                      <Check className="size-3 text-ink" strokeWidth={3} />
+                      <Check className="size-3" strokeWidth={3} />
                     </span>
                     <span>
                       <Glance text={fillPrices(item, locale)} />
@@ -196,7 +198,7 @@ export function ServiceHero({ page, chrome, locale }: { page: ServicePage; chrom
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-20 bg-[linear-gradient(to_bottom,rgb(236_232_222/0),var(--panel))]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-20 bg-[linear-gradient(to_bottom,transparent,var(--panel))]"
           />
         </div>
       </div>

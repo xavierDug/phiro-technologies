@@ -1,11 +1,10 @@
 import { customStepIllustrations } from "@/components/illustrations/registry";
 import { BookingSection } from "@/components/offer/booking-section";
 import { OfferFaq } from "@/components/offer/offer-faq";
-import { OfferPackages } from "@/components/offer/offer-packages";
-import { OfferPlans } from "@/components/offer/offer-plans";
 import { OfferProcess, ProcessSteps } from "@/components/offer/offer-process";
 import { JsonLd } from "@/components/seo/json-ld";
-import { OFFER_PRICES, fillPrices } from "@/content/offer";
+import { OFFER_ANCHORS } from "@/content/navigation";
+import { OFFER_PRICES, fillPrices, getOffer } from "@/content/offer";
 import { SERVICES_HUB, servicePath, type ServiceKey } from "@/content/service-paths";
 import { getServices } from "@/content/services";
 import { breadcrumbSchema, faqSchema, graph, serviceSchema } from "@/lib/schema";
@@ -16,6 +15,8 @@ import { ServiceIncludes } from "./service-includes";
 import { ServiceProof } from "./service-proof";
 import { ServiceQuote } from "./service-quote";
 import { ServiceRelated } from "./service-related";
+import { PackageChapters } from "./package-chapters";
+import { HubPlans, packageChapters } from "./services-hub";
 
 /**
  * One service or industry page. Indexable counterpart of the `/websites` offer:
@@ -28,6 +29,8 @@ export function ServiceView({ serviceKey, locale }: { serviceKey: ServiceKey; lo
   const path = servicePath(serviceKey, locale);
   const faq = page.faq.map((item) => ({ question: item.question, answer: fillPrices(item.answer, locale) }));
   const packaged = page.pricing.mode === "packages";
+  const offer = getOffer(locale);
+  const anchors = OFFER_ANCHORS[locale];
 
   return (
     <>
@@ -58,8 +61,19 @@ export function ServiceView({ serviceKey, locale }: { serviceKey: ServiceKey; lo
       <ServiceIncludes includes={page.includes} />
       {page.pricing.mode === "packages" ? (
         <>
-          <OfferPackages locale={locale} />
-          <OfferPlans locale={locale} />
+          <div className="mx-auto max-w-7xl px-5 sm:px-10">
+            <div className="border-t border-line" />
+          </div>
+          <PackageChapters
+            id={anchors.packages}
+            chapters={packageChapters(locale)}
+            eyebrow={offer.packages.eyebrow}
+            title={offer.packages.title}
+            accent={offer.packages.accent}
+            terms={offer.packages.description}
+            bookHref={`#${anchors.book}`}
+          />
+          <HubPlans locale={locale} />
         </>
       ) : (
         <ServiceQuote pricing={page.pricing} book={chrome.book} locale={locale} />
