@@ -7,9 +7,7 @@ import type { Locale } from "@/lib/seo";
 
 /**
  * Contact page: the pitch and the direct details on the left over the Sonar
- * Grid, the three-step brief on a card on the right. A gold line climbs the
- * card and uncovers the brief on load (CSS only, transform; see .brief-line).
- * Server component; the form is the only client island.
+ * Grid, the three-step brief on a card on the right. Server component; the form is the only client island.
  */
 export function ContactPanel({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
@@ -66,7 +64,6 @@ export function ContactPanel({ locale }: { locale: Locale }) {
           style={{ "--delay": "180ms" } as React.CSSProperties}
         >
           <ContactForm />
-          <span aria-hidden="true" className="brief-line" />
         </div>
       </div>
       </div>
