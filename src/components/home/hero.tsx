@@ -37,29 +37,28 @@ export function Hero({ locale }: { locale: Locale }) {
 
   return (
     <section className="relative isolate -mt-[4.5rem] overflow-hidden pt-[4.5rem]">
-      <SonarGrid />
+      <SonarGrid area={[0.62, 0.1, 0.95, 0.32]} />
 
       <div className="mx-auto max-w-7xl px-5 pt-10 sm:px-10 sm:pt-16">
         <HeroHeadline copy={headline(locale)} badge={copy.badge}>
-          <div className="fade-up" style={{ "--delay": "520ms" } as React.CSSProperties}>
-            <p className="max-w-[34rem] text-lg leading-relaxed text-on-ink-muted xl:text-base">
-              {copy.lead}
-            </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row xl:flex-col">
-              <Magnetic>
-                <ButtonLink
-                  href={localePath("/contact", locale)}
-                  icon="up-right"
-                  className="w-full sm:w-auto xl:w-full"
-                >
-                  {dict.common.startProject}
+          <div
+            className="fade-up flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-16"
+            style={{ "--delay": "520ms" } as React.CSSProperties}
+          >
+            <p className="max-w-[36rem] text-lg leading-relaxed text-pretty text-on-ink-muted sm:text-xl">{copy.lead}</p>
+            <div className="shrink-0">
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Magnetic>
+                  <ButtonLink href={localePath("/contact", locale)} icon="up-right" className="w-full sm:w-auto">
+                    {dict.common.startProject}
+                  </ButtonLink>
+                </Magnetic>
+                <ButtonLink href="#work" variant="outline-on-ink">
+                  {dict.common.seeWork}
                 </ButtonLink>
-              </Magnetic>
-              <ButtonLink href="#work" variant="outline-on-ink" className="xl:w-full">
-                {dict.common.seeWork}
-              </ButtonLink>
+              </div>
+              <p className="mt-4 font-mono text-xs text-on-ink-faint">{fillPrices(copy.fact, locale)}</p>
             </div>
-            <p className="mt-5 font-mono text-xs text-on-ink-faint">{fillPrices(copy.fact, locale)}</p>
           </div>
         </HeroHeadline>
       </div>

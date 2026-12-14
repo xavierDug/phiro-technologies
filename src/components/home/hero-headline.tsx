@@ -16,7 +16,7 @@ export function HeroHeadline({
 }: {
   copy: HeadlineCopy;
   badge: string;
-  /** Set beside the headline's last lines on wide screens, under it otherwise. */
+  /** Set under the headline: the lead and the actions. */
   children?: React.ReactNode;
 }) {
   const lines = [...copy.lines, null];
@@ -46,10 +46,7 @@ export function HeroHeadline({
             </span>
           ))}
         </h1>
-        {/* From xl the longest line ends short of this column; below, it stacks. */}
-        {children && (
-          <div className="mt-12 sm:mt-14 xl:absolute xl:right-0 xl:bottom-0 xl:mt-0 xl:w-[20rem]">{children}</div>
-        )}
+        {children && <div className="mt-10 sm:mt-12">{children}</div>}
       </div>
     </div>
   );
