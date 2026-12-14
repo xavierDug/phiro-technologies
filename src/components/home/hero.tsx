@@ -1,6 +1,6 @@
 import { ButtonLink } from "@/components/ui/button-link";
 import { Magnetic } from "@/components/motion/magnetic";
-import { MarkerHeadline, type HeadlineCopy } from "@/components/home/marker-headline";
+import { HeroHeadline, type HeadlineCopy } from "@/components/home/hero-headline";
 import { WorkReel, type ReelItem } from "@/components/home/work-reel";
 import { SonarGrid } from "@/components/ui/sonar-grid";
 import { fillPrices } from "@/content/offer";
@@ -17,13 +17,10 @@ function headline(locale: Locale): HeadlineCopy {
 }
 
 /**
- * Server component. A dark, full-bleed opening: the headline set huge, with
- * the gold marker that flips it between French and English (the studio's
- * bilingual work, said in one move), then the work itself as a reel. The
- * sonar field sits behind it, kept off the headline side.
- *
- * The real h1 is server text in the page's language; the big set headline is
- * its visual twin. Entrances are CSS so the first paint needs no JavaScript.
+ * Server component. A dark, full-bleed opening: the headline set huge in the
+ * page's language (it is the h1), then the work itself as a reel. The sonar
+ * field sits behind it, kept off the headline side. Entrances are CSS so the
+ * first paint needs no JavaScript.
  */
 export function Hero({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
@@ -43,14 +40,7 @@ export function Hero({ locale }: { locale: Locale }) {
       <SonarGrid />
 
       <div className="mx-auto max-w-7xl px-5 pt-10 sm:px-10 sm:pt-16">
-        <h1 className="sr-only">
-          {copy.titleLead} {copy.titleAccent}.
-        </h1>
-        <MarkerHeadline
-          initial={locale}
-          copy={{ en: headline("en"), fr: headline("fr") }}
-          badge={copy.badge}
-        >
+        <HeroHeadline copy={headline(locale)} badge={copy.badge}>
           <div className="fade-up" style={{ "--delay": "520ms" } as React.CSSProperties}>
             <p className="max-w-[34rem] text-lg leading-relaxed text-on-ink-muted xl:text-base">
               {copy.lead}
@@ -71,7 +61,7 @@ export function Hero({ locale }: { locale: Locale }) {
             </div>
             <p className="mt-5 font-mono text-xs text-on-ink-faint">{fillPrices(copy.fact, locale)}</p>
           </div>
-        </MarkerHeadline>
+        </HeroHeadline>
       </div>
 
       <div className="fade-up mt-4 sm:mt-8 xl:mt-10" style={{ "--delay": "680ms" } as React.CSSProperties}>

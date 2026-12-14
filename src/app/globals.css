@@ -382,21 +382,6 @@ p { text-wrap: pretty; }
   .sonar { --sonar-x: linear-gradient(to right, transparent 0, #000 40%); }
 }
 
-/* MarkerHeadline: a gold bar sweeps over each line (left to right), the words
-   swap underneath, and the bar lifts off to the right. Transform only. */
-.marker-line { position: relative; display: inline-block; }
-.marker-bar {
-  position: absolute;
-  inset: 0.12em -0.05em 0.04em;
-  background: var(--gold);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
-  transition-delay: calc(var(--l, 0) * 70ms);
-}
-.marker[data-phase="cover"] .marker-bar { transform: scaleX(1); }
-.marker[data-phase="reveal"] .marker-bar { transform: scaleX(0); transform-origin: right; }
-
 /* WorkReel: a real scroller with its bar hidden. Without the arc (lite tier)
    the cards keep a fixed alternating lean. */
 .reel { scrollbar-width: none; overscroll-behavior-x: contain; }
