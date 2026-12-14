@@ -1,13 +1,16 @@
-import { ContactForm } from "@/components/contact/contact-form";
+import { BookingForm } from "@/components/offer/booking-form";
 import { Headline } from "@/components/ui/headline";
 import { SonarGrid } from "@/components/ui/sonar-grid";
 import { contactDetails } from "@/content/site";
 import { getDictionary } from "@/content/dictionaries";
+import { OFFER_PRICES, formatPrice, getOffer } from "@/content/offer";
 import type { Locale } from "@/lib/seo";
 
 /**
  * Contact page: the pitch and the direct details on the left over the Sonar
- * Grid, the three-step brief on a card on the right. Server component; the form is the only client island.
+ * Grid, the one booking form on the right (the same form and endpoint as the
+ * service pages, so there is a single way to reach the studio). Server
+ * component; the form is the only client island.
  */
 export function ContactPanel({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
@@ -59,11 +62,17 @@ export function ContactPanel({ locale }: { locale: Locale }) {
           </dl>
         </div>
 
-        <div
-          className="fade-up relative overflow-hidden rounded-[28px] border border-line bg-card p-6 sm:p-12"
-          style={{ "--delay": "180ms" } as React.CSSProperties}
-        >
-          <ContactForm />
+        <div className="fade-up rounded-[18px] bg-paper" style={{ "--delay": "180ms" } as React.CSSProperties}>
+          <BookingForm
+            copy={getOffer(locale).booking}
+            locale={locale}
+            prices={{
+              essential: formatPrice(OFFER_PRICES.essential, locale),
+              standard: formatPrice(OFFER_PRICES.standard, locale),
+            }}
+            source="page-contact"
+            defaultPackage="unsure"
+          />
         </div>
       </div>
       </div>

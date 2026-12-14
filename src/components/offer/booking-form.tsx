@@ -28,7 +28,7 @@ const MAX_MESSAGE_LENGTH = 1500;
 
 const LABEL = "mb-2.5 block text-sm text-on-ink-muted";
 const FIELD =
-  "block h-13 w-full rounded-xl border border-white/20 bg-transparent px-4 text-base text-on-ink transition-colors placeholder:text-on-ink-faint hover:border-white/40 focus:border-on-ink focus:outline-none aria-[invalid=true]:border-[#f97066]";
+  "block h-13 w-full rounded-xl border border-white/20 bg-transparent px-4 text-base text-on-ink transition-colors placeholder:text-on-ink-faint hover:border-white/40 focus-visible:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold aria-[invalid=true]:border-[#f97066]";
 
 /** Reads the outreach tag once per visit; sessionStorage keeps it across in-page navigation. */
 function readRef(): string | undefined {
@@ -159,6 +159,8 @@ export function BookingForm({
     else if (!classifyContact(contact.trim())) found.contact = copy.errors.contactInvalid;
     if (message.length > MAX_MESSAGE_LENGTH) found.message = copy.errors.messageLong;
     setErrors(found);
+    const first = (["name", "business", "contact", "message"] as const).find((key) => found[key]);
+    if (first) document.getElementById(`bk-${first}`)?.focus();
     return Object.keys(found).length === 0;
   }
 
@@ -271,6 +273,7 @@ export function BookingForm({
           <input
             ref={nameInput}
             id="bk-name"
+            name="name"
             value={name}
             onChange={(e) => {
               setName(e.target.value);
@@ -281,7 +284,7 @@ export function BookingForm({
             aria-describedby={describedBy("name")}
             className={FIELD}
           />
-          {errors.name && <p id="bk-name-error" className="mt-2 text-sm text-[#f97066]">{errors.name}</p>}
+          {errors.name && <p id="bk-name-error" role="alert" className="mt-2 text-sm text-[#f97066]">{errors.name}</p>}
         </div>
         <div>
           <label htmlFor="bk-business" className={LABEL}>
@@ -289,6 +292,7 @@ export function BookingForm({
           </label>
           <input
             id="bk-business"
+            name="business"
             value={business}
             onChange={(e) => {
               setBusiness(e.target.value);
@@ -299,7 +303,7 @@ export function BookingForm({
             aria-describedby={describedBy("business")}
             className={FIELD}
           />
-          {errors.business && <p id="bk-business-error" className="mt-2 text-sm text-[#f97066]">{errors.business}</p>}
+          {errors.business && <p id="bk-business-error" role="alert" className="mt-2 text-sm text-[#f97066]">{errors.business}</p>}
         </div>
       </div>
 
@@ -309,20 +313,22 @@ export function BookingForm({
         </label>
         <input
           id="bk-contact"
+          name="contact"
+          spellCheck={false}
           value={contact}
           onChange={(e) => {
             setContact(e.target.value);
             clearError("contact");
           }}
           inputMode="email"
-          autoComplete="tel"
+          autoComplete="email"
           placeholder={copy.contactPlaceholder}
           aria-invalid={Boolean(errors.contact)}
           aria-describedby={describedBy("contact", "bk-contact-hint")}
           className={FIELD}
         />
         {errors.contact ? (
-          <p id="bk-contact-error" className="mt-2 text-sm text-[#f97066]">{errors.contact}</p>
+          <p id="bk-contact-error" role="alert" className="mt-2 text-sm text-[#f97066]">{errors.contact}</p>
         ) : null}
         <p id="bk-contact-hint" className="mt-2 text-[0.8125rem] text-on-ink-faint">
           {copy.contactHint}
@@ -348,6 +354,7 @@ export function BookingForm({
         </label>
         <textarea
           id="bk-message"
+          name="message"
           rows={3}
           value={message}
           onChange={(e) => {
@@ -359,7 +366,7 @@ export function BookingForm({
           aria-describedby={describedBy("message")}
           className={cn(FIELD, "h-auto min-h-26 resize-y py-3.5 leading-relaxed")}
         />
-        {errors.message && <p id="bk-message-error" className="mt-2 text-sm text-[#f97066]">{errors.message}</p>}
+        {errors.message && <p id="bk-message-error" role="alert" className="mt-2 text-sm text-[#f97066]">{errors.message}</p>}
       </div>
 
       {errors.form && (

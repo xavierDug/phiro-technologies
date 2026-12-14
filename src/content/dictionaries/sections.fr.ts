@@ -106,7 +106,7 @@ export const sectionsFr: SectionsDict = {
       title: "Commençons à",
       accent: "bâtir",
       description:
-        "Trois questions rapides, puis les détails. Nous lisons chaque message nous-mêmes et répondons en un jour ouvrable — y compris ceux où la réponse honnête est que nous ne sommes pas les bonnes personnes.",
+        "Dites-nous qui vous êtes et comment vous joindre. Nous lisons chaque message nous-mêmes et répondons en un jour ouvrable — y compris ceux où la réponse honnête est que nous ne sommes pas les bonnes personnes.",
     },
   },
   contact: {

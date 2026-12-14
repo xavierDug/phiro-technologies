@@ -97,7 +97,7 @@ export const sectionsEn: SectionsDict = {
       title: "Let's start",
       accent: "making",
       description:
-        "Three quick questions, then the details. We read every message ourselves and reply within a business day — including the ones where the honest answer is that we're not the right fit.",
+        "Tell us who you are and how to reach you. We read every message ourselves and reply within a business day — including the ones where the honest answer is that we're not the right fit.",
     },
   },
   contact: {
