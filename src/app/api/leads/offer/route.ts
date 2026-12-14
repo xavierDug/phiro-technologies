@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { isTooFast } from "@/server/leads/form-timing";
 import { sendOfferLeadNotification } from "@/server/leads/offer-lead-notification.service";
 import { isHoneypotTripped, parseOfferLead } from "@/server/leads/offer-lead-validation";
 
@@ -18,7 +19,7 @@ export async function POST(request: Request) {
     }
 
     // Bots get the same answer as people, minus the email.
-    if (isHoneypotTripped(payload)) {
+    if (isHoneypotTripped(payload) || isTooFast(payload)) {
         return NextResponse.json({ ok: true }, { status: 200 });
     }
 
