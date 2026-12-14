@@ -10,7 +10,7 @@ import type { Locale } from "@/lib/seo";
 
 /**
  * The home page composition, shared by `/` and `/fr`. Every section is a
- * server component. Client islands: the hero's marker flip, reel and sonar
+ * server component. Client islands: the hero's reel and sonar
  * field, the statement's scroll highlight and the featured screenshot's
  * develop (the page's two moments), plus the magnetic CTAs.
  */
