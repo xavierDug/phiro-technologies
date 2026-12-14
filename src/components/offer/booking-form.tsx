@@ -119,8 +119,11 @@ export function BookingForm({
   const [done, setDone] = useState(false);
   const refTag = useRef<string | undefined>(undefined);
   const nameInput = useRef<HTMLInputElement>(null);
+  /** When the form appeared, so the server can tell a person from a script. */
+  const openedAt = useRef(0);
 
   useEffect(() => {
+    openedAt.current = performance.now();
     refTag.current = readRef() ?? (source && isLeadRef(source) ? source : undefined);
   }, [source]);
 
@@ -196,6 +199,7 @@ export function BookingForm({
           ref: refTag.current,
           locale,
           website,
+          elapsedMs: Math.round(performance.now() - openedAt.current),
           attribution: readAttribution(),
         }),
       });

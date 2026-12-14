@@ -59,8 +59,11 @@ export function OchLeadForm({
   const [tier, setTier] = useState<FixedTierId>(defaultTier);
   const source = useRef({ utmSource: "", utmMedium: "", utmCampaign: "" });
   const success = useRef<HTMLDivElement>(null);
+  /** When the form appeared, so the server can tell a person from a script. */
+  const openedAt = useRef(0);
 
   useEffect(() => {
+    openedAt.current = performance.now();
     const params = new URLSearchParams(window.location.search);
     source.current = {
       utmSource: params.get("utm_source") ?? "",
@@ -89,6 +92,7 @@ export function OchLeadForm({
       tier,
       note: data.get("note"),
       company: data.get("company"), // honeypot
+      elapsedMs: Math.round(performance.now() - openedAt.current),
       locale,
       ...source.current,
     };

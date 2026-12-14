@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { isTooFast } from "@/server/leads/form-timing";
 import { sendLeadNotification } from "@/server/leads/lead-notification.service";
 import { isHoneypotTripped, parseLeadRequest } from "@/server/leads/lead-validation";
 
@@ -20,7 +21,7 @@ export async function POST(request: Request) {
 
     // Answer bots exactly as we answer humans, minus the email. A distinct
     // response would just tell them which field to stop filling in.
-    if (isHoneypotTripped(payload)) {
+    if (isHoneypotTripped(payload) || isTooFast(payload)) {
         return NextResponse.json({ ok: true }, { status: 200 });
     }
 
