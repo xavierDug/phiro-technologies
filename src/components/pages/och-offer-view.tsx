@@ -12,13 +12,14 @@ import type { Locale } from "@/lib/seo";
 
 /**
  * The OCH Planner partner page, shared by `/och-planner` and `/fr/och-planner`.
- * Phiro's site chrome and design system, with OCH Planner's blue and navy on
- * the opening and closing bands. Unlisted (noindex, not in the nav or sitemap).
- * Every section is a server component; the lead form is the only new island.
+ * Phiro's dark design system on a navy-tinted ground, with OCH Planner's blue
+ * for the phone band and its navy for the form and the close. Unlisted
+ * (noindex, not in the nav or sitemap). Sections are server components; the
+ * steps and the lead form are the only islands.
  */
 export function OchOfferView({ locale }: { locale: Locale }) {
   return (
-    <div className="och-scope theme-light">
+    <div className="och-scope">
       <OchHero locale={locale} />
       <OchDemo locale={locale} />
       <OchMobile locale={locale} />

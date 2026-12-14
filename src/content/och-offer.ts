@@ -41,14 +41,16 @@ export const OCH_DEMO = {
   height: 1034,
   /**
    * Where each numbered note sits on the screenshot, in % of the image. Same
-   * order as `demo.notes`: call button, open status, Google rating, services.
-   * Move these if the screenshot changes.
+   * order as `demo.notes`: the call button, the open-now box, the Google
+   * rating, the headline that names the service and the town. Each pin sits
+   * on its element's corner so it never covers the words. Move these if the
+   * screenshot changes.
    */
   pins: [
-    { x: 64.5, y: 0.4 },
-    { x: 21, y: 52.5 },
-    { x: 21, y: 68.5 },
-    { x: 21, y: 85 },
+    { x: 53.6, y: 53 },
+    { x: 24.2, y: 53 },
+    { x: 32.6, y: 70.1 },
+    { x: 49.8, y: 21.6 },
   ],
 } as const;
 
@@ -107,7 +109,20 @@ export interface OchOfferContent {
     /** Alt text per screen, same order as `OCH_MOBILE_SCREENS`. */
     screens: string[];
   };
-  process: Heading & { steps: { title: string; body: string }[] };
+  process: Heading & {
+    steps: { title: string; body: string }[];
+    /** Words inside the small drawn screens beside the steps (decorative). */
+    visual: {
+      form: string;
+      draft: string;
+      checks: [string, string];
+      review: string;
+      notes: [string, string];
+      live: string;
+      /** A stand-in address, plainly not a real shop. */
+      url: string;
+    };
+  };
   start: Heading & {
     lead: string;
     talk: string;

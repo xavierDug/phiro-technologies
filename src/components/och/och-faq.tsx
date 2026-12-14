@@ -11,10 +11,10 @@ export function OchFaq({ locale }: { locale: Locale }) {
 
   return (
     <section aria-labelledby="och-faq-title">
-      <div className="mx-auto grid max-w-7xl gap-8 px-5 py-28 sm:px-10 sm:py-36 lg:grid-cols-[5fr_7fr] lg:gap-16">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-28 sm:px-10 sm:py-40 lg:grid-cols-[5fr_7fr] lg:gap-16">
         <div>
-          <p className="eyebrow mb-5">{copy.eyebrow}</p>
-          <h2 id="och-faq-title" className="max-w-[12ch] text-[clamp(2.375rem,4.8vw,4.25rem)]">
+          <p className="eyebrow mb-6">{copy.eyebrow}</p>
+          <h2 id="och-faq-title" className="max-w-[12ch] text-[clamp(2.5rem,5vw,4.5rem)]">
             <Headline title={copy.title} accent={copy.accent} />
           </h2>
         </div>
@@ -23,16 +23,15 @@ export function OchFaq({ locale }: { locale: Locale }) {
           {copy.items.map((item, i) => (
             <details key={item.question} open={i === 0} className="group border-b border-line">
               <summary className="flex min-h-[4.75rem] cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
-                <span className="font-display text-xl leading-snug font-medium tracking-[-0.02em] transition-colors group-hover:text-ink-soft">
-                  {item.question}
-                </span>
-                <Plus
+                <span className="font-display text-xl leading-snug font-medium tracking-[-0.02em]">{item.question}</span>
+                <span
                   aria-hidden="true"
-                  strokeWidth={1.75}
-                  className="size-5 shrink-0 transition-transform duration-300 ease-[var(--ease-expo)] group-open:rotate-45"
-                />
+                  className="grid size-9 shrink-0 place-items-center rounded-full border border-line-strong transition-[transform,background-color,border-color,color] duration-300 ease-[var(--ease-expo)] group-open:rotate-45 group-hover:border-gold group-hover:bg-gold group-hover:text-on-gold"
+                >
+                  <Plus strokeWidth={1.75} className="size-4" />
+                </span>
               </summary>
-              <p className="pr-12 pb-7 leading-relaxed text-muted">{fillOchPrices(item.answer, locale)}</p>
+              <p className="max-w-[40rem] pr-12 pb-7 leading-relaxed text-muted">{fillOchPrices(item.answer, locale)}</p>
             </details>
           ))}
         </Reveal>
