@@ -167,7 +167,7 @@ export function OchDemoVideo({
                       ref={(el) => {
                         barsRef.current[i] = el;
                       }}
-                      className="block h-full w-full origin-left scale-x-0 bg-gold"
+                      className="block h-full w-full origin-left bg-gold [transform:scaleX(0)]"
                     />
                   </span>
                   <span className={cn("mt-4 block font-mono text-xs", on ? "text-gold" : "text-faint")}>
