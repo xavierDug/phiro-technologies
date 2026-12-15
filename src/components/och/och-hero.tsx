@@ -8,9 +8,10 @@ import type { Locale } from "@/lib/seo";
 
 /**
  * Says the offer in one centred block: the two brands, the promise, the two
- * actions and the three numbers that matter. The real demo site follows
- * directly below (`OchDemo`), so the hero has no picture of its own. Server
- * component; entrances are CSS so the h1 paints before hydration.
+ * actions and the three numbers that matter. The recording of the demo site
+ * follows directly below (`OchDemo`), close enough that its top shows on the
+ * first screen. Server component; entrances are CSS so the h1 paints before
+ * hydration.
  */
 export function OchHero({ locale }: { locale: Locale }) {
   const copy = getOchOffer(locale);
@@ -19,34 +20,28 @@ export function OchHero({ locale }: { locale: Locale }) {
   const words = hero.title.split(" ");
 
   return (
-    <section aria-labelledby="och-title" className="mx-auto max-w-7xl px-5 pt-14 text-center sm:px-10 sm:pt-24">
+    <section aria-labelledby="och-title" className="mx-auto max-w-7xl px-5 pt-12 text-center sm:px-10 sm:pt-18">
       <div
-        role="img"
-        aria-label={copy.lockupLabel}
-        className="fade-up mx-auto inline-flex items-center gap-4 rounded-full border border-line bg-white/[0.03] py-2 pr-5 pl-3"
+        className="fade-up mx-auto inline-flex items-center gap-3 rounded-full border border-line bg-white/[0.03] py-1.5 pr-4 pl-2 sm:gap-3.5 sm:pr-5"
         style={{ "--delay": "0ms" } as React.CSSProperties}
       >
-        <Image src="/och-planner-logo.png" alt="" width={340} height={189} priority className="h-7 w-auto sm:h-8" />
-        <span aria-hidden="true" className="font-mono text-sm text-faint">
-          ×
+        <span role="img" aria-label={copy.lockupLabel} className="flex items-center gap-3">
+          <Image src="/och-planner-logo.png" alt="" width={340} height={189} priority className="h-7 w-auto" />
+          <span aria-hidden="true" className="font-mono text-sm text-faint">
+            ×
+          </span>
+          <span className="flex items-center gap-2">
+            <Image src="/PhiroTechnoNoText.png" alt="" width={18} height={18} />
+            <span className="font-display text-[0.8125rem] font-semibold tracking-[0.16em]">PHIRO</span>
+          </span>
         </span>
-        <span className="flex items-center gap-2">
-          <Image src="/PhiroTechnoNoText.png" alt="" width={20} height={20} />
-          <span className="font-display text-[0.8125rem] font-semibold tracking-[0.16em]">PHIRO</span>
-        </span>
+        <span aria-hidden="true" className="hidden h-4.5 w-px bg-white/15 sm:block" />
+        <span className="hidden font-mono text-xs tracking-[0.12em] text-muted uppercase sm:block">{hero.lockupTag}</span>
       </div>
-
-      <p
-        className="fade-up eyebrow mt-8 flex items-center justify-center gap-3"
-        style={{ "--delay": "60ms" } as React.CSSProperties}
-      >
-        <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-gold shadow-[0_0_0_4px_rgb(245_200_67/0.22)]" />
-        {hero.eyebrow}
-      </p>
 
       <h1
         id="och-title"
-        className="mx-auto mt-6 max-w-[13ch] text-[clamp(2.875rem,8.4vw,7.25rem)] leading-[0.94] tracking-[-0.05em] text-balance"
+        className="mx-auto mt-8 text-[clamp(2.75rem,7.4vw,6.75rem)] leading-[0.94] tracking-[-0.055em] max-sm:text-balance sm:mt-9"
       >
         {words.map((word, i) => (
           <span key={i}>
@@ -55,6 +50,7 @@ export function OchHero({ locale }: { locale: Locale }) {
                 {word}
               </span>
             </span>{" "}
+            {i === hero.firstLine - 1 && <br className="hidden sm:inline" />}
           </span>
         ))}
         <span className="word-mask">

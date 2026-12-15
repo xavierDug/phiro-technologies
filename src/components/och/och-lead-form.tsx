@@ -157,7 +157,7 @@ export function OchLeadForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="relative grid gap-5 sm:grid-cols-2"
+      className="relative grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2"
     >
       {/* Honeypot: hidden from people, irresistible to bots. */}
       <div aria-hidden="true" className="absolute size-0 overflow-hidden">
@@ -165,9 +165,9 @@ export function OchLeadForm({
         <input id="och-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <fieldset className="sm:col-span-2">
+      <fieldset className="min-w-0 sm:col-span-2">
         <legend className={LABEL}>{copy.packageLegend}</legend>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
           {tiers.map((option) => (
             <label
               key={option.id}

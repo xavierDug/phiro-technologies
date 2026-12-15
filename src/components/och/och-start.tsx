@@ -47,7 +47,7 @@ export function OchStart({ locale }: { locale: Locale }) {
           </p>
         </div>
 
-        <div className="bg-card px-6 py-10 sm:px-12 sm:py-14 lg:px-14 lg:py-16">
+        <div className="min-w-0 bg-card px-6 py-10 sm:px-12 sm:py-14 lg:px-14 lg:py-16">
           <OchLeadForm copy={copy.form} tiers={tiers} locale={locale} defaultTier="complete" />
         </div>
       </div>

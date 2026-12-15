@@ -13,9 +13,10 @@ import type { Locale } from "@/lib/seo";
 /**
  * The OCH Planner partner page, shared by `/och-planner` and `/fr/och-planner`.
  * Phiro's dark design system on a navy-tinted ground, with OCH Planner's blue
- * for the phone band and its navy for the form and the close. Unlisted
- * (noindex, not in the nav or sitemap). Sections are server components; the
- * steps and the lead form are the only islands.
+ * for the full-width phone band and its navy for the form and the close.
+ * Unlisted (noindex, not in the nav or sitemap). Sections are server
+ * components; the demo player, the steps and the lead form are the only
+ * islands.
  */
 export function OchOfferView({ locale }: { locale: Locale }) {
   return (

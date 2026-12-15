@@ -36,21 +36,24 @@ export function fillOchPrices(text: string, locale: Locale): string {
 export const OCH_DEMO = {
   url: "https://test-autoshop.vercel.app/",
   displayUrl: "test-autoshop.vercel.app",
+  /** Still of the homepage, used in the "we draft the site" drawing. */
   image: "/och-demo-dufresne.webp",
   width: 2000,
   height: 1034,
   /**
-   * Where each numbered note sits on the screenshot, in % of the image. Same
-   * order as `demo.notes`: the call button, the open-now box, the Google
-   * rating, the headline that names the service and the town. Each pin sits
-   * on its element's corner so it never covers the words. Move these if the
-   * screenshot changes.
+   * The hero recording: 14.4 s, muted, looping, 1920×1200. Re-recorded from
+   * the demo site with a scripted cursor and zoom; the poster is its frame 0.
    */
-  pins: [
-    { x: 53.6, y: 53 },
-    { x: 24.2, y: 53 },
-    { x: 32.6, y: 70.1 },
-    { x: 49.8, y: 21.6 },
+  video: { src: "/och-demo.webm", poster: "/och-demo-poster.jpg", width: 1920, height: 1200 },
+  /**
+   * Where each chapter of the recording starts and ends, in seconds. Same
+   * order as `demo.notes`. Move these if the video is re-cut.
+   */
+  chapters: [
+    [0, 3],
+    [3, 6],
+    [6, 9],
+    [9, 14.4],
   ],
 } as const;
 
@@ -81,8 +84,11 @@ export interface OchOfferContent {
   meta: { title: string; description: string };
   lockupLabel: string;
   hero: {
-    eyebrow: string;
+    /** Words beside the two logos in the lockup pill. */
+    lockupTag: string;
     title: string;
+    /** Words on the first line from `sm` up; the rest, with the accent, go on the second. */
+    firstLine: number;
     accent: string;
     lead: string;
     primary: string;
@@ -95,8 +101,13 @@ export interface OchOfferContent {
     label: string;
     name: string;
     browse: string;
+    /** Accessible name of the recording. */
     alt: string;
+    /** The recording's chapters, in the order of `OCH_DEMO.chapters`. */
     notes: { title: string; body: string }[];
+    chaptersLabel: string;
+    play: string;
+    pause: string;
   };
   pricing: Heading & {
     description: string;
@@ -111,16 +122,30 @@ export interface OchOfferContent {
   };
   process: Heading & {
     steps: { title: string; body: string }[];
-    /** Words inside the small drawn screens beside the steps (decorative). */
+    /** Words inside the drawings beside the steps (decorative, aria-hidden). */
     visual: {
-      form: string;
-      draft: string;
-      checks: [string, string];
-      review: string;
-      notes: [string, string];
-      live: string;
-      /** A stand-in address, plainly not a real shop. */
-      url: string;
+      form: {
+        title: string;
+        step: string;
+        shopLabel: string;
+        /** A stand-in shop, plainly not a real one. */
+        shop: string;
+        servicesLabel: string;
+        /** The first three show as picked. */
+        services: [string, string, string, string];
+        add: string;
+        hoursLabel: string;
+        hours: string;
+        next: string;
+        time: string;
+      };
+      draft: { url: string; title: string; tag: string; checks: [string, string] };
+      review: {
+        initials: string;
+        sub: string;
+        messages: { from: "shop" | "us"; text: string; time: string }[];
+      };
+      live: { label: string; url: string; call: string; callFrom: string };
     };
   };
   start: Heading & {
