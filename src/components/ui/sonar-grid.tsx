@@ -11,8 +11,10 @@ export type PingArea = [number, number, number, number];
 interface SonarGridProps {
   /** Keep it on the side away from the copy. */
   area?: PingArea;
-  /** `hero` masks the field off the headline side and fades it out before the section edge; `panel` sits top right in an enclosed panel. */
-  variant?: "hero" | "panel";
+  /** `hero` masks the field off the headline side and fades it out before the section edge; `panel` sits top right in an enclosed panel; `center` fades out from the middle. */
+  variant?: "hero" | "panel" | "center";
+  /** Colour of the wavefront dots. Gold by default; a partner page may pass its own. */
+  signal?: string;
   className?: string;
 }
 
@@ -46,7 +48,7 @@ const SIGNAL = "#f5c843";
  * pointer; clicks are read from its parent, which must be positioned and clip
  * its overflow.
  */
-export function SonarGrid({ area = [0.55, 0.15, 0.95, 0.75], variant = "hero", className }: SonarGridProps) {
+export function SonarGrid({ area = [0.55, 0.15, 0.95, 0.75], variant = "hero", signal = SIGNAL, className }: SonarGridProps) {
   const ref = useRef<HTMLCanvasElement>(null);
   const lite = useLiteMotion();
   const [x0, y0, x1, y1] = area;
@@ -112,7 +114,7 @@ export function SonarGrid({ area = [0.55, 0.15, 0.95, 0.75], variant = "hero", c
       }
       ctx.fill();
 
-      ctx.fillStyle = SIGNAL;
+      ctx.fillStyle = signal;
       for (let k = 0; k < hot.length; k += 3) {
         const energy = hot[k + 2];
         ctx.globalAlpha = 0.25 + 0.65 * energy;
@@ -193,13 +195,13 @@ export function SonarGrid({ area = [0.55, 0.15, 0.95, 0.75], variant = "hero", c
       cancelAnimationFrame(raf);
       window.clearTimeout(timer);
     };
-  }, [lite, x0, y0, x1, y1]);
+  }, [lite, x0, y0, x1, y1, signal]);
 
   return (
     <canvas
       ref={ref}
       aria-hidden="true"
-      className={cn("sonar pointer-events-none absolute inset-0 -z-10 size-full", variant === "panel" && "sonar--panel", className)}
+      className={cn("sonar pointer-events-none absolute inset-0 -z-10 size-full", variant === "panel" && "sonar--panel", variant === "center" && "sonar--center", className)}
     />
   );
 }

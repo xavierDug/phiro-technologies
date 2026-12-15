@@ -349,8 +349,12 @@ p { text-wrap: pretty; }
   --sonar-x: linear-gradient(to right, transparent 40%, #000 75%);
   --sonar-y: linear-gradient(to bottom, #000 30%, transparent 100%);
 }
+.sonar--center {
+  --sonar-x: radial-gradient(ellipse at 50% 55%, #000 25%, transparent 72%);
+  --sonar-y: linear-gradient(#000, #000);
+}
 @media (max-width: 767px) {
-  .sonar { --sonar-x: linear-gradient(to right, transparent 0, #000 40%); }
+  .sonar:not(.sonar--center) { --sonar-x: linear-gradient(to right, transparent 0, #000 40%); }
 }
 
 /* WorkReel: a real scroller with its bar hidden. Without the arc (lite tier)

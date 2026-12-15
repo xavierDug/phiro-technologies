@@ -26,7 +26,7 @@ const FIELD_KEYS = ["businessName", "contactName", "email", "phone", "tier", "no
 
 const LABEL = "mb-2.5 block text-sm font-medium";
 const FIELD =
-  "block h-13 w-full rounded-[10px] border border-line-strong bg-card px-4 text-base text-ink transition-colors placeholder:text-faint hover:border-ink/40 focus:border-ink focus:outline-none aria-[invalid=true]:border-error";
+  "block h-13 w-full rounded-[12px] border border-line-strong bg-paper px-4 text-base text-ink transition-colors placeholder:text-faint hover:border-white/40 focus:border-gold focus:shadow-[0_0_0_1px_var(--gold)] focus:outline-none aria-[invalid=true]:border-error";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
@@ -134,7 +134,7 @@ export function OchLeadForm({
         ref={success}
         tabIndex={-1}
         role="status"
-        className="rounded-[18px] border border-line bg-card p-10 text-center focus:outline-none sm:p-14"
+        className="p-10 text-center focus:outline-none sm:p-14"
       >
         <span className="mx-auto grid size-12 place-items-center rounded-full bg-[var(--och-blue)] text-white">
           <Check className="size-5" aria-hidden="true" />
@@ -157,7 +157,7 @@ export function OchLeadForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="relative grid gap-5 rounded-[18px] border border-line bg-card p-6 sm:grid-cols-2 sm:p-10"
+      className="relative grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2"
     >
       {/* Honeypot: hidden from people, irresistible to bots. */}
       <div aria-hidden="true" className="absolute size-0 overflow-hidden">
@@ -165,17 +165,17 @@ export function OchLeadForm({
         <input id="och-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <fieldset className="sm:col-span-2">
+      <fieldset className="min-w-0 sm:col-span-2">
         <legend className={LABEL}>{copy.packageLegend}</legend>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
           {tiers.map((option) => (
             <label
               key={option.id}
               className={cn(
-                "flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors duration-300 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-ink",
+                "flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors duration-300 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-gold",
                 tier === option.id
-                  ? "border-[var(--och-blue)] bg-[var(--och-wash)] shadow-[inset_0_0_0_1px_var(--och-blue)]"
-                  : "border-line-strong hover:border-ink/40"
+                  ? "border-[var(--och-sky)] bg-[var(--och-blue)]/25 shadow-[inset_0_0_0_1px_var(--och-sky)]"
+                  : "border-line-strong bg-paper hover:border-white/40"
               )}
             >
               <input
@@ -184,7 +184,7 @@ export function OchLeadForm({
                 value={option.id}
                 checked={tier === option.id}
                 onChange={() => setTier(option.id)}
-                className="mt-1 size-4 accent-[var(--och-blue)] focus:outline-none"
+                className="mt-1 size-4 accent-[var(--och-sky)] focus:outline-none"
               />
               <span>
                 <span className="block font-medium">
