@@ -5,6 +5,7 @@ export const post: Post = {
   locale: "fr",
   translationKey: "business-missing-google-maps",
   title: "Pourquoi votre entreprise n'apparaît pas sur Google Maps",
+  seoTitle: "Absent de Google Maps? Voici pourquoi",
   excerpt:
     "Les raisons les plus courantes pour lesquelles une PME n'apparaît pas dans Google Maps, et ce que vous pouvez corriger vous-même cette semaine dans votre fiche.",
   category: "Référencement",

@@ -1,8 +1,16 @@
+import "../globals.css";
+
+import { RootDocument } from "@/components/layout/root-document";
 import { SiteChrome } from "@/components/layout/site-chrome";
+import { rootMetadata, rootViewport } from "@/lib/root-metadata";
+
+export const metadata = rootMetadata("fr");
+export const viewport = rootViewport;
 
 /**
- * French site. Mirrors `(site)/layout.tsx` with a different locale — the chrome
- * itself, and every section under it, resolves its copy from the dictionary
+ * Root layout for the French site. Mirrors `(site)/layout.tsx` with a different
+ * locale, so `<html lang="fr-CA">` matches the page's own hreflang — the
+ * chrome, and every section under it, resolves its copy from the dictionary
  * this sets.
  */
 export default function FrenchLayout({
@@ -10,5 +18,9 @@ export default function FrenchLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <SiteChrome locale="fr">{children}</SiteChrome>;
+  return (
+    <RootDocument locale="fr">
+      <SiteChrome locale="fr">{children}</SiteChrome>
+    </RootDocument>
+  );
 }

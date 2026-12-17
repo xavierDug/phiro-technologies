@@ -106,6 +106,7 @@ export const projectsFr: Project[] = [
   {
     slug: "och-planner",
     title: "OCH Planner — Boutique en ligne d'imprimantes d'étiquettes pour garages",
+    seoTitle: "OCH Planner — Imprimantes d'étiquettes",
     name: "OCH Planner",
     client: "G Solpro",
     year: "2024",

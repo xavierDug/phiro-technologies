@@ -8,6 +8,15 @@ const nextConfig: NextConfig = {
    */
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
 
+  /**
+   * English and French are separate root layouts (so each page's `<html lang>`
+   * matches its hreflang), which leaves no single root layout for unmatched
+   * URLs. `app/global-not-found.tsx` renders those 404s with its own document.
+   */
+  experimental: {
+    globalNotFound: true,
+  },
+
   images: {
     // AVIF first, WebP as the fallback. Both are markedly smaller than the
     // source PNGs in /public, and image weight is what decides LCP here.

@@ -6,6 +6,7 @@ export const post: Post = {
   locale: "en",
   translationKey: "garage-website-what-customers-want",
   title: "Garage websites: what your customers are actually looking for",
+  seoTitle: "Garage websites: what customers want",
   excerpt:
     "What a customer looks for on a garage's website before calling, in the order they look for it, and what you can leave out without any regret.",
   category: "Websites",

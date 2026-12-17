@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!project) return { title: "Introuvable", robots: { index: false, follow: false } };
 
   return buildMetadata({
-    title: project.title,
+    title: project.seoTitle ?? project.title,
     description: project.summary,
     path: `/projects/${project.slug}`,
     locale: "fr",

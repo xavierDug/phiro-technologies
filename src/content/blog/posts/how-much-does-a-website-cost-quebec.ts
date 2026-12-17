@@ -10,6 +10,7 @@ export const post: Post = {
   locale: "en",
   translationKey: "website-cost-quebec",
   title: "How much does a small business website cost in Québec?",
+  seoTitle: "Small business website cost in Québec",
   excerpt:
     "What actually moves the price of a website, what you should get for your money, and the monthly costs to plan for. Our own prices, stated plainly.",
   category: "Websites",

@@ -231,7 +231,7 @@ export const servicesEn: ServicesContent = {
       kind: "service",
       name: "Custom web applications",
       meta: {
-        title: "Custom web application development in Montréal",
+        title: "Custom web app development in Montréal",
         description:
           "Custom web applications: booking systems, client portals, SaaS platforms and mobile apps, designed and built in Montréal.",
       },
@@ -311,7 +311,7 @@ export const servicesEn: ServicesContent = {
       kind: "industry",
       name: "Websites for garages",
       meta: {
-        title: "Websites for auto repair shops and garages",
+        title: "Websites for auto repair garages",
         description:
           "Websites for garages and auto repair shops in Montréal, the South Shore and Laval: services, prices, appointment requests and one-tap calling. From {essential}.",
       },
@@ -368,7 +368,7 @@ export const servicesEn: ServicesContent = {
       kind: "industry",
       name: "Websites for gyms and trainers",
       meta: {
-        title: "Websites for gyms, clubs and personal trainers",
+        title: "Websites for gyms and personal trainers",
         description:
           "Websites for gyms, sports clubs and personal trainers around Montréal: schedule, memberships, free trials and consultation booking. From {essential}.",
       },

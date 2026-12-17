@@ -6,6 +6,7 @@ export const post: Post = {
   locale: "en",
   translationKey: "website-redesign-signs",
   title: "Website redesign: the signs it's time, and how not to lose Google",
+  seoTitle: "Website redesign: signs it's time",
   excerpt:
     "Six signs your website is costing you customers, and the steps to rebuild it without losing the place you already hold in Google's search results.",
   category: "Websites",

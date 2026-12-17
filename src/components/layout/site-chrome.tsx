@@ -6,7 +6,7 @@ import { blogSlugMap } from "@/content/blog";
 import { getDictionary } from "@/content/dictionaries";
 import { JsonLd } from "@/components/seo/json-ld";
 import { graph, websiteSchema } from "@/lib/schema";
-import { DEFAULT_LOCALE, HREFLANG, type Locale } from "@/lib/seo";
+import type { Locale } from "@/lib/seo";
 
 /**
  * Chrome for the main Phiro Technologies site, in either language.
@@ -16,10 +16,8 @@ import { DEFAULT_LOCALE, HREFLANG, type Locale } from "@/lib/seo";
  * Partner and campaign pages (`/och-planner`) use it too and add
  * their own colours inside the page.
  *
- * The `lang` attribute goes on `<main>` rather than <html> because Next allows
- * only one root layout here, and a root layout cannot know which locale is
- * rendering without going dynamic. Per the HTML spec, `lang` on a subtree is
- * authoritative for that subtree — which is what assistive technology reads.
+ * The document's `lang` is set on `<html>` by `RootDocument`, one root layout
+ * per locale, so nothing here needs to repeat it.
  */
 export function SiteChrome({
   locale,
@@ -44,12 +42,7 @@ export function SiteChrome({
           {locale === "fr" ? "Aller au contenu" : "Skip to content"}
         </a>
         <Navbar />
-        <main
-          id="main"
-          {...(locale !== DEFAULT_LOCALE ? { lang: HREFLANG[locale] } : {})}
-        >
-          {children}
-        </main>
+        <main id="main">{children}</main>
         <Footer locale={locale} />
       </MotionProvider>
     </LocaleProvider>

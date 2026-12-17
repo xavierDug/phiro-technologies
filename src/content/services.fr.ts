@@ -155,7 +155,7 @@ export const servicesFr: ServicesContent = {
       kind: "service",
       name: "Référencement et performance",
       meta: {
-        title: "Référencement SEO et performance web à Montréal",
+        title: "SEO et performance web à Montréal",
         description:
           "Référencement technique, vitesse et SEO local pour les PME de Montréal et des environs : audit, corrections et suivi, sans promesse de première place.",
       },
@@ -315,7 +315,7 @@ export const servicesFr: ServicesContent = {
       kind: "industry",
       name: "Site web pour garage",
       meta: {
-        title: "Site web pour garage et atelier mécanique",
+        title: "Site web pour garage mécanique",
         description:
           "Sites web pour garages et ateliers mécaniques de Montréal, Rive-Sud et Laval : services, prix, demandes de rendez-vous et appel en un clic. À partir de {essential}.",
       },
@@ -372,7 +372,7 @@ export const servicesFr: ServicesContent = {
       kind: "industry",
       name: "Site web pour gym et entraîneur",
       meta: {
-        title: "Site web pour gym, club et entraîneur privé",
+        title: "Site web pour gym et entraîneur privé",
         description:
           "Sites web pour gyms, clubs sportifs et entraîneurs privés à Montréal et environs : horaire, forfaits, essai gratuit et réservation de consultation. À partir de {essential}.",
       },
