@@ -41,6 +41,11 @@ export interface GalleryItem {
 export interface Project {
   slug: string;
   title: string;
+  /**
+   * Shorter `<title>` for search results, when `title` runs long. The brand
+   * suffix adds 21 characters, so keep this under ~39. Falls back to `title`.
+   */
+  seoTitle?: string;
   /** Short label used in cards and the projects index. */
   name: string;
   client: string;
@@ -177,6 +182,7 @@ export const projects: Project[] = [
   {
     slug: "och-planner",
     title: "OCH Planner — Online Store for Garage Label Printers",
+    seoTitle: "OCH Planner — Label Printer Store",
     name: "OCH Planner",
     client: "G Solpro",
     year: "2024",

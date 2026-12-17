@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!post) return { title: "Not found", robots: { index: false, follow: false } };
 
   return buildMetadata({
-    title: post.title,
+    title: post.seoTitle ?? post.title,
     // Authored per post, never derived from the body — see the excerpt doc
     // comment in content/blog/types.ts for why that distinction matters.
     description: post.excerpt,

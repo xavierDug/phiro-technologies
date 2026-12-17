@@ -6,6 +6,7 @@ export const post: Post = {
   locale: "en",
   translationKey: "business-missing-google-maps",
   title: "Why your business doesn't show up on Google Maps",
+  seoTitle: "Why your business isn't on Google Maps",
   excerpt:
     "The most common reasons a small business doesn't appear on Google Maps, and what you can fix in your own Business Profile this week, without paying anyone.",
   category: "SEO",

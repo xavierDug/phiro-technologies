@@ -9,6 +9,7 @@ export const post: Post = {
   locale: "fr",
   translationKey: "website-cost-quebec",
   title: "Combien coûte un site web pour une PME au Québec?",
+  seoTitle: "Combien coûte un site web au Québec?",
   excerpt:
     "Ce qui fait varier le prix d'un site web, ce que vous devriez recevoir pour votre argent et les coûts mensuels à prévoir. Nos propres prix, sans détour.",
   category: "Sites web",

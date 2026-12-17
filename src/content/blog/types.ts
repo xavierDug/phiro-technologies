@@ -49,6 +49,12 @@ export interface Post {
   translationKey: string;
   title: string;
   /**
+   * Shorter `<title>` for search results, when `title` (the on-page H1) runs
+   * long. The brand suffix adds 21 characters, so keep this under ~39 to stay
+   * within the ~60 characters Google shows. Falls back to `title`.
+   */
+  seoTitle?: string;
+  /**
    * The meta description, authored as one. Not an auto-generated summary of the
    * first paragraph — that is precisely the pattern that makes Google throw the
    * description away and synthesise its own snippet.
